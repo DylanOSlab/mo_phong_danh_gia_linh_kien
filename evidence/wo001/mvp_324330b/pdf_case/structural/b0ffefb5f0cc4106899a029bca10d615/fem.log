@@ -1,0 +1,84 @@
+Info    : Reading '/tmp/ives-mvp-clean-pdf/93e2dec0286c4defa617638445504695/structural/b0ffefb5f0cc4106899a029bca10d615/cad/mesh3d.msh'...
+Info    : 27 entities
+Info    : 307 nodes
+Info    : 1497 elements
+Info    : Done reading '/tmp/ives-mvp-clean-pdf/93e2dec0286c4defa617638445504695/structural/b0ffefb5f0cc4106899a029bca10d615/cad/mesh3d.msh'
+{
+  "schema": "structural-fem3d-v1",
+  "solver": "custom SciPy linear tetrahedral FEM (not Code_Aster)",
+  "mesh": "/tmp/ives-mvp-clean-pdf/93e2dec0286c4defa617638445504695/structural/b0ffefb5f0cc4106899a029bca10d615/cad/mesh3d.msh",
+  "units": {
+    "length": "mm",
+    "force": "N",
+    "stress": "MPa"
+  },
+  "input": {
+    "young_mpa": 2000.0,
+    "poisson": 0.35,
+    "force_n": 10.0,
+    "fixed_plane": "x_min",
+    "load_plane": "x_max",
+    "load_direction": "-Z"
+  },
+  "nodes": 307,
+  "tetrahedra": 781,
+  "fixed_nodes": 14,
+  "load_nodes": 14,
+  "max_displacement_mm": 0.5808318436457369,
+  "max_von_mises_mpa": 3.249651048802922,
+  "reaction_n": [
+    -4.641176332143004e-12,
+    -2.9073410345858974e-12,
+    9.999999999985347
+  ],
+  "force_balance_residual_n": 1.56414965417679e-11,
+  "min_tet_volume_mm3": 2.984133924276311,
+  "boundary_evidence": {
+    "fixed_node_tags": [
+      1,
+      2,
+      3,
+      4,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      97,
+      98,
+      99,
+      100
+    ],
+    "loaded_node_tags": [
+      5,
+      6,
+      7,
+      8,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      101,
+      102,
+      103,
+      104
+    ],
+    "load_representation": "equal nodal forces -Z on x_max; not surface quadrature",
+    "applied_resultant_n": [
+      0.0,
+      0.0,
+      -9.999999999999998
+    ],
+    "applied_moment_about_origin_nmm": [
+      -19.999999999999996,
+      1000.0000000000001,
+      0.0
+    ],
+    "element": "4-node linear tetrahedron, small-strain isotropic elasticity"
+  },
+  "limitations": "Linear elastic 4-node tetrahedra; nodal load approximation; no mesh convergence or experimental validation. Not suitable for approval."
+}
+

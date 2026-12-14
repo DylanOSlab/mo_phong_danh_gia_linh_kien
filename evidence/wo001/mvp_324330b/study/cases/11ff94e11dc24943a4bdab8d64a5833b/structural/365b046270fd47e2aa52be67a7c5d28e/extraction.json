@@ -1,0 +1,19 @@
+{
+  "document": "inputs/technical.txt",
+  "text": "Synthetic rectangular beam. Units: mm. Overall dimensions: 80 x 4 x 20.\n",
+  "method": "plain UTF-8 text",
+  "dimensions_mm": [
+    80.0,
+    4.0,
+    20.0
+  ],
+  "reconciled_facts": {},
+  "provenance": {
+    "file": "inputs/technical.txt",
+    "page": 1,
+    "line": 1
+  },
+  "limitations": [
+    "Only explicit overall dimensions are interpreted; holes and GD&T are not assessed."
+  ]
+}

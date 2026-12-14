@@ -1,0 +1,12 @@
+# Đánh giá kỹ thuật — beam_b
+
+Trường hợp: d46dd2312fb5711f17464aa3ffdefea7f71114131ef8d02e9ab1b3e19d7f6cf4
+Lần chạy: 11ff94e11dc24943a4bdab8d64a5833b
+
+Kích thước bao CAD: [80.0, 4.0, 20.0] mm; thể tích 6400 mm³. Vật liệu synthetic linear elastic, E=2000 MPa, Poisson=0.35; lực 20 N theo -Z, mặt x_min ngàm. Đây là đầu vào và giả thiết do hồ sơ cung cấp, chưa xác minh vật liệu thực.
+
+FEM 3D: chuyển vị cực đại 0.605563 mm; ứng suất 5.17099 MPa. Ngưỡng chuyển vị 0.25 mm; so sánh số above threshold, quyết định KHÔNG XÁC ĐỊNH: chưa có bằng chứng hội tụ phù hợp.
+
+Dầm 2D cùng kích thước, vật liệu và lực: chuyển vị 0.644096 mm, ứng suất 5.73645 MPa. Monte Carlo mô hình dầm giải tích (10000 mẫu, seed 2027) có tỷ lệ vượt ngưỡng 0.942; không phải xác suất hỏng 3D. Hình học và điều kiện tải được đối chiếu theo phạm vi mô hình; mặt phẳng 2D giả định ứng suất phẳng và không tương đương chính xác 3D.
+
+Chưa xác nhận vật lý, độ bền mỏi, tải động, phi tuyến, công nghệ sản xuất hay chấp nhận thiết kế. Cần kiểm tra điều kiện biên, tải, hội tụ lưới và thí nghiệm trước khi dùng ra quyết định. Manifest không ký; kiểm tra hash không chứng minh nguồn gốc.

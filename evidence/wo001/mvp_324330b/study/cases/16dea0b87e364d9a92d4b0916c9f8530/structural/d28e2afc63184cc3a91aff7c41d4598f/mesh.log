@@ -1,0 +1,104 @@
+Info    :  - Label 'Shapes/Open CASCADE STEP translator 7.8 3' (3D)
+Info    : Meshing 1D...
+Info    : [  0%] Meshing curve 1 (Line)
+Info    : [ 10%] Meshing curve 2 (Line)
+Info    : [ 20%] Meshing curve 3 (Line)
+Info    : [ 30%] Meshing curve 4 (Line)
+Info    : [ 40%] Meshing curve 5 (Line)
+Info    : [ 50%] Meshing curve 6 (Line)
+Info    : [ 60%] Meshing curve 7 (Line)
+Info    : [ 60%] Meshing curve 8 (Line)
+Info    : [ 70%] Meshing curve 9 (Line)
+Info    : [ 80%] Meshing curve 10 (Line)
+Info    : [ 90%] Meshing curve 11 (Line)
+Info    : [100%] Meshing curve 12 (Line)
+Info    : Done meshing 1D (Wall 0.000657789s, CPU 0.000513s)
+Info    : Meshing 2D...
+Info    : [  0%] Meshing surface 1 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 2 (Plane, Frontal-Delaunay)
+Info    : [ 40%] Meshing surface 3 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 4 (Plane, Frontal-Delaunay)
+Info    : [ 70%] Meshing surface 5 (Plane, Frontal-Delaunay)
+Info    : [ 90%] Meshing surface 6 (Plane, Frontal-Delaunay)
+Info    : Done meshing 2D (Wall 0.0200379s, CPU 0.01903s)
+Info    : Meshing 3D...
+Info    : 3D Meshing 1 volume with 1 connected component
+Info    : Tetrahedrizing 270 nodes...
+Info    : Done tetrahedrizing 278 nodes (Wall 0.00306969s, CPU 0.003069s)
+Info    : Reconstructing mesh...
+Info    :  - Creating surface mesh
+Info    :  - Identifying boundary edges
+Info    :  - Recovering boundary
+Info    : Done reconstructing mesh (Wall 0.006152s, CPU 0.006104s)
+Info    : Found volume 1
+Info    : It. 0 - 0 nodes created - worst tet radius 0.784615 (nodes removed 0 0)
+Info    : 3D refinement terminated (270 nodes total):
+Info    :  - 0 Delaunay cavities modified for star shapeness
+Info    :  - 0 nodes could not be inserted
+Info    :  - 669 tetrahedra created in 2.7942e-05 sec. (23942452 tets/s)
+Info    : 0 node relocations
+Info    : Done meshing 3D (Wall 0.00901468s, CPU 0.008672s)
+Info    : Optimizing mesh...
+Info    : Optimizing volume 1
+Info    : Optimization starts (volume = 6400) with worst = 0.443967 / average = 0.729919:
+Info    : 0.00 < quality < 0.10 :         0 elements
+Info    : 0.10 < quality < 0.20 :         0 elements
+Info    : 0.20 < quality < 0.30 :         0 elements
+Info    : 0.30 < quality < 0.40 :         0 elements
+Info    : 0.40 < quality < 0.50 :        14 elements
+Info    : 0.50 < quality < 0.60 :        89 elements
+Info    : 0.60 < quality < 0.70 :        94 elements
+Info    : 0.70 < quality < 0.80 :       227 elements
+Info    : 0.80 < quality < 0.90 :       232 elements
+Info    : 0.90 < quality < 1.00 :        13 elements
+Info    : No ill-shaped tets in the mesh :-)
+Info    : 0.00 < quality < 0.10 :         0 elements
+Info    : 0.10 < quality < 0.20 :         0 elements
+Info    : 0.20 < quality < 0.30 :         0 elements
+Info    : 0.30 < quality < 0.40 :         0 elements
+Info    : 0.40 < quality < 0.50 :        14 elements
+Info    : 0.50 < quality < 0.60 :        89 elements
+Info    : 0.60 < quality < 0.70 :        94 elements
+Info    : 0.70 < quality < 0.80 :       227 elements
+Info    : 0.80 < quality < 0.90 :       232 elements
+Info    : 0.90 < quality < 1.00 :        13 elements
+Info    : Done optimizing mesh (Wall 0.000533392s, CPU 0.000533s)
+Info    : 270 nodes 1313 elements
+Info    : Writing '/tmp/ives-mvp-clean-study/cece101e9e35435785fe3520d545c5fc/cases/16dea0b87e364d9a92d4b0916c9f8530/structural/d28e2afc63184cc3a91aff7c41d4598f/cad/mesh3d.msh'...
+Info    : Done writing '/tmp/ives-mvp-clean-study/cece101e9e35435785fe3520d545c5fc/cases/16dea0b87e364d9a92d4b0916c9f8530/structural/d28e2afc63184cc3a91aff7c41d4598f/cad/mesh3d.msh'
+{
+  "schema": "cad-mesh-v6",
+  "status": "completed",
+  "input_kind": "provided_STEP_on_runner",
+  "tools": {
+    "CAD_kernel": "Gmsh OpenCASCADE",
+    "mesher": "Gmsh",
+    "FreeCAD": "not_executed"
+  },
+  "units": "mm",
+  "mesh_size_mm": 5.0,
+  "solid_count": 1,
+  "cad_volume_mm3": 6399.999999999998,
+  "bbox_mm": [
+    -0.0,
+    -0.0,
+    -0.0,
+    100.0,
+    4.0,
+    16.0
+  ],
+  "nodes": 270,
+  "tetrahedra": 669,
+  "minimum_tetra_volume_mm3": 3.3333333333333255,
+  "minimum_edge_ratio": 0.4965687522809529,
+  "checks": {
+    "solid_positive_volume": true,
+    "tetra_positive_volume": true,
+    "tetra_present": true
+  },
+  "artifacts": [
+    "mesh3d.msh"
+  ],
+  "limitations": "Demo geometry or STEP on runner only. No FreeCAD executed, no solver simulation, no mesh convergence or certification."
+}
+

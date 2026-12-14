@@ -1,0 +1,41 @@
+{
+  "document": "inputs/technical.pdf",
+  "text": "Synthetic engineering drawing notes. Units: mm.\nOverall dimensions: 100 x 4 x 20.\nYoung modulus: 2000 MPa\nLoad: 10 N\nMax displacement: 0.25 mm\n",
+  "method": "bounded text PDF extraction",
+  "dimensions_mm": [
+    100.0,
+    4.0,
+    20.0
+  ],
+  "reconciled_facts": {
+    "young_mpa": {
+      "value": 2000.0,
+      "unit": "MPa",
+      "file": "inputs/technical.pdf",
+      "page": 1,
+      "line": 3
+    },
+    "force_n": {
+      "value": 10.0,
+      "unit": "N",
+      "file": "inputs/technical.pdf",
+      "page": 1,
+      "line": 4
+    },
+    "max_displacement_mm": {
+      "value": 0.25,
+      "unit": "mm",
+      "file": "inputs/technical.pdf",
+      "page": 1,
+      "line": 5
+    }
+  },
+  "provenance": {
+    "file": "inputs/technical.pdf",
+    "page": 1,
+    "line": 2
+  },
+  "limitations": [
+    "Only explicit overall dimensions are interpreted; holes and GD&T are not assessed."
+  ]
+}
