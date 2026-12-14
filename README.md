@@ -1,39 +1,40 @@
-# V6.1: CAD STEP → Gmsh 3D → FEM 3D → Dashboard
+# ONE PACKAGE V7: Tích hợp một nút RUN cho demo kỹ thuật
 
-## Bổ sung mới
+## Gói tổng hợp
 
-- Workflow `.github/workflows/structural-v61.yml` chạy liên tiếp `cad/run_cad_mesh.py` rồi `structural/run_fem3d.py` trên cùng một runner Ubuntu GitHub Actions.
-- Gmsh xuất `cad_results/mesh3d.msh`; FEM SciPy đọc **chính lưới đó**, xây dựng ma trận độ cứng tứ diện tuyến tính 4 nút và giải chuyển vị.
-- Điều kiện biên demo: khóa mặt `x_min`; tổng lực `-Z` trên các nút mặt `x_max`.
-- Xuất `structural_results/summary.json`, `displacement.csv`, `stress.csv`, cùng CAD STEP và lưới MSH trong artifact `v61-cad-fem3d`.
-- Dashboard có mục V6.1 để xem ứng suất Von Mises, chuyển vị, số phần tử và sai lệch cân bằng lực.
+Gói này **giữ nguyên** các workflow, dashboard, mã nguồn và hợp đồng adapter của V5, V6, V6.1, đồng thời thêm:
+
+- `pipeline/run_all.py`: điều phối CAD STEP mẫu → Gmsh 3D → FEM SciPy 3D → kiểm tra chất lượng → JSON tổng hợp.
+- `.github/workflows/full-demo.yml`: một workflow GitHub Actions chạy toàn bộ pipeline, lưu artifact và công bố báo cáo.
+- `index.html`: khu vực **RUN TÍCH HỢP**, hiển thị ứng suất, chuyển vị, số tứ diện, số cửa kiểm tra đạt và trạng thái từng bước.
+- Chế độ `convergence` tùy chọn: chạy thêm các kích thước lưới để xem độ nhạy sơ bộ. Không được coi là chứng nhận hội tụ.
 
 ## Cập nhật repository
 
-Đặt các file vào đúng đường dẫn gốc:
+Giải nén ZIP, chép các file **vào thư mục gốc** repository, giữ nguyên đường dẫn. Đặc biệt:
 
 - `index.html`
-- `structural/run_fem3d.py` **mới**
-- `.github/workflows/structural-v61.yml` **mới**
-- `cad/run_cad_mesh.py` (giữ V6)
-- `README.md`
+- `pipeline/run_all.py`
+- `.github/workflows/full-demo.yml`
+- `cad/run_cad_mesh.py`
+- `structural/run_fem3d.py`
 
-Các file còn lại trong ZIP giữ nguyên chức năng V5/V6.
+Không upload ZIP vào thư mục con. Không xóa workflow cũ nếu bạn còn cần xem lịch sử.
 
 ## RUN
 
-1. GitHub → Actions → **V6.1 CAD Gmsh FEM 3D** → Run workflow.
-2. Dùng mặc định: mesh 5 mm, Young 2000 MPa, Poisson 0.35, lực 10 N.
-3. Nếu thành công, workflow tạo artifact và công bố `structural_results/latest/summary.json` vào nhánh main.
-4. Mở website, đến mục **V6.1 CAD → Gmsh 3D → FEM 3D** và nhấn **Đọc kết quả FEM 3D**.
+1. GitHub → Actions → **RUN TOAN CHUOI - CAD Gmsh FEM3D** → Run workflow.
+2. Giữ thông số mặc định cho lượt đầu tiên (mesh 5 mm, Young 2000 MPa, Poisson 0.35, lực 10 N); để `convergence=false` nhằm chạy nhanh.
+3. Khi hoàn tất, tải artifact `full-chain-demo` để lấy STEP, MSH, CSV và JSON.
+4. Workflow công bố `pipeline_results/latest/summary.json` vào nhánh main. Mở website → **RUN TÍCH HỢP** → **Cập nhật toàn chuỗi**.
+5. Nếu lỗi publish: kiểm tra Settings → Actions → General → Workflow permissions → Read and write permissions.
 
-## Giới hạn
+## Đã chạy thực tế và chưa chạy
 
-- Bộ giải hiện là SciPy FEM 3D tuyến tính viết riêng, **không phải Code_Aster/OpenRadioss**. Chưa có mô hình ép phun, MBDyn, OpenTURNS, ParaView hoặc kết nối NVIDIA.
-- Điều kiện biên và lực đang được đặt tự động theo mặt x nhỏ nhất/lớn nhất của chi tiết mẫu. Không dùng để đánh giá thiết kế sản phẩm thật.
-- Chưa có kiểm tra hội tụ lưới, hiệu chuẩn vật liệu, kiểm chứng thực nghiệm hoặc tiếp xúc phi tuyến.
-- Chỉ dùng dữ liệu CAD mẫu công khai, không đưa dữ liệu công ty lên GitHub công khai.
+**Chuỗi demo có tính toán:** Gmsh OpenCASCADE tạo/nhập STEP mẫu, Gmsh chia lưới tứ diện, SciPy giải FEM đàn hồi tuyến tính, kiểm tra cân bằng phản lực, xuất JSON/CSV. GitHub Actions vẫn cần được chạy để xác nhận bản tích hợp này.
 
-## Trạng thái xác nhận
+**Chưa tích hợp thực thi:** FreeCAD binary, OpenFOAM ép nhựa, MBDyn, Code_Aster, OpenRadioss, OpenTURNS, ParaView và NVIDIA NIM. Những công nghệ này không thể chỉ nối tên phần mềm để tạo mô phỏng vật lý đúng. Cần adapter, mô hình vật liệu, điều kiện biên và kiểm chứng.
 
-Đã kiểm tra cú pháp Python, YAML và JavaScript. Chưa chạy solver trên GitHub Actions; cần một lần RUN thực tế để xác nhận thuật toán và các điều kiện biên hoạt động với lưới V6.
+## Bảo mật
+
+Repository công khai: chỉ dùng dữ liệu mẫu không nhạy cảm. Không đưa CAD nội bộ, thông số công ty, token GitHub hay NVIDIA_API_KEY vào repo hoặc API công khai.
