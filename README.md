@@ -1,5 +1,12 @@
 # Mô phỏng & Đánh giá linh kiện — IVES
 
+## Visual architecture overview — Sơ đồ kiến trúc IVES
+
+[![IVES architecture at the M3 structural research PoC milestone](docs/ives-architecture-m3-9a26d243.svg)](docs/ives-architecture-m3-9a26d243.svg)
+
+This diagram explains the demonstrated M3 architecture at commit [`9a26d243`](https://github.com/DylanOSlab/mo_phong_danh_gia_linh_kien/tree/9a26d2438761c76fe95cbd2740a6df75de7c80be) in Vietnamese. It is a versioned snapshot, not a claim that all later branch changes have been verified. See [current architecture](docs/architecture.md), [capability inventory](docs/capabilities.md), and [PR #2](https://github.com/DylanOSlab/mo_phong_danh_gia_linh_kien/pull/2) for the evolving implementation. The operational MVP remains under review; this illustration is not engineering qualification.
+
+
 IVES is an evidence-oriented engineering assessment research project. Its V7 proof of concept generates a public bracket, creates a STEP and tetrahedral mesh using Gmsh/OpenCASCADE, and runs a custom SciPy linear-elastic FEM. A separate legacy 2D FEM / Monte Carlo demo is retained. Results are demonstrations, not engineering qualification or proof of physical accuracy.
 
 ## Status
