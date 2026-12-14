@@ -40,9 +40,13 @@ def input_file(root, name, extensions):
 
 def verify(folder, expected_case=None, expected_manifest=None):
     folder=Path(folder).resolve(); manifest=json.loads((folder/'manifest.json').read_text(encoding='utf-8'))
+    if manifest.get('schema')=='ives-beam-evidence-v1':
+        from .beam import verify_beam
+        return verify_beam(folder,expected_case,expected_manifest)
     required={'inputs/dossier.json','inputs/geometry.step','inputs/technical.txt','normalized_case.json','extraction.json','validation.json','plan.json','cad/mesh3d.msh','cad/summary.json','fem/summary.json','fem/displacement.csv','fem/stress.csv','assessment.json','report_vi.md','mesh.log','fem.log'}
-    if manifest.get('schema') != 'ives-evidence-v1' or not isinstance(manifest.get('artifacts'), dict) or not required.issubset(manifest['artifacts']):
+    if manifest.get('schema') not in ('ives-evidence-v1','ives-evidence-v2') or not isinstance(manifest.get('artifacts'), dict) or not required.issubset(manifest['artifacts']):
         raise ValueError('missing mandatory artifacts or invalid schema')
+    if manifest.get('schema') == 'ives-evidence-v2' and not {'geometry_check.json','inputs/replay.json'}.issubset(manifest['artifacts']): raise ValueError('missing version 2 artifacts')
     if not re.fullmatch(r'[0-9a-f]{64}', str(manifest.get('case_id',''))) or not re.fullmatch(r'[0-9a-f]{32}', str(manifest.get('run_id',''))):
         raise ValueError('invalid case or run identity')
     if expected_case and manifest['case_id'] != expected_case: raise ValueError('unexpected case identity')
@@ -77,10 +81,14 @@ def execute(dossier_path, output):
     geometry=input_file(base,d.get('geometry'),{'.step','.stp'}); document=input_file(base,d.get('document'),{'.txt'})
     text=document.read_text(encoding='utf-8');
     if not text.strip(): raise ValueError('empty technical document')
-    match=re.search(r'Overall dimensions:\s*([\d.]+)\s*x\s*([\d.]+)\s*x\s*([\d.]+)',text,re.I)
+    matches=list(re.finditer(r'Overall dimensions:\s*([\d.]+)\s*x\s*([\d.]+)\s*x\s*([\d.]+)',text,re.I))
+    if len(matches)!=1: raise ValueError('expected exactly one overall dimensions statement')
+    match=matches[0]
     if not match or not re.search(r'Units:\s*mm\b',text,re.I): raise ValueError('missing explicit mm overall dimensions in technical document')
     dimensions=[float(x) for x in match.groups()]
     if not all(valid_number(x,.001,1e6) for x in dimensions): raise ValueError('invalid document dimensions')
+    tolerance=d.get('dimension_tolerance_mm')
+    if not valid_number(tolerance, 0.000001, 10): raise ValueError('explicit dimension_tolerance_mm required (0 < value <= 10)')
     identity=hashlib.sha256(raw+geometry.read_bytes()+document.read_bytes()).hexdigest()
     run_id=uuid.uuid4().hex; folder=Path(output).resolve()/run_id; folder.mkdir(parents=True, exist_ok=False)
     inp=folder/'inputs'; inp.mkdir(); shutil.copy2(dossier_path,inp/'dossier.json'); shutil.copy2(geometry,inp/'geometry.step'); shutil.copy2(document,inp/'technical.txt')
@@ -101,9 +109,9 @@ def execute(dossier_path, output):
             if name=='mesh':
                 summary=json.loads((folder/'cad/summary.json').read_text())
                 bounds=summary['bbox_mm']; actual=[bounds[i+3]-bounds[i] for i in range(3)]
-                if any(abs(a-b)>.1 for a,b in zip(actual,dimensions)):
-                    raise ValueError(f'document/CAD dimension mismatch: document={dimensions}, CAD={actual}, tolerance=0.1 mm')
-                write(folder/'geometry_check.json',{'declared_mm':dimensions,'cad_extent_mm':actual,'tolerance_mm':0.1,'hole':'not evaluated'})
+                if any(abs(a-b)>tolerance for a,b in zip(actual,dimensions)):
+                    raise ValueError(f'document/CAD dimension mismatch: document={dimensions}, CAD={actual}, tolerance={tolerance} mm')
+                write(folder/'geometry_check.json',{'declared_mm':dimensions,'cad_extent_mm':actual,'tolerance_mm':tolerance,'hole':'not evaluated'})
         cad=json.loads((folder/'cad/summary.json').read_text()); fem=json.loads((folder/'fem/summary.json').read_text())
         if cad['nodes']!=fem['nodes'] or cad['tetrahedra']!=fem['tetrahedra'] or not all(math.isfinite(fem[k]) for k in ('max_displacement_mm','max_von_mises_mpa','force_balance_residual_n')): raise RuntimeError('mesh or numerical consistency failed')
         balance=fem['force_balance_residual_n'] < max(1e-6,.01*load['force_n'])
@@ -112,12 +120,12 @@ def execute(dossier_path, output):
         versions={n:importlib.metadata.version(n) for n in ('gmsh','numpy','scipy')}
         revision=subprocess.run(['git','rev-parse','HEAD'],cwd=ROOT,text=True,capture_output=True).stdout.strip() or 'unknown'
         dirty=bool(subprocess.run(['git','status','--porcelain'],cwd=ROOT,text=True,capture_output=True).stdout.strip())
-        result={'case_id':identity,'run_id':run_id,'execution':'completed','stages':stages,'versions':versions,'source_revision':revision,'working_tree_dirty':dirty,'chain_source_sha256':digest(Path(__file__)),'mesh_sha256':digest(folder/'cad/mesh3d.msh'),'force_balance':'passed','numerical_verification':'limited sanity check only','physical_validation':'not performed','engineering_acceptance':'not assessed','requirement':{'metric':'maximum displacement','value_mm':measured,'limit_mm':limit,'comparison':outcome},'stress_mpa':fem['max_von_mises_mpa']}
+        result={'case_id':identity,'run_id':run_id,'execution':'completed','stages':stages,'versions':versions,'source_revision':revision,'working_tree_dirty':dirty,'chain_source_sha256':digest(Path(__file__)),'mesh_sha256':digest(folder/'cad/mesh3d.msh'),'force_balance':'passed','numerical_verification':'limited sanity check only','physical_validation':'not performed','engineering_acceptance':'not assessed','requirement':{'metric':'maximum displacement','value_mm':measured,'limit_mm':limit,'raw_comparison':outcome,'decision':'INDETERMINATE','decision_reason':'No scope-matched numerical convergence verification has been established'},'stress_mpa':fem['max_von_mises_mpa']}
         write(folder/'assessment.json',result)
-        report=f'''# Báo cáo đánh giá kỹ thuật — {d['component_id']}\n\nMã trường hợp: {identity}\nMã lần chạy: {run_id}\n\nHồ sơ gồm STEP và tài liệu văn bản mẫu. Vật liệu {material['name']}, mô đun {material['young_mpa']} MPa, hệ số Poisson {material['poisson']}; lực {load['force_n']} N theo -Z tại mặt x_max; mặt x_min ngàm. Các thông số là giả thiết được khai báo trong hồ sơ.\n\nPhương pháp: Gmsh/OpenCASCADE nhập STEP và chia lưới; FEM đàn hồi tuyến tính tứ diện bốn nút bằng SciPy. Lưới có {cad['nodes']} nút và {cad['tetrahedra']} phần tử.\n\nChuyển vị lớn nhất: {measured:.9g} mm; ứng suất von Mises lớn nhất: {fem['max_von_mises_mpa']:.9g} MPa. Sai số cân bằng lực: {fem['force_balance_residual_n']:.3g} N. So với ngưỡng chuyển vị minh họa {limit} mm: {outcome}. Đây là so sánh số trong phạm vi mô hình, không phải chấp nhận thiết kế.\n\nĐã đối chiếu kích thước bao với CAD trong sai số 0,1 mm; lỗ và dung sai hình học chưa được đối chiếu; chưa có kiểm tra hội tụ lưới, benchmark độc lập hay thử nghiệm vật lý. Chưa đánh giá mỏi, tải động, phi tuyến, công nghệ sản xuất hoặc độ bền thực tế. Không đủ bằng chứng kết luận an toàn hay phê duyệt sản xuất. Đề xuất kiểm tra điều kiện biên, tính chất vật liệu, hội tụ lưới và đối chiếu thí nghiệm trước khi sử dụng kết quả.\n'''
+        report=f'''# Báo cáo đánh giá kỹ thuật — {d['component_id']}\n\nMã trường hợp: {identity}\nMã lần chạy: {run_id}\n\nHồ sơ gồm STEP và tài liệu văn bản mẫu. Vật liệu {material['name']}, mô đun {material['young_mpa']} MPa, hệ số Poisson {material['poisson']}; lực {load['force_n']} N theo -Z tại mặt x_max; mặt x_min ngàm. Các thông số là giả thiết được khai báo trong hồ sơ.\n\nPhương pháp: Gmsh/OpenCASCADE nhập STEP và chia lưới; FEM đàn hồi tuyến tính tứ diện bốn nút bằng SciPy. Lưới có {cad['nodes']} nút và {cad['tetrahedra']} phần tử.\n\nChuyển vị lớn nhất: {measured:.9g} mm; ứng suất von Mises lớn nhất: {fem['max_von_mises_mpa']:.9g} MPa. Sai số cân bằng lực: {fem['force_balance_residual_n']:.3g} N. So sánh số thô với ngưỡng chuyển vị minh họa {limit} mm: {outcome}. Quyết định về yêu cầu: KHÔNG XÁC ĐỊNH do chưa chứng minh hội tụ cho trường hợp này. Đây không phải chấp nhận thiết kế.\n\nĐã đối chiếu kích thước bao với CAD trong sai số khai báo {tolerance} mm; lỗ và dung sai hình học chưa được đối chiếu; chưa có kiểm tra hội tụ lưới, benchmark độc lập hay thử nghiệm vật lý. Chưa đánh giá mỏi, tải động, phi tuyến, công nghệ sản xuất hoặc độ bền thực tế. Không đủ bằng chứng kết luận an toàn hay phê duyệt sản xuất. Đề xuất kiểm tra điều kiện biên, tính chất vật liệu, hội tụ lưới và đối chiếu thí nghiệm trước khi sử dụng kết quả.\n'''
         (folder/'report_vi.md').write_text(report,encoding='utf-8')
         artifacts={str(p.relative_to(folder)):digest(p) for p in sorted(folder.rglob('*')) if p.is_file() and p.name!='manifest.json'}
-        write(folder/'manifest.json',{'schema':'ives-evidence-v1','case_id':identity,'run_id':run_id,'artifacts':artifacts})
+        write(folder/'manifest.json',{'schema':'ives-evidence-v2','case_id':identity,'run_id':run_id,'artifacts':artifacts})
         verify(folder)
         return folder
     except Exception as exc:
@@ -127,10 +135,15 @@ def execute(dossier_path, output):
 def main():
     p=argparse.ArgumentParser(); sub=p.add_subparsers(dest='action',required=True)
     run=sub.add_parser('run'); run.add_argument('dossier'); run.add_argument('--output',required=True)
+    beam=sub.add_parser('beam'); beam.add_argument('dossier'); beam.add_argument('--output',required=True)
     chk=sub.add_parser('verify'); chk.add_argument('run_directory'); chk.add_argument('--expected-case'); chk.add_argument('--expected-manifest')
     args=p.parse_args()
     try:
-        print(execute(args.dossier,args.output) if args.action=='run' else json.dumps(verify(args.run_directory, args.expected_case, args.expected_manifest)))
+        if args.action=='run': print(execute(args.dossier,args.output))
+        elif args.action=='beam':
+            from .beam import execute_beam
+            print(execute_beam(args.dossier,args.output))
+        else: print(json.dumps(verify(args.run_directory, args.expected_case, args.expected_manifest)))
     except (ValueError,KeyError,OSError,RuntimeError,subprocess.TimeoutExpired) as exc:
         print('BLOCKED: '+str(exc),file=sys.stderr); return 2
     return 0

@@ -96,8 +96,8 @@ def report(dossier: Dossier, evidence: dict):
             'limitations': 'Execution alone does not establish numerical verification, physical validation or design acceptance.'}
 
 # Registry-owned execution order for the currently supported structural route.
-ROUTES = {'static_linear_3d': ('gmsh', 'scipy_fem3d')}
-DEPENDENCIES = {'gmsh': (), 'scipy_fem3d': ('gmsh',)}
+ROUTES = {'static_linear_3d': ('gmsh', 'scipy_fem3d'), 'beam_2d_uncertainty': ('scipy_fem2d_monte_carlo',)}
+DEPENDENCIES = {'gmsh': (), 'scipy_fem3d': ('gmsh',), 'scipy_fem2d_monte_carlo': ()}
 
 def registered_route(goal):
     if goal not in ROUTES:

@@ -76,13 +76,18 @@ stress=np.asarray(stress)
 reaction_sum=reactions[fixed_nodes[:,None]*3+np.arange(3)].sum(axis=0)
 force_sum=F.reshape(-1,3).sum(axis=0)
 result={'schema':'structural-fem3d-v1','solver':'custom SciPy linear tetrahedral FEM (not Code_Aster)',
- 'mesh':'cad_results/mesh3d.msh','units':{'length':'mm','force':'N','stress':'MPa'},
+ 'mesh':str(mesh),'units':{'length':'mm','force':'N','stress':'MPa'},
  'input':{'young_mpa':E,'poisson':nu,'force_n':a.force_n,'fixed_plane':'x_min','load_plane':'x_max','load_direction':'-Z'},
  'nodes':N,'tetrahedra':len(tets),'fixed_nodes':len(fixed_nodes),'load_nodes':len(load_nodes),
  'max_displacement_mm':float(np.linalg.norm(u.reshape(-1,3),axis=1).max()),
  'max_von_mises_mpa':float(stress.max()),'reaction_n':reaction_sum.tolist(),
  'force_balance_residual_n':float(np.linalg.norm(reaction_sum+force_sum)),
  'min_tet_volume_mm3':float(min(volumes)),
+ 'boundary_evidence':{'fixed_node_tags':[int(tags[i]) for i in fixed_nodes], 'loaded_node_tags':[int(tags[i]) for i in load_nodes],
+ 'load_representation':'equal nodal forces -Z on x_max; not surface quadrature',
+ 'applied_resultant_n':force_sum.tolist(),
+ 'applied_moment_about_origin_nmm':np.cross(xyz,F.reshape(-1,3)).sum(axis=0).tolist(),
+ 'element':'4-node linear tetrahedron, small-strain isotropic elasticity'},
  'limitations':'Linear elastic 4-node tetrahedra; nodal load approximation; no mesh convergence or experimental validation. Not suitable for approval.'}
 (out/'summary.json').write_text(json.dumps(result,indent=2))
 # Nodal displacement and cell von Mises in CSV for downstream postprocessing.

@@ -25,3 +25,11 @@ class ChainTests(unittest.TestCase):
             (root/'fem/summary.json').write_text('tampered')
             with self.assertRaises(ValueError): verify(root)
             with self.assertRaises(ValueError): verify(root, expected_case='0'*64)
+
+    def test_v2_omission_rejected(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)/'package'; shutil.copytree('evidence/wo001/e01',root)
+            manifest=json.loads((root/'manifest.json').read_text()); manifest['schema']='ives-evidence-v2'
+            (root/'manifest.json').write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError,'version 2'): verify(root)
