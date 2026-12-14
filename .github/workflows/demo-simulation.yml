@@ -71,8 +71,8 @@ jobs:
           set -euo pipefail
           RUN_ID="$GITHUB_RUN_ID"
           mkdir -p demo_results/latest "demo_results/history/$RUN_ID"
-          cp demo_results/results.json demo_results/report.png "demo_results/history/$RUN_ID/"
-          cp demo_results/results.json demo_results/report.png demo_results/latest/
+          cp demo_results/results.json demo_results/report.png demo_results/manifest.json "demo_results/history/$RUN_ID/"
+          cp demo_results/results.json demo_results/report.png demo_results/manifest.json demo_results/latest/
           python3 - <<'PY'
           import json,os,pathlib,datetime
           root=pathlib.Path('demo_results')
