@@ -1,0 +1,23 @@
+{
+  "schema": "ives-evidence-v1",
+  "case_id": "677633a08377d30d29043e31a7eb439d0e2a9dc6d7e6f4488af3cfb15bf57a4d",
+  "run_id": "c7e855c2dd414997bd732c10e15b93dc",
+  "artifacts": {
+    "assessment.json": "5a38cdfc0c4438917a88cbc424a75468dab00da8314ed311221b3b176f1a006e",
+    "cad/mesh3d.msh": "e275e9fc3eb8b467c32ac8efc6c2f88874ec34a736f04981499081edde64d455",
+    "cad/summary.json": "fe75ed565da6c171d18358f3f256a59d1125c0767b870c2ec046bcd11eb548d0",
+    "extraction.json": "77c4991ab41cc76010035e145ecdd6a1115b79deef6bc4c1fb8adb232be6fec2",
+    "fem/displacement.csv": "e96f76ae36253b28acf5d6285e30d96b792a654d318db4be39f0dcb6e7875695",
+    "fem/stress.csv": "ebc9e298bd81e97b82eefff9022f057f4def6a398f3609e87756f4c7f5af31c3",
+    "fem/summary.json": "c11cb215b2db647d92d1f0c31fbe1085ed9022c7e0ae947ba37f785159209afa",
+    "fem.log": "c12c4d8d4da67527963f3780aadec784c0f8bf52a0aeb89a32846e106c42e13a",
+    "inputs/dossier.json": "507cfe8e0de041d1cc05586b539b93c4df6074edd44c13aa266a364e68ec5d61",
+    "inputs/geometry.step": "607f8bafa5302474068afe1e7457662e526fd53c8d1a315d52487c8fbe867984",
+    "inputs/technical.txt": "79eedfb390ed1ad4b45624ecdc79897612d3024dacccfd89aeb100a697426f1b",
+    "mesh.log": "68f88d7fd3333999a4f83c13e2606fa5e21b5ab075c09d660b0961496ec6b0b8",
+    "normalized_case.json": "f2c78f36231d1d9ec1721505be8a7fed6e82902afb67a42ebfad71c995187469",
+    "plan.json": "0b4acbc3560cc4b2a692b886163962a489a25331a177ecd038af6ba26d7c5482",
+    "report_vi.md": "0231c525022805143a1ac372ac507847b077180d018bdde3978baf3f1291b7c8",
+    "validation.json": "d4ae9b4126b029d67456e06ae35c9768dd3675cd742fa27f9f5e8f12d34aaa88"
+  }
+}

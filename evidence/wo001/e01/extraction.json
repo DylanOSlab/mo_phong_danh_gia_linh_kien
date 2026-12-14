@@ -1,0 +1,8 @@
+{
+  "document": "inputs/technical.txt",
+  "text": "Synthetic bracket drawing notes. Units: mm. Overall dimensions: 80 x 40 x 8. Hole diameter: 12. This document is descriptive and has not been independently reconciled with CAD.\n",
+  "method": "plain UTF-8 text only",
+  "limitations": [
+    "No automatic drawing interpretation or dimensional reconciliation."
+  ]
+}

@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Mapping
 import json
 import math
+import re
 import subprocess
 import sys
 
@@ -78,7 +79,7 @@ def verify_evidence(dossier: Dossier, evidence: dict):
         raise CaseError('stale or mismatched evidence')
     if evidence.get('execution_status') != 'completed':
         raise CaseError('execution did not complete')
-    if not evidence.get('solver_version') or not evidence.get('result_sha256'):
+    if not evidence.get('solver_version') or not isinstance(evidence.get('result_sha256'), str) or not re.fullmatch(r'[0-9a-f]{64}', evidence['result_sha256']):
         raise CaseError('missing solver version or result identity')
     return {'numerical_verification': 'not established', 'physical_validation': 'not established',
             'engineering_acceptance': 'not assessed'}

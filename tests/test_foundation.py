@@ -18,7 +18,7 @@ class FoundationTests(unittest.TestCase):
     def test_stale_failed_evidence(self):
         with self.assertRaises(CaseError): verify_evidence(self.case, {'case_id':'wrong', 'execution_status':'completed'})
         with self.assertRaises(CaseError): verify_evidence(self.case, {'case_id':self.case.identity(), 'execution_status':'failed'})
-        evidence = {'case_id':self.case.identity(), 'execution_status':'completed', 'solver_version':'1', 'result_sha256':'abc'}
+        evidence = {'case_id':self.case.identity(), 'execution_status':'completed', 'solver_version':'1', 'result_sha256':'a'*64}
         self.assertEqual(verify_evidence(self.case, evidence)['engineering_acceptance'], 'not assessed')
     def test_failure_propagation(self):
         result = run_command([sys.executable, '-c', 'raise SystemExit(7)'], Path('.'))

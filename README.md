@@ -4,7 +4,7 @@ IVES is an evidence-oriented engineering assessment research project. Its V7 pro
 
 ## Status
 
-The `ives` Python package provides an initial typed dossier, input validation, explicit workflow planning, adapter availability registry, command execution and evidence/report checks. It does **not** yet connect arbitrary dossiers to legacy solvers, persist cases, validate physical results, or provide a connected web backend. Legacy entry points are unchanged. The root website is a static guide and published-demo viewer: it cannot upload or run analyses.
+The `ives` Python package provides an initial typed dossier, input validation, explicit workflow planning, adapter availability registry, command execution and evidence/report checks. A narrow structured dossier route connects actual STEP geometry to the existing 3D solver and persists per-run artifacts. It does not support arbitrary dossiers, physical validation, or a connected web backend. Legacy entry points are unchanged. The root website is a static guide and published-demo viewer: it cannot upload or run analyses.
 
 | Capability | Status |
 | --- | --- |
@@ -42,3 +42,17 @@ A future connected workflow will collect component geometry, material, requireme
 - `.github/workflows/`: V7 Actions; some publish generated results.
 
 For changes, use a branch, run the tests and relevant numerical workflows on isolated public samples, document deviations and evidence, and open a pull request. See [architecture](docs/architecture.md), [migration](docs/migration.md), [capability registry](docs/capabilities.md), and [verification](docs/verification.md).
+
+## Experimental structural chain (WO-001 continuation)
+
+Run one supported synthetic structured dossier end-to-end:
+
+```sh
+python -m pip install numpy scipy gmsh
+python -m ives.chain run examples/bracket/dossier.json --output ./runs
+python -m ives.chain verify ./runs/RUN_ID
+```
+
+The CLI accepts a JSON dossier with explicit units in field names, one STEP/STP and one UTF-8 `.txt` technical note in the dossier directory. It snapshots inputs, imports and meshes the actual STEP, invokes the existing 3D FEM, and produces a Vietnamese report and SHA-256 manifest in a unique run directory. Load must be `-Z` at `x_max` and clamp at `x_min`. Do not use untrusted data for production: intake is deliberately narrow and the FEM is research code. Checksums detect changes relative to the manifest; they do not authenticate a modified manifest.
+
+Two actual synthetic run packages are in `evidence/wo001/e01` and `evidence/wo001/e02`. They were executed with a dirty working tree based on the previous PR head; each package records the chain source hash. These are illustrative demonstrations, not engineering approval. Document interpretation, drawing-to-CAD conflict detection, analytical benchmarks, integrated 2D/Monte Carlo and broader solver support remain incomplete. Website work is frozen.

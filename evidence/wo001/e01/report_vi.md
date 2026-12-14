@@ -1,0 +1,12 @@
+# Báo cáo đánh giá kỹ thuật — synthetic-bracket
+
+Mã trường hợp: 9a092bd45dde7f20d435d9eed29f79a43ca622dd021e7fa7e63527d3f80986ad
+Mã lần chạy: 3ffc7c0367f144d4a2a6c0e1eb3fe023
+
+Hồ sơ gồm STEP và tài liệu văn bản mẫu. Vật liệu synthetic linear elastic, mô đun 2000 MPa, hệ số Poisson 0.35; lực 10 N theo -Z tại mặt x_max; mặt x_min ngàm. Các thông số là giả thiết được khai báo trong hồ sơ.
+
+Phương pháp: Gmsh/OpenCASCADE nhập STEP và chia lưới; FEM đàn hồi tuyến tính tứ diện bốn nút bằng SciPy. Lưới có 440 nút và 1169 phần tử.
+
+Chuyển vị lớn nhất: 0.181117548 mm; ứng suất von Mises lớn nhất: 1.18601647 MPa. Sai số cân bằng lực: 1.09e-11 N. So với ngưỡng chuyển vị minh họa 0.25 mm: below threshold. Đây là so sánh số trong phạm vi mô hình, không phải chấp nhận thiết kế.
+
+Chưa tự động đối chiếu kích thước từ tài liệu với CAD; chưa có kiểm tra hội tụ lưới, benchmark độc lập hay thử nghiệm vật lý. Chưa đánh giá mỏi, tải động, phi tuyến, công nghệ sản xuất hoặc độ bền thực tế. Không đủ bằng chứng kết luận an toàn hay phê duyệt sản xuất. Đề xuất kiểm tra điều kiện biên, tính chất vật liệu, hội tụ lưới và đối chiếu thí nghiệm trước khi sử dụng kết quả.
