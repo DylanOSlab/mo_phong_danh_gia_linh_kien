@@ -1,40 +1,44 @@
-# ONE PACKAGE V7: Tích hợp một nút RUN cho demo kỹ thuật
+# IVES — Intelligent Virtual Engineering System
 
-## Gói tổng hợp
+IVES is an evidence-oriented engineering assessment research project. Its V7 proof of concept generates a public bracket, creates a STEP and tetrahedral mesh using Gmsh/OpenCASCADE, and runs a custom SciPy linear-elastic FEM. A separate legacy 2D FEM / Monte Carlo demo is retained. Results are demonstrations, not engineering qualification or proof of physical accuracy.
 
-Gói này **giữ nguyên** các workflow, dashboard, mã nguồn và hợp đồng adapter của V5, V6, V6.1, đồng thời thêm:
+## Status
 
-- `pipeline/run_all.py`: điều phối CAD STEP mẫu → Gmsh 3D → FEM SciPy 3D → kiểm tra chất lượng → JSON tổng hợp.
-- `.github/workflows/full-demo.yml`: một workflow GitHub Actions chạy toàn bộ pipeline, lưu artifact và công bố báo cáo.
-- `index.html`: khu vực **RUN TÍCH HỢP**, hiển thị ứng suất, chuyển vị, số tứ diện, số cửa kiểm tra đạt và trạng thái từng bước.
-- Chế độ `convergence` tùy chọn: chạy thêm các kích thước lưới để xem độ nhạy sơ bộ. Không được coi là chứng nhận hội tụ.
+The `ives` Python package provides an initial typed dossier, input validation, explicit workflow planning, adapter availability registry, command execution and evidence/report checks. It does **not** yet connect arbitrary dossiers to legacy solvers, persist cases, validate physical results, or provide a connected web backend. Legacy entry points are unchanged. The root website is a static guide and published-demo viewer: it cannot upload or run analyses.
 
-## Cập nhật repository
+| Capability | Status |
+| --- | --- |
+| Gmsh/OpenCASCADE and SciPy FEM 3D | V7 demonstration; locally rerun in WO-001 |
+| SciPy 2D FEM / Monte Carlo | Legacy standalone implementation; not rerun in WO-001 |
+| Dossier validation and case planning | Foundation interfaces with unit tests; no user-facing persistence |
+| Code_Aster, FreeCAD, OpenFOAM, MBDyn, OpenRadioss, OpenTURNS, ParaView, NVIDIA NIM | Unavailable; planned only |
+| Engineering acceptance / physical validation | Not established |
 
-Giải nén ZIP, chép các file **vào thư mục gốc** repository, giữ nguyên đường dẫn. Đặc biệt:
+## Running
 
-- `index.html`
-- `pipeline/run_all.py`
-- `.github/workflows/full-demo.yml`
-- `cad/run_cad_mesh.py`
-- `structural/run_fem3d.py`
+Requires Python 3 and compatible NumPy, SciPy and Gmsh Python bindings and their system libraries. Use an isolated checkout: the legacy scripts write under `cad_results/`, `structural_results/`, and `pipeline_results/` and can overwrite working outputs. The tracked `latest/` and history snapshots are not modified by the local command.
 
-Không upload ZIP vào thư mục con. Không xóa workflow cũ nếu bạn còn cần xem lịch sử.
+```sh
+python -m pip install numpy scipy gmsh
+python pipeline/run_all.py
+python demo/run_demo.py --help
+python -m unittest discover -s tests -v
+python -m http.server 8000
+```
 
-## RUN
+Open `http://localhost:8000/` for the static website. Existing GitHub Actions include publishing steps; inspect them before dispatching, especially when working on a branch. Never submit confidential CAD, credentials or proprietary data to this public repository.
 
-1. GitHub → Actions → **RUN TOAN CHUOI - CAD Gmsh FEM3D** → Run workflow.
-2. Giữ thông số mặc định cho lượt đầu tiên (mesh 5 mm, Young 2000 MPa, Poisson 0.35, lực 10 N); để `convergence=false` nhằm chạy nhanh.
-3. Khi hoàn tất, tải artifact `full-chain-demo` để lấy STEP, MSH, CSV và JSON.
-4. Workflow công bố `pipeline_results/latest/summary.json` vào nhánh main. Mở website → **RUN TÍCH HỢP** → **Cập nhật toàn chuỗi**.
-5. Nếu lỗi publish: kiểm tra Settings → Actions → General → Workflow permissions → Read and write permissions.
+## User journey and limitations
 
-## Đã chạy thực tế và chưa chạy
+A future connected workflow will collect component geometry, material, requirements and measurements; assess missing or conflicting inputs; build a case plan; run supported solvers; and present traceable evidence and limitations. Today the available demonstration is a fixed synthetic bracket with explicit load and boundary assumptions. A successful run and force balance are not a mesh convergence study, experimental validation, safety determination, or approval to manufacture. AI is not a substitute for numerical solvers or engineering review.
 
-**Chuỗi demo có tính toán:** Gmsh OpenCASCADE tạo/nhập STEP mẫu, Gmsh chia lưới tứ diện, SciPy giải FEM đàn hồi tuyến tính, kiểm tra cân bằng phản lực, xuất JSON/CSV. GitHub Actions vẫn cần được chạy để xác nhận bản tích hợp này.
+## Layout
 
-**Chưa tích hợp thực thi:** FreeCAD binary, OpenFOAM ép nhựa, MBDyn, Code_Aster, OpenRadioss, OpenTURNS, ParaView và NVIDIA NIM. Những công nghệ này không thể chỉ nối tên phần mềm để tạo mô phỏng vật lý đúng. Cần adapter, mô hình vật liệu, điều kiện biên và kiểm chứng.
+- `ives/`: initial dossier, planning and evidence contracts.
+- `cad/`, `structural/`, `pipeline/`, `demo/`: preserved V7 execution paths.
+- `*_results/latest/`, `demo_results/history/`: published historical examples; do not overwrite.
+- `index.html`: static Vietnamese-facing introduction and links.
+- `docs/`: migration, verification, architecture and capability inventory.
+- `.github/workflows/`: V7 Actions; some publish generated results.
 
-## Bảo mật
-
-Repository công khai: chỉ dùng dữ liệu mẫu không nhạy cảm. Không đưa CAD nội bộ, thông số công ty, token GitHub hay NVIDIA_API_KEY vào repo hoặc API công khai.
+For changes, use a branch, run the tests and relevant numerical workflows on isolated public samples, document deviations and evidence, and open a pull request. See [architecture](docs/architecture.md), [migration](docs/migration.md), [capability registry](docs/capabilities.md), and [verification](docs/verification.md).
