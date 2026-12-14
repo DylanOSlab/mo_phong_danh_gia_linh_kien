@@ -1,0 +1,19 @@
+{
+  "schema": "simulation-adapter-contract-v1",
+  "input": {
+    "run_id": "github-actions-run-id",
+    "units": {"length": "m", "force": "N", "stress": "Pa", "temperature": "K"},
+    "geometry": {"path": "artifacts/model.step", "format": "STEP", "coordinate_system": "global"},
+    "materials": [{"id": "material-1", "density_kg_m3": null, "young_pa": null, "poisson": null}],
+    "boundary_conditions": [],
+    "artifacts_from_dependencies": [],
+    "solver": {"name": "OpenFOAM", "case_path": null}
+  },
+  "output": {
+    "status": "blocked",
+    "solver_version": null,
+    "artifacts": [],
+    "checks": {"units_consistent": false, "mesh_converged": false, "physics_validated": false},
+    "reason": "Requires real solver case, validated material model and installed adapter"
+  }
+}

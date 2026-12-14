@@ -1,0 +1,14 @@
+{
+  "schema": "simulation-chain-plan-v1",
+  "note": "Dependency graph, not an executed simulation. No claim of physical solver integration.",
+  "nodes": [
+    {"id":"cad", "tool":"FreeCAD", "requires":[], "produces":["model.step"], "state":"adapter_needed"},
+    {"id":"mesh", "tool":"Gmsh", "requires":["cad"], "produces":["mesh.msh"], "state":"demo_2d_only"},
+    {"id":"molding", "tool":"OpenFOAM", "requires":["cad","mesh"], "produces":["thermal_field","pressure_field"], "state":"specialized_injection_physics_needed"},
+    {"id":"loads", "tool":"MBDyn", "requires":["cad"], "produces":["load_history"], "state":"adapter_needed"},
+    {"id":"structural", "tool":"Code_Aster/OpenRadioss", "requires":["mesh","molding","loads"], "produces":["stress_field","displacement_field"], "state":"adapter_needed"},
+    {"id":"tolerance", "tool":"OpenTURNS", "requires":["structural"], "produces":["reliability_metrics"], "state":"adapter_needed"},
+    {"id":"report", "tool":"ParaView", "requires":["structural","tolerance"], "produces":["visual_report"], "state":"adapter_needed"}
+  ],
+  "gates": ["validated_geometry", "consistent_units", "material_data", "mesh_quality", "boundary_conditions", "solver_convergence", "experimental_reference"]
+}

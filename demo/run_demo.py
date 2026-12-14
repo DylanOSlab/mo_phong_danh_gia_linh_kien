@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Reproducible, real numerical proof-of-concept; not a 6-solver validation."""
-import json, math, subprocess, sys, argparse
+import json, math, subprocess, sys, argparse, os, datetime
 from pathlib import Path
 import numpy as np
 from scipy.sparse import lil_matrix
@@ -80,7 +80,31 @@ loads=rng.normal(abs(F),0.1*abs(F),samples); thicknesses=rng.normal(t,0.05*t,sam
 # bending stress at root for rectangular section: sigma=6FL/(t H^2) (thickness t is width)
 sigma=np.abs(6*loads*L/(thicknesses*H**2))
 result={'kind':'technical_demo','solvers':{'geometry_mesh':'Gmsh','structural':'custom Python SciPy 2D linear plane-stress FEM','uncertainty':'NumPy Monte Carlo','plots':'Matplotlib'},'not_connected':['OpenFOAM','MBDyn','Code_Aster','OpenRadioss','OpenTURNS','ParaView','NVIDIA NIM'], 'input':{'length_m':L,'height_m':H,'thickness_m':t,'E_Pa':E,'nu':nu,'load_N':F,'limit_MPa':args.limit_mpa},'mesh':{'nodes':n,'triangles':len(tris)},'fem':{'max_displacement_m':float(np.linalg.norm(disp,axis=1).max()),'max_von_mises_Pa':float(vm.max())},'uncertainty':{'samples':samples,'analytical_bending_stress_mean_Pa':float(sigma.mean()),'probability_exceeding_limit':float(np.mean(sigma>limit)),'probability_exceeding_5MPa':float(np.mean(sigma>limit)) if args.limit_mpa==5 else None}}
+# Transparent validation metrics: no assertion of engineering approval.
+result['quality']={'mesh_generated':bool(n>0 and len(tris)>0),
+    'fem_finite':bool(np.all(np.isfinite(u)) and np.all(np.isfinite(vm))),
+    'max_displacement_to_length':float(np.linalg.norm(disp,axis=1).max()/L),
+    'load_reaction_residual_N':float(abs((K.tocsr()@u-force)[2*left+1].sum()+F)),
+    'note':'Numerical sanity checks only; no mesh convergence study or experimental validation'}
+result['workflow']={'mode':'verified_partial_demo','stages':[
+ {'id':'geometry','tool':'Gmsh','status':'completed','artifact':'cantilever.geo'},
+ {'id':'meshing','tool':'Gmsh','status':'completed','artifact':'cantilever.msh'},
+ {'id':'structural','tool':'SciPy FEM','status':'completed','artifact':'results.json'},
+ {'id':'uncertainty','tool':'NumPy Monte Carlo','status':'completed','artifact':'results.json'},
+ {'id':'report','tool':'Matplotlib','status':'completed','artifact':'report.png'},
+ {'id':'injection_molding','tool':'OpenFOAM','status':'not_integrated'},
+ {'id':'multibody','tool':'MBDyn','status':'not_integrated'},
+ {'id':'advanced_structural','tool':'Code_Aster/OpenRadioss','status':'not_integrated'},
+ {'id':'uq_solver','tool':'OpenTURNS','status':'not_integrated'},
+ {'id':'postprocessing','tool':'ParaView','status':'not_integrated'}]}
 (OUT/'results.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
 fig,ax=plt.subplots(1,2,figsize=(11,4));im=ax[0].tripcolor(xy[:,0]*1000,xy[:,1]*1000,tris,facecolors=vm/1e6,edgecolors='none',cmap='viridis');fig.colorbar(im,ax=ax[0],label='Von Mises (MPa)');ax[0].set_title('FEM stress, sample cantilever');ax[0].set_xlabel('x (mm)');ax[0].set_ylabel('y (mm)');ax[0].set_aspect('equal');ax[1].hist(sigma/1e6,bins=45);ax[1].axvline(limit/1e6,color='red',linestyle='--',label=f'Illustrative limit ({args.limit_mpa:g} MPa)');ax[1].set_title('Analytical beam stress uncertainty');ax[1].set_xlabel('Stress (MPa)');ax[1].legend();fig.tight_layout();fig.savefig(OUT/'report.png',dpi=160);plt.close(fig)
 (OUT/'README.txt').write_text('DEMO ONLY: Gmsh mesh + custom SciPy FEM + NumPy uncertainty. No OpenFOAM, MBDyn, Code_Aster, OpenRadioss, OpenTURNS, ParaView or NVIDIA simulation was executed. Do not use for design approval.\n')
+# Stage manifest: machine-readable contract for future solver adapters.
+(OUT/'manifest.json').write_text(json.dumps({'schema':'simulation-manifest-v1',
+ 'run_id':os.environ.get('GITHUB_RUN_ID','local'),
+ 'generated_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+ 'units':{'length':'m','force':'N','stress':'Pa','displacement':'m'},
+ 'artifacts':['cantilever.geo','cantilever.msh','results.json','report.png'],
+ 'workflow':result['workflow'],'quality':result['quality']},indent=2))
 print(json.dumps(result,indent=2))
