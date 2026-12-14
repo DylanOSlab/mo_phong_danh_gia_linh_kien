@@ -43,6 +43,30 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Gmsh and Python scientific libraries
         run: |
+          set -euo pipefail
+          # Hosted runner occasionally has a stale Microsoft Ubuntu APT feed (403).
+          # Disable ONLY that third-party feed for this disposable runner.
+          sudo python3 - <<'PYAPT'
+          from pathlib import Path
+          for root in (Path('/etc/apt/sources.list.d'),):
+              if not root.exists():
+                  continue
+              for p in root.iterdir():
+                  if p.suffix not in ('.list', '.sources') or not p.is_file():
+                      continue
+                  text = p.read_text()
+                  if 'packages.microsoft.com' not in text:
+                      continue
+                  if p.suffix == '.list':
+                      lines = text.splitlines()
+                      text = '\n'.join(('# ' + line if 'packages.microsoft.com' in line and not line.lstrip().startswith('#') else line) for line in lines) + '\n'
+                  else:
+                      # Deb822: disable stanzas containing the Microsoft repository.
+                      stanzas = text.split('\n\n')
+                      text = '\n\n'.join(('Enabled: no\n' + x if 'packages.microsoft.com' in x and 'Enabled:' not in x else x) for x in stanzas)
+                  p.write_text(text)
+                  print('Disabled Microsoft APT source:', p)
+          PYAPT
           sudo apt-get update -qq
           sudo apt-get install -y gmsh python3-numpy python3-scipy python3-matplotlib
       - name: Run parameterized numerical demo
