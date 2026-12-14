@@ -1,0 +1,89 @@
+name: RUN TOAN CHUOI - CAD Gmsh FEM3D
+on:
+  workflow_dispatch:
+    inputs:
+      mesh_mm:
+        description: 'Mesh mm (2-10)'
+        required: true
+        default: '5'
+      young_mpa:
+        description: 'Young MPa (100-200000)'
+        required: true
+        default: '2000'
+      poisson:
+        description: 'Poisson 0-0.49'
+        required: true
+        default: '0.35'
+      force_n:
+        description: 'Load N (0.1-1000)'
+        required: true
+        default: '10'
+      convergence:
+        description: 'Run extra mesh sensitivity checks'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: integrated-demo-publish
+  cancel-in-progress: false
+jobs:
+  run-all:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install numerical dependencies
+        run: |
+          set -euo pipefail
+          sudo python3 - <<'PYAPT'
+          from pathlib import Path
+          root=Path('/etc/apt/sources.list.d')
+          if root.exists():
+              for p in root.iterdir():
+                  if p.suffix not in ('.list','.sources') or not p.is_file(): continue
+                  text=p.read_text()
+                  if 'packages.microsoft.com' not in text: continue
+                  if p.suffix=='.list':
+                      text='\n'.join('# '+line if 'packages.microsoft.com' in line and not line.lstrip().startswith('#') else line for line in text.splitlines())+'\n'
+                  else:
+                      text='\n\n'.join(('Enabled: no\n'+part if 'packages.microsoft.com' in part and 'Enabled:' not in part else part) for part in text.split('\n\n'))
+                  p.write_text(text)
+          PYAPT
+          sudo apt-get update -qq
+          sudo apt-get install -y gmsh python3-gmsh python3-numpy python3-scipy
+      - name: Run integrated pipeline
+        env:
+          MESH_MM: ${{ inputs.mesh_mm }}
+          YOUNG_MPA: ${{ inputs.young_mpa }}
+          POISSON: ${{ inputs.poisson }}
+          FORCE_N: ${{ inputs.force_n }}
+          CONVERGENCE: ${{ inputs.convergence }}
+        run: |
+          ARGS=(--mesh-mm "$MESH_MM" --young-mpa "$YOUNG_MPA" --poisson "$POISSON" --force-n "$FORCE_N")
+          if [ "$CONVERGENCE" = true ]; then ARGS+=(--convergence); fi
+          python3 pipeline/run_all.py "${ARGS[@]}"
+      - name: Upload all results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-chain-demo
+          path: |
+            pipeline_results/
+            cad_results/
+            structural_results/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Publish latest summary
+        run: |
+          set -euo pipefail
+          mkdir -p pipeline_results/latest
+          cp pipeline_results/summary.json pipeline_results/latest/summary.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add pipeline_results/latest/summary.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish integrated CAD FEM demo [skip ci]'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
