@@ -1,6 +1,35 @@
 name: Demo mo phong mien phi
 on:
   workflow_dispatch:
+    inputs:
+      length_mm:
+        description: 'Chieu dai dam (mm), 20-300'
+        required: true
+        default: '100'
+      height_mm:
+        description: 'Chieu cao (mm), 5-80'
+        required: true
+        default: '20'
+      thickness_mm:
+        description: 'Chieu day (mm), 1-30'
+        required: true
+        default: '4'
+      young_mpa:
+        description: 'Mo dun Young (MPa), 100-200000'
+        required: true
+        default: '2000'
+      poisson:
+        description: 'He so Poisson, 0-0.49'
+        required: true
+        default: '0.35'
+      force_n:
+        description: 'Do lon luc (N), 0.1-1000'
+        required: true
+        default: '10'
+      limit_mpa:
+        description: 'Nguong ung suat minh hoa (MPa), 0.1-1000'
+        required: true
+        default: '5'
 permissions:
   contents: write
 concurrency:
@@ -12,14 +41,24 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: true
       - name: Install Gmsh and Python scientific libraries
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y gmsh python3-numpy python3-scipy python3-matplotlib
-      - name: Run real mesh and numerical demo
-        run: python3 demo/run_demo.py
+      - name: Run parameterized numerical demo
+        env:
+          LENGTH_MM: ${{ inputs.length_mm }}
+          HEIGHT_MM: ${{ inputs.height_mm }}
+          THICKNESS_MM: ${{ inputs.thickness_mm }}
+          YOUNG_MPA: ${{ inputs.young_mpa }}
+          POISSON: ${{ inputs.poisson }}
+          FORCE_N: ${{ inputs.force_n }}
+          LIMIT_MPA: ${{ inputs.limit_mpa }}
+        run: |
+          python3 demo/run_demo.py \
+            --length-mm "$LENGTH_MM" --height-mm "$HEIGHT_MM" \
+            --thickness-mm "$THICKNESS_MM" --young-mpa "$YOUNG_MPA" \
+            --poisson "$POISSON" --force-n "$FORCE_N" --limit-mpa "$LIMIT_MPA"
       - name: Upload reports
         uses: actions/upload-artifact@v4
         with:
@@ -27,19 +66,31 @@ jobs:
           path: demo_results/
           if-no-files-found: error
           retention-days: 7
-      - name: Publish latest public demo results to GitHub Pages root
+      - name: Publish latest and history to main
         run: |
           set -euo pipefail
-          mkdir -p demo_results/latest
+          RUN_ID="$GITHUB_RUN_ID"
+          mkdir -p demo_results/latest "demo_results/history/$RUN_ID"
+          cp demo_results/results.json demo_results/report.png "demo_results/history/$RUN_ID/"
           cp demo_results/results.json demo_results/report.png demo_results/latest/
-          printf '{"run_id":"%s","commit":"%s","published_at":"%s"}\n' \
-            "$GITHUB_RUN_ID" "$GITHUB_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > demo_results/latest/metadata.json
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add demo_results/latest/results.json demo_results/latest/report.png demo_results/latest/metadata.json
-          if git diff --cached --quiet; then
-            echo "No changes to publish"
-          else
-            git commit -m "Publish latest public simulation demo results [skip ci]"
+          python3 - <<'PY'
+          import json,os,pathlib,datetime
+          root=pathlib.Path('demo_results')
+          run=os.environ['GITHUB_RUN_ID']
+          meta={'run_id':run,'commit':os.environ['GITHUB_SHA'],'published_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          (root/'latest'/'metadata.json').write_text(json.dumps(meta,indent=2))
+          idx=root/'history'/'index.json'
+          old=json.loads(idx.read_text()) if idx.exists() else []
+          result=json.loads((root/'results.json').read_text())
+          item={**meta,'input':result['input'],'max_stress_MPa':result['fem']['max_von_mises_Pa']/1e6,'max_displacement_mm':result['fem']['max_displacement_m']*1000,'probability':result['uncertainty']['probability_exceeding_limit']}
+          entries=[item]+[x for x in old if x.get('run_id')!=run]
+          idx.write_text(json.dumps(entries[:15],indent=2))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add demo_results/latest demo_results/history
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish simulation demo run $RUN_ID [skip ci]"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
