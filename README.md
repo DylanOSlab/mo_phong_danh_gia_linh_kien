@@ -1,39 +1,37 @@
-# Quy trình 6 công đoạn + NVIDIA NIM, bản RUN toàn chuỗi
+# Dashboard kết quả tự động + GitHub Actions
 
-## Điểm mới
-- Chỉ tải dữ liệu CAD hoặc ZIP **một lần** tại đầu quy trình; có thể thêm một tệp JSON thông số chung.
-- Nút **RUN TOÀN CHUỖI** tạo job trên backend, chạy lần lượt sáu adapter và chuyển `output_manifest.json` thành `input_manifest.json` của bước tiếp theo.
-- Theo dõi trạng thái từng bước, dừng job tại ranh giới giữa các bước, xuất cấu hình JSON.
-- Cấu hình từng bước nằm trong mục nâng cao, không bắt nhập lại các thông tin chung.
-- NVIDIA NIM dùng để hỏi đáp/rà soát, **không phải** API chạy FreeCAD/OpenFOAM/MBDyn/Code_Aster/OpenRadioss/OpenTURNS/ParaView.
+## Cập nhật repository
 
-## Chạy local
-Python 3.9+ (khuyến nghị 3.11). `cgi` đã bị loại bỏ từ Python 3.13 nên backend mẫu này dùng Python 3.9-3.12.
+Giữ nguyên đường dẫn ở **gốc** repository `DylanOSlab/mo_phong_danh_gia_linh_kien`:
 
-```bash
-export NVIDIA_API_KEY='YOUR_KEY'
-python3 server.py
-```
+- `index.html` (thay file cũ, có dashboard kết quả)
+- `.github/workflows/demo-simulation.yml` (thay workflow cũ)
+- `demo/run_demo.py` (script mô phỏng đã chạy thành công, giữ nguyên)
+- `server.py` (backend NVIDIA NIM / adapter, chưa chạy trên GitHub Pages)
+- `README.md`
 
-Mở http://127.0.0.1:8000.
+Đừng tải ZIP nguyên khối vào một thư mục con. Trên GitHub, upload từng file vào đúng đường dẫn. Với `.github/workflows/demo-simulation.yml`, dùng trình sửa file để thay nội dung.
 
-## Kết nối adapter bộ giải thực tế
-Đặt biến môi trường trên server cho từng adapter:
+## RUN và xem dashboard
 
-- `ADAPTER_FREECAD`
-- `ADAPTER_OPENFOAM`
-- `ADAPTER_MBDYN`
-- `ADAPTER_STRUCTURAL`
-- `ADAPTER_OPENTURNS`
-- `ADAPTER_PARAVIEW`
+1. Vào **Actions → Demo mo phong mien phi → Run workflow** trên branch `main`.
+2. Workflow chạy Gmsh, SciPy FEM, NumPy Monte Carlo và Matplotlib.
+3. Sau khi hoàn thành, workflow **commit** `demo_results/latest/results.json`, `report.png`, `metadata.json` vào nhánh `main` bằng `GITHUB_TOKEN` của GitHub Actions.
+4. Website GitHub Pages dùng URL raw của nhánh `main` để đọc kết quả, nên không cần đợi Pages build lại sau mỗi lần RUN. Mở website và bấm **Cập nhật kết quả**. Không cần tải artifact ZIP.
+5. Có thể bấm **NVIDIA phân tích kết quả** để gửi JSON vào trợ lý, **chỉ hoạt động khi đã triển khai backend `/api/chat` và NVIDIA_API_KEY**. Không đưa key vào JavaScript.
 
-Giá trị là lệnh executable tin cậy do quản trị viên cài đặt. Backend gọi mỗi adapter với 2 tham số cuối: `input_manifest.json` và `output_manifest.json`.
+### Nếu workflow lỗi ở bước Publish
 
-Adapter phải ghi JSON `{"artifacts": ["/absolute/path/inside/job/output.dat"]}`. File artifact phải tồn tại trong thư mục job. Bước tiếp theo nhận danh sách artifact của bước trước. Các adapter cần tự chuyển đổi đơn vị, mesh, vật liệu, dữ liệu tải, format tương thích và kiểm tra kết quả; chưa có adapter mẫu cho từng phần mềm.
+Kiểm tra **Settings → Actions → General → Workflow permissions → Read and write permissions**, sau đó chạy workflow mới. Chính sách tổ chức có thể khóa tùy chọn này; nếu bị khóa, phải nhờ quản trị viên hoặc chọn phương án deploy khác. `contents: write` trong YAML là cần thiết nhưng không vượt qua chính sách repository.
 
-**Không cấu hình adapter:** RUN tạo job, nhận file, sau đó dừng ở CAD với trạng thái `blocked`. Đây là hành vi đúng, không giả lập kết quả.
+### Nếu dashboard báo HTTP 404
 
-## Triển khai
-GitHub Pages chỉ host HTML, không chạy Python. Để RUN và hỏi NVIDIA hoạt động trên trang GitHub Pages, deploy backend riêng và cấu hình reverse proxy cho `/api/jobs`, `/api/chat`, `/api/status`, hoặc thay URL API frontend sang địa chỉ backend có CORS/auth phù hợp.
+- Kiểm tra `demo_results/latest/results.json` tồn tại ở thư mục gốc trên nhánh main.
+- Kiểm tra kết quả raw tại `https://raw.githubusercontent.com/DylanOSlab/mo_phong_danh_gia_linh_kien/main/demo_results/latest/results.json` và đảm bảo repository công khai.
+- Bấm cập nhật kết quả hoặc tải lại trang sau khi Pages deploy.
 
-Backend hiện là nguyên mẫu phát triển: chưa có xác thực, rate limit, cleanup job, quản lý tiến trình dừng giữa bước, lưu trữ bền vững hay cơ chế sandbox cho bộ giải. **Không công khai trực tiếp ra Internet khi chưa bổ sung các biện pháp này.** Không đưa NVIDIA_API_KEY lên GitHub.
+## Phạm vi kỹ thuật
+
+Bài toán mẫu công khai: dầm công-xôn 100 × 20 mm, dày 4 mm, tải 10 N, E = 2 GPa. Gmsh tạo lưới; SciPy FEM 2D đàn hồi tuyến tính; NumPy Monte Carlo trên công thức ứng suất uốn giải tích; Matplotlib tạo ảnh. **Chưa tích hợp 6 bộ giải** OpenFOAM/MBDyn/Code_Aster/OpenRadioss/OpenTURNS/ParaView. Không dùng số liệu mẫu để phê duyệt thiết kế.
+
+**Bảo mật:** Workflow commit kết quả vào repository **công khai**. Không dùng CAD nội bộ, dữ liệu công ty hoặc thông tin khách hàng. Việc phân tích NVIDIA qua API cũng phải được phê duyệt trước khi gửi dữ liệu thực.
