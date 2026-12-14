@@ -21,7 +21,8 @@
     "thickness_m": 0.004,
     "E_Pa": 2000000000.0,
     "nu": 0.35,
-    "load_N": -10.0
+    "load_N": -10.0,
+    "limit_MPa": 5.0
   },
   "mesh": {
     "nodes": 185,
@@ -34,6 +35,7 @@
   "uncertainty": {
     "samples": 10000,
     "analytical_bending_stress_mean_Pa": 3760353.901273687,
+    "probability_exceeding_limit": 0.003,
     "probability_exceeding_5MPa": 0.003
   }
 }

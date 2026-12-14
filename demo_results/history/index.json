@@ -1,0 +1,19 @@
+[
+  {
+    "run_id": "49231638139",
+    "commit": "6bfd54fc5488c61c1f6bffe2aa6a6a1abca7b093",
+    "published_at": "2026-12-14T07:01:29.114496+00:00",
+    "input": {
+      "length_m": 0.1,
+      "height_m": 0.02,
+      "thickness_m": 0.004,
+      "E_Pa": 2000000000.0,
+      "nu": 0.35,
+      "load_N": -10.0,
+      "limit_MPa": 5.0
+    },
+    "max_stress_MPa": 3.581258735875735,
+    "max_displacement_mm": 0.615156333622502,
+    "probability": 0.003
+  }
+]

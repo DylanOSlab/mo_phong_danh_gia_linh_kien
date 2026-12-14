@@ -1,0 +1,41 @@
+{
+  "kind": "technical_demo",
+  "solvers": {
+    "geometry_mesh": "Gmsh",
+    "structural": "custom Python SciPy 2D linear plane-stress FEM",
+    "uncertainty": "NumPy Monte Carlo",
+    "plots": "Matplotlib"
+  },
+  "not_connected": [
+    "OpenFOAM",
+    "MBDyn",
+    "Code_Aster",
+    "OpenRadioss",
+    "OpenTURNS",
+    "ParaView",
+    "NVIDIA NIM"
+  ],
+  "input": {
+    "length_m": 0.1,
+    "height_m": 0.02,
+    "thickness_m": 0.004,
+    "E_Pa": 2000000000.0,
+    "nu": 0.35,
+    "load_N": -10.0,
+    "limit_MPa": 5.0
+  },
+  "mesh": {
+    "nodes": 185,
+    "triangles": 308
+  },
+  "fem": {
+    "max_displacement_m": 0.000615156333622502,
+    "max_von_mises_Pa": 3581258.735875735
+  },
+  "uncertainty": {
+    "samples": 10000,
+    "analytical_bending_stress_mean_Pa": 3760353.901273687,
+    "probability_exceeding_limit": 0.003,
+    "probability_exceeding_5MPa": 0.003
+  }
+}
