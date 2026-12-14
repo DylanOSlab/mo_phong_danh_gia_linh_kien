@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Reproducible, real numerical proof-of-concept; not a 6-solver validation."""
-import json, math, subprocess, sys
+import json, math, subprocess, sys, argparse
 from pathlib import Path
 import numpy as np
 from scipy.sparse import lil_matrix
@@ -12,9 +12,23 @@ import matplotlib.pyplot as plt
 ROOT=Path(__file__).resolve().parent.parent
 OUT=ROOT/'demo_results'; OUT.mkdir(exist_ok=True)
 # 2D plane-stress cantilever in SI units, generated and meshed by Gmsh.
-L,H,t=0.10,0.020,0.004
-E,nu=2.0e9,0.35
-F=-10.0 # N, downward load on right edge
+parser=argparse.ArgumentParser(description='Parameterized cantilever FEM demonstration')
+parser.add_argument('--length-mm',type=float,default=100)
+parser.add_argument('--height-mm',type=float,default=20)
+parser.add_argument('--thickness-mm',type=float,default=4)
+parser.add_argument('--young-mpa',type=float,default=2000)
+parser.add_argument('--poisson',type=float,default=0.35)
+parser.add_argument('--force-n',type=float,default=10)
+parser.add_argument('--limit-mpa',type=float,default=5)
+args=parser.parse_args()
+for key,low,high in [('length_mm',20,300),('height_mm',5,80),('thickness_mm',1,30),('young_mpa',100,200000),('force_n',0.1,1000),('limit_mpa',0.1,1000)]:
+    val=getattr(args,key)
+    if not math.isfinite(val) or not low<=val<=high: parser.error(f'{key} must be between {low} and {high}')
+if not 0<=args.poisson<0.49: parser.error('poisson must be in [0, 0.49)')
+L,H,t=args.length_mm/1000,args.height_mm/1000,args.thickness_mm/1000
+E,nu=args.young_mpa*1e6,args.poisson
+F=-args.force_n
+limit=args.limit_mpa*1e6
 geo=f'''SetFactory("Built-in");
 Point(1)={{0,0,0,0.004}}; Point(2)={{{L},0,0,0.004}};
 Point(3)={{{L},{H},0,0.004}}; Point(4)={{0,{H},0,0.004}};
@@ -62,11 +76,11 @@ for tri in tris:
 vm=np.array(vm)
 # Actual uncertainty propagation for beam analytical stress (separate from FEM), not OpenTURNS.
 rng=np.random.default_rng(2027); samples=10000
-loads=rng.normal(10,1,samples); thicknesses=rng.normal(t,0.0002,samples)
+loads=rng.normal(abs(F),0.1*abs(F),samples); thicknesses=rng.normal(t,0.05*t,samples)
 # bending stress at root for rectangular section: sigma=6FL/(t H^2) (thickness t is width)
-sigma=np.abs(6*loads*L/(thicknesses*H**2));limit=5e6
-result={'kind':'technical_demo','solvers':{'geometry_mesh':'Gmsh','structural':'custom Python SciPy 2D linear plane-stress FEM','uncertainty':'NumPy Monte Carlo','plots':'Matplotlib'},'not_connected':['OpenFOAM','MBDyn','Code_Aster','OpenRadioss','OpenTURNS','ParaView','NVIDIA NIM'], 'input':{'length_m':L,'height_m':H,'thickness_m':t,'E_Pa':E,'nu':nu,'load_N':F},'mesh':{'nodes':n,'triangles':len(tris)},'fem':{'max_displacement_m':float(np.linalg.norm(disp,axis=1).max()),'max_von_mises_Pa':float(vm.max())},'uncertainty':{'samples':samples,'analytical_bending_stress_mean_Pa':float(sigma.mean()),'probability_exceeding_5MPa':float(np.mean(sigma>limit))}}
+sigma=np.abs(6*loads*L/(thicknesses*H**2))
+result={'kind':'technical_demo','solvers':{'geometry_mesh':'Gmsh','structural':'custom Python SciPy 2D linear plane-stress FEM','uncertainty':'NumPy Monte Carlo','plots':'Matplotlib'},'not_connected':['OpenFOAM','MBDyn','Code_Aster','OpenRadioss','OpenTURNS','ParaView','NVIDIA NIM'], 'input':{'length_m':L,'height_m':H,'thickness_m':t,'E_Pa':E,'nu':nu,'load_N':F,'limit_MPa':args.limit_mpa},'mesh':{'nodes':n,'triangles':len(tris)},'fem':{'max_displacement_m':float(np.linalg.norm(disp,axis=1).max()),'max_von_mises_Pa':float(vm.max())},'uncertainty':{'samples':samples,'analytical_bending_stress_mean_Pa':float(sigma.mean()),'probability_exceeding_limit':float(np.mean(sigma>limit)),'probability_exceeding_5MPa':float(np.mean(sigma>limit)) if args.limit_mpa==5 else None}}
 (OUT/'results.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
-fig,ax=plt.subplots(1,2,figsize=(11,4));im=ax[0].tripcolor(xy[:,0]*1000,xy[:,1]*1000,tris,facecolors=vm/1e6,edgecolors='none',cmap='viridis');fig.colorbar(im,ax=ax[0],label='Von Mises (MPa)');ax[0].set_title('FEM stress, sample cantilever');ax[0].set_xlabel('x (mm)');ax[0].set_ylabel('y (mm)');ax[0].set_aspect('equal');ax[1].hist(sigma/1e6,bins=45);ax[1].axvline(limit/1e6,color='red',linestyle='--',label='Illustrative limit');ax[1].set_title('Analytical beam stress uncertainty');ax[1].set_xlabel('Stress (MPa)');ax[1].legend();fig.tight_layout();fig.savefig(OUT/'report.png',dpi=160);plt.close(fig)
+fig,ax=plt.subplots(1,2,figsize=(11,4));im=ax[0].tripcolor(xy[:,0]*1000,xy[:,1]*1000,tris,facecolors=vm/1e6,edgecolors='none',cmap='viridis');fig.colorbar(im,ax=ax[0],label='Von Mises (MPa)');ax[0].set_title('FEM stress, sample cantilever');ax[0].set_xlabel('x (mm)');ax[0].set_ylabel('y (mm)');ax[0].set_aspect('equal');ax[1].hist(sigma/1e6,bins=45);ax[1].axvline(limit/1e6,color='red',linestyle='--',label=f'Illustrative limit ({args.limit_mpa:g} MPa)');ax[1].set_title('Analytical beam stress uncertainty');ax[1].set_xlabel('Stress (MPa)');ax[1].legend();fig.tight_layout();fig.savefig(OUT/'report.png',dpi=160);plt.close(fig)
 (OUT/'README.txt').write_text('DEMO ONLY: Gmsh mesh + custom SciPy FEM + NumPy uncertainty. No OpenFOAM, MBDyn, Code_Aster, OpenRadioss, OpenTURNS, ParaView or NVIDIA simulation was executed. Do not use for design approval.\n')
 print(json.dumps(result,indent=2))
