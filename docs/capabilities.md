@@ -5,3 +5,10 @@
 - **Legacy preserved:** standalone V7 3D and 2D/Monte Carlo scripts and historical artifacts; `run` and `beam` compatibility entry points.
 - **Not integrated/verified:** FreeCAD executable, Code_Aster, OpenFOAM, MBDyn, OpenRadioss, OpenTURNS, PyVista and NVIDIA NIM. A VTK field file is not a separate solver.
 - **Not established:** trustworthy positive requirement decision based on verified convergence; independent 3D benchmark; arbitrary drawings, OCR, GD&T, holes or general measurements; verified materials; physical validation; general-purpose manufacturing or arbitrary boundary conditions; complete canonical lineage; resilient recovery from interruption.
+
+## Latest bounded additions
+
+- CONNECTED: 3D tet4 manufactured affine patch with two meshes and predeclared analytical error checks, scoped to the patch only; uniform triangular-face traction as an explicit alternative to V7 equal-nodal loading.
+- CONNECTED: rectangular-bar, constant-conductivity steady 1D thermal analysis with supplied temperatures and material parameters and analytic comparison; no thermal–structural coupling.
+- CONNECTED: optional illustrative synthetic material reference with explicit conflict checks; no real grade or certification.
+- UNRESOLVED: bracket mesh convergence, independent structural solver, physical validation, positive decision for the bracket or general case, and general thermal/CFD/dynamics applications.

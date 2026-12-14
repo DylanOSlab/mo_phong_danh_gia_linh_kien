@@ -26,3 +26,14 @@ python -m ives.chain verify ./studies/STUDY_ID
 ```
 
 Refinement protocol requires exactly three descending target sizes >=2 mm, the fixed supported solver/load/constraint and a predeclared relative-change threshold. Its `STABLE_TREND_ONLY` is not numerical verification; no positive engineering gate is enabled. The 2×2 DOE varies only declared force and modulus; explicit source-document conflicts are blocked. Tests of measurement intervals use synthetic data; readings must specify axis, measured value, uncertainty and source. Bounds use the dossier's declared dimensional tolerance and do not establish calibration or product conformance. Field VTK contains real nodal displacement and element stress, but visualization is not physical validation. An optional beam route is blocked for nonrectangular geometries or failed simple slenderness screening while retaining 3D results.
+
+## Current campaign
+
+```
+python -m ives.chain benchmark3d --protocol examples/benchmark3d_protocol.json --output ./studies
+python -m ives.chain refine examples/bracket_surface/dossier.json --protocol examples/surface_refinement_protocol.json --output ./studies
+python -m ives.chain assess examples/beam_pdf/dossier.json --output ./runs
+python -m ives.chain verify ./studies/STUDY_ID
+```
+
+The sample common dossier requests structural, beam and independent steady 1D thermal analyses. The 3D manufactured benchmark uses exact affine boundary displacement, not the bracket's traction boundary; its positive comparison cannot be applied to bracket requirements. See the model limitations and pre-merge readiness document.

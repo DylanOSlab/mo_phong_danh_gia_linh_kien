@@ -27,3 +27,9 @@ New 3D runs preserve the numeric above/below comparison but set the requirement 
 ## M4 research protocol
 
 `examples/refinement_protocol.json` declares 5/3/2 mm target sizes, 5% relative-change threshold, max-displacement metric, legacy tet4 solver, equal nodal end load and x-min clamp before the next clean rerun. A stable trend is not called verified: benchmark and model/load verification remain necessary. The existing 3D decision stays INDETERMINATE. The DOE protocol prespecifies force 5/10 N and modulus 2000/4000 MPa. VTK must be independently read and checked against solver point/cell counts and peak stress. Axis measurement uncertainty intervals use synthetic data and declared tolerance; they do not establish calibration. SHA-256 manifests remain unsigned.
+
+## 3D manufactured affine patch and surface traction
+
+The predeclared `examples/benchmark3d_protocol.json` uses a 20×10×10 mm box, E=2000 MPa, nu=0.3, prescribed affine uniaxial strain 0.001 on all exterior faces, and two Gmsh target sizes 5 and 3 mm. The exact field is u=(eps*x, -nu*eps*y, -nu*eps*z), with von Mises stress E*eps=2 MPa. Allowed errors are 1e-9 mm displacement and 1e-7 MPa stress; positive status is restricted to this patch and its scope. Solver and analytical solutions are distinct computations but share the numerical implementation under test; this is not an independent solver or physical validation.
+
+`uniform_surface` integrates triangular surface loads; `equal_nodal` is the preserved V7 default. The surface refinement protocol retains 5/3/2 mm and a 5% threshold; metrics and actual resultant moments must be read before drawing conclusions. The 1D thermal numerical comparison checks only steady constant-k conduction with insulated sides and specified endpoint temperatures.

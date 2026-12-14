@@ -25,7 +25,7 @@ def run(dossier,output):
         raw=path.read_bytes()
         if len(raw)>1000000: raise ValueError('dossier exceeds size limit')
         d=json.loads(raw); methods=d.get('analyses')
-        if not isinstance(methods,list) or not methods or len(set(methods))!=len(methods) or 'structural_3d' not in methods or any(x not in ('structural_3d','beam_2d_uncertainty') for x in methods):
+        if not isinstance(methods,list) or not methods or len(set(methods))!=len(methods) or 'structural_3d' not in methods or any(x not in ('structural_3d','beam_2d_uncertainty','thermal_1d') for x in methods):
             raise ValueError('analyses must include structural_3d; unsupported or duplicate method')
         if 'beam_2d_uncertainty' in methods:
             model=d.get('beam_model',{}); u=model.get('uncertainty',{})
@@ -34,6 +34,9 @@ def run(dossier,output):
                 if not number(u.get(k),lo,hi): raise ValueError('invalid uncertainty '+k)
             if not isinstance(u.get('seed'),int) or isinstance(u['seed'],bool) or not 0<=u['seed']<=2**32-1: raise ValueError('invalid uncertainty seed')
             if not isinstance(u.get('source'),str) or not u['source'].strip(): raise ValueError('uncertainty source required')
+        from .materials import reconcile as reconcile_material
+        catalog_record=reconcile_material(d)
+        if catalog_record is not None:write(outer/'material_reference.json',catalog_record)
         write(outer/'component_input.json',d)
         status['state']='RUNNING_3D';write(outer/'state.json',status)
         case3=execute_3d(path,outer/'structural')
@@ -78,6 +81,19 @@ def run(dossier,output):
                 bp=execute_beam(outer/'derived_beam_dossier.json',outer/'beam');verify_run(bp)
                 beam=json.loads((bp/'results/results.json').read_text());status['stages'].append({'name':'beam_2d_uncertainty','state':'COMPLETED','run_id':bp.name,'applicability':'rectangular box volume/extent screening; thin beam approximation not verified'})
         else: status['stages'].append({'name':'beam_2d_uncertainty','state':'NOT_REQUESTED','reason':'not selected by dossier'})
+        thermal=None
+        if 'thermal_1d' in methods:
+            dims=geom['cad_extent_mm'];bounding_volume=math.prod(dims)
+            if cad['solid_count']!=1 or abs(cad['cad_volume_mm3']-bounding_volume)>max(.001*bounding_volume,.01):
+                status['stages'].append({'name':'thermal_1d','state':'BLOCKED','reason':'rectangular uniform bar screening not met'})
+            else:
+                from .thermal import solve as solve_thermal
+                try:
+                    thermal=solve_thermal(dims,d.get('thermal'))
+                    write(outer/'thermal_assessment.json',thermal)
+                    status['stages'].append({'name':'thermal_1d','state':'COMPLETED','artifact':'thermal_assessment.json','scope':'independent steady 1D conduction'})
+                except (ValueError,ArithmeticError) as exc:
+                    status['stages'].append({'name':'thermal_1d','state':'BLOCKED','reason':str(exc)})
         from .intelligence import insights
         source_path='structural/'+case3.name+'/assessment.json'
         findings=insights(result,measurements,geometry_details,source_path);write(outer/'insights.json',findings)
@@ -91,6 +107,11 @@ def run(dossier,output):
             line=(f"Dầm 2D cùng kích thước, vật liệu và lực: chuyển vị {f['max_displacement_m']*1000:.6g} mm, ứng suất {f['max_von_mises_Pa']/1e6:.6g} MPa. "
                   f"Monte Carlo mô hình dầm giải tích ({u['samples']} mẫu, seed {u['seed']}) có tỷ lệ vượt ngưỡng {u['probability_exceeding_limit']:.6g}; không phải xác suất hỏng 3D. "
                   "Hình học và điều kiện tải được đối chiếu theo phạm vi mô hình; mặt phẳng 2D giả định ứng suất phẳng và không tương đương chính xác 3D.")
+        thermal_text='Không yêu cầu phân tích nhiệt 1D hoặc phương pháp bị chặn.'
+        if thermal:
+            thermal_text=(f"Dẫn nhiệt 1D ổn định, hai đầu {thermal['boundary_temperature_c']} °C, hệ số {thermal['conductivity_w_mk']} W/(m·K): "
+                          f"dòng nhiệt {thermal['heat_flow_w']:.6g} W. So sánh giải tích số: {thermal['numerical_verification']}; "
+                          "giả thiết thành bên cách nhiệt, không sinh nhiệt, không tiếp xúc hay chuyển tiếp; chưa xác nhận vật lý.")
         suggestions='; '.join(x['recommendation_vi'] for x in findings['findings'])
         rule_text='Chưa khai báo quy tắc sàng lọc hình học.' if 'rule' not in geometry_details else f"Sàng lọc hình học (không mô phỏng sản xuất): {geometry_details['rule']}."
         measurement_text='Không có dữ liệu đo.' if not measurements else 'So sánh số đo với dung sai khai báo: '+ '; '.join(f"{m['axis']}: {m['measured_mm']} ± {m['uncertainty_mm']} mm — {m['comparison']}" for m in measurements)+'. Chưa xác thực hiệu chuẩn; không là chứng nhận phù hợp.'
@@ -99,7 +120,7 @@ def run(dossier,output):
                 f"Vật liệu {d['material']['name']}, E={d['material']['young_mpa']} MPa, Poisson={d['material']['poisson']}; lực {d['load']['force_n']} N theo -Z, mặt x_min ngàm. "
                 "Đây là đầu vào và giả thiết do hồ sơ cung cấp, chưa xác minh vật liệu thực.\n\n"
                 f"FEM 3D: chuyển vị cực đại {result['requirement']['value_mm']:.6g} mm; ứng suất {result['stress_mpa']:.6g} MPa. "
-                f"Ngưỡng chuyển vị {result['requirement']['limit_mm']} mm; so sánh số {result['requirement']['raw_comparison']}, quyết định KHÔNG XÁC ĐỊNH: chưa có bằng chứng hội tụ phù hợp.\n\n{measurement_text}\n\n{rule_text}\n\n{line}\n\n"
+                f"Ngưỡng chuyển vị {result['requirement']['limit_mm']} mm; so sánh số {result['requirement']['raw_comparison']}, quyết định KHÔNG XÁC ĐỊNH: chưa có bằng chứng hội tụ phù hợp.\n\n{measurement_text}\n\n{rule_text}\n\n{line}\n\n{thermal_text}\n\n"
                 f"Chưa xác nhận vật lý, độ bền mỏi, tải động, phi tuyến, công nghệ sản xuất hay chấp nhận thiết kế. Đề xuất nghiên cứu: {suggestions} Manifest không ký; kiểm tra hash không chứng minh nguồn gốc.\n")
         (outer/'report_vi.md').write_text(report,encoding='utf-8');write(outer/'state.json',status)
         hashes={str(p.relative_to(outer)):digest(p) for p in sorted(outer.rglob('*')) if p.is_file() and p!=outer/'manifest.json'}
@@ -122,11 +143,21 @@ def verify(folder,expected_case=None,expected_manifest=None):
     a=json.loads((folder/'assessment.json').read_text());report=(folder/'report_vi.md').read_text()
     if a.get('case_id')!=m.get('case_id') or a.get('run_id')!=m.get('run_id') or m['case_id'] not in report or m['run_id'] not in report or (expected_case and expected_case!=m['case_id']): raise ValueError('component identity mismatch')
     d=json.loads((folder/'component_input.json').read_text())
+    if d.get('material',{}).get('catalog_id') is not None:
+        from .materials import reconcile as reconcile_material
+        if 'material_reference.json' not in items or json.loads((folder/'material_reference.json').read_text())!=reconcile_material(d):raise ValueError('material reference mismatch')
     stage_names=[x.get('name') for x in a.get('stages',[]) if x.get('state')=='COMPLETED']
     if not stage_names or stage_names[0]!='structural_3d' or len(stage_names)!=len(set(stage_names)): raise ValueError('invalid component plan')
     geometry_reference=None
     for stage in a['stages']:
         if stage['state']=='COMPLETED':
+            if stage['name']=='thermal_1d':
+                if stage.get('artifact')!='thermal_assessment.json' or 'thermal_assessment.json' not in items or geometry_reference is None:raise ValueError('thermal artifact missing')
+                from .thermal import solve as solve_thermal
+                dim=geometry_reference['cad_extent_mm'];box=math.prod(dim)
+                if cad_reference['solid_count']!=1 or abs(cad_reference['cad_volume_mm3']-box)>max(.001*box,.01):raise ValueError('thermal geometry scope mismatch')
+                if json.loads((folder/'thermal_assessment.json').read_text())!=solve_thermal(dim,d.get('thermal')):raise ValueError('thermal calculation mismatch')
+                continue
             if stage['name'] not in ('structural_3d','beam_2d_uncertainty') or not re.fullmatch('[0-9a-f]{32}',stage['run_id']): raise ValueError('invalid stage identity')
             parent='structural' if stage['name']=='structural_3d' else 'beam'
             prefix=parent+'/'+stage['run_id']+'/'
@@ -164,6 +195,9 @@ def verify(folder,expected_case=None,expected_manifest=None):
         current_measurements=json.loads((folder/'measurement_assessment.json').read_text())['items'] if 'measurement_csv' in d else []
         expected_insights=insights(child_result,current_measurements,geometry_analysis,'structural/'+a['stages'][0]['run_id']+'/assessment.json')
         if json.loads((folder/'insights.json').read_text())!=expected_insights:raise ValueError('insights mismatch')
+    thermal_status=[s for s in a['stages'] if s.get('name')=='thermal_1d']
+    if 'thermal_1d' in d['analyses'] and (len(thermal_status)!=1 or thermal_status[0]['state'] not in ('COMPLETED','BLOCKED')):raise ValueError('thermal stage status mismatch')
+    if 'thermal_1d' not in d['analyses'] and thermal_status:raise ValueError('unexpected thermal stage')
     beam_status=[s for s in a['stages'] if s.get('name')=='beam_2d_uncertainty']
     if len(beam_status)!=1 or ('beam_2d_uncertainty' in d['analyses'] and beam_status[0]['state'] not in ('COMPLETED','BLOCKED')) or ('beam_2d_uncertainty' not in d['analyses'] and beam_status[0]['state']!='NOT_REQUESTED'):raise ValueError('requested method status mismatch')
     return {'integrity':'verified','case_id':m['case_id'],'run_id':m['run_id']}

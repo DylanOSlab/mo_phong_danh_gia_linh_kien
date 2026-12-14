@@ -1,0 +1,7 @@
+{
+ "benchmark":"3d_affine_uniaxial_patch", "box_mm":[20,10,10], "mesh_mm":[5,3],
+ "young_mpa":2000, "poisson":0.3, "strain":0.001,
+ "max_displacement_error_mm":1e-9, "max_stress_error_mpa":1e-7,
+ "max_seconds_per_run":180,
+ "scope":"affine uniaxial manufactured solution under exact boundary displacement; not verification of the legacy end-load bracket"
+}

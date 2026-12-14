@@ -22,7 +22,7 @@ def execute_beam(dossier,output):
     (folder/'dossier.json').write_bytes(raw)
     cmd=[sys.executable,str(ROOT/'demo/run_demo.py'),'--output',str(folder/'results')]
     for name in FIELDS: cmd.extend(['--'+name.replace('_','-'),str(d[name])])
-    path=str(Path(sys.executable).resolve().parent)+os.pathsep+str(Path.home()/'.local/bin')+os.pathsep+os.environ.get('PATH','')
+    path=str(Path(sys.executable).absolute().parent)+os.pathsep+str(Path.home()/'.local/bin')+os.pathsep+os.environ.get('PATH','')
     try:
         p=subprocess.run(cmd,cwd=ROOT,text=True,capture_output=True,timeout=180,env={**os.environ,'PATH':path,'OPENBLAS_NUM_THREADS':'1'})
         (folder/'execution.log').write_text(p.stdout+'\n'+p.stderr,encoding='utf-8')

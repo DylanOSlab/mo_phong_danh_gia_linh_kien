@@ -40,6 +40,10 @@ def input_file(root, name, extensions):
 
 def verify(folder, expected_case=None, expected_manifest=None):
     folder=Path(folder).resolve(); manifest=json.loads((folder/'manifest.json').read_text(encoding='utf-8'))
+    if manifest.get('schema')=='ives-affine-benchmark-evidence-v1':
+        from .benchmark3d import verify as verify_benchmark
+        if expected_case: raise ValueError('expected case not applicable to benchmark')
+        return verify_benchmark(folder,expected_manifest)
     if manifest.get('schema')=='ives-doe-evidence-v1':
         from .doe import verify as verify_doe
         if expected_case: raise ValueError('expected case not applicable to DOE')
@@ -79,7 +83,7 @@ def verify(folder, expected_case=None, expected_manifest=None):
     report=(folder/'report_vi.md').read_text(encoding='utf-8')
     dossier=normalized['dossier'];fem=json.loads((folder/'fem/summary.json').read_text());cad=json.loads((folder/'cad/summary.json').read_text())
     inputs=fem['input'];requirement=result['requirement']
-    if inputs['young_mpa']!=dossier['material']['young_mpa'] or inputs['poisson']!=dossier['material']['poisson'] or inputs['force_n']!=dossier['load']['force_n'] or inputs['fixed_plane']!='x_min' or inputs['load_plane']!='x_max' or inputs['load_direction']!='-Z' or cad['mesh_size_mm']!=dossier['mesh_mm']:raise ValueError('solver input mismatch')
+    if inputs['young_mpa']!=dossier['material']['young_mpa'] or inputs['poisson']!=dossier['material']['poisson'] or inputs['force_n']!=dossier['load']['force_n'] or inputs['fixed_plane']!='x_min' or inputs['load_plane']!='x_max' or inputs['load_direction']!='-Z' or inputs.get('load_mode','equal_nodal')!=dossier['load'].get('distribution','equal_nodal') or cad['mesh_size_mm']!=dossier['mesh_mm']:raise ValueError('solver input mismatch')
     if requirement['value_mm']!=fem['max_displacement_mm'] or requirement['limit_mm']!=dossier['requirement']['max_displacement_mm'] or result['stress_mpa']!=fem['max_von_mises_mpa'] or fem['nodes']!=cad['nodes'] or fem['tetrahedra']!=cad['tetrahedra']:raise ValueError('solver result mismatch')
     if result.get('mesh_sha256') != digest(folder/'cad/mesh3d.msh') or case_hash != manifest['case_id'] or normalized.get('case_id') != case_hash:
         raise ValueError('mesh or input case mismatch')
@@ -99,6 +103,8 @@ def execute(dossier_path, output):
     for obj,key,lo,hi in [(material,'young_mpa',100,200000),(material,'poisson',0,.489999),(load,'force_n',.1,1000),(d,'mesh_mm',1,20),(req,'max_displacement_mm',0.0000001,1e9)]:
         if not valid_number(obj.get(key),lo,hi): raise ValueError(f'invalid or missing {key}')
     if (load.get('direction'),load.get('plane'),boundary.get('fixed_plane')) != ('-Z','x_max','x_min'): raise ValueError('unsupported boundary/load conditions')
+    load_mode=load.get('distribution','equal_nodal')
+    if load_mode not in ('equal_nodal','uniform_surface'): raise ValueError('unsupported load distribution')
     geometry=input_file(base,d.get('geometry'),{'.step','.stp'}); document=input_file(base,d.get('document'),{'.txt','.pdf'})
     if document.suffix.lower()=='.pdf':
         try: from pypdf import PdfReader
@@ -137,7 +143,7 @@ def execute(dossier_path, output):
     write(folder/'validation.json', {'status':'supported_structured_inputs','unverified_document_facts':[x for x in ('young_mpa','force_n','max_displacement_mm') if x not in facts],'limitations':['Only explicitly labeled modulus, load and displacement requirement are reconciled; absent or other facts remain unverified.','No material verification or physical validation.']})
     write(folder/'plan.json', {'route':'static_linear_3d','steps':['STEP import and tetrahedral mesh','linear tetrahedral FEM','force balance check','displacement comparison','evidence and report'],'excluded':['nonlinear','dynamic','fatigue','manufacturing']})
     route=registered_route('static_linear_3d')
-    adapters={'gmsh':('mesh',[sys.executable,str(ROOT/'cad/run_cad_mesh.py'),'--step',str(inp/'geometry.step'),'--output',str(folder/'cad'),'--mesh-mm',str(d['mesh_mm'])]),'scipy_fem3d':('fem',[sys.executable,str(ROOT/'structural/run_fem3d.py'),'--mesh',str(folder/'cad/mesh3d.msh'),'--out',str(folder/'fem'),'--young-mpa',str(material['young_mpa']),'--poisson',str(material['poisson']),'--force-n',str(load['force_n'])])}
+    adapters={'gmsh':('mesh',[sys.executable,str(ROOT/'cad/run_cad_mesh.py'),'--step',str(inp/'geometry.step'),'--output',str(folder/'cad'),'--mesh-mm',str(d['mesh_mm'])]),'scipy_fem3d':('fem',[sys.executable,str(ROOT/'structural/run_fem3d.py'),'--mesh',str(folder/'cad/mesh3d.msh'),'--out',str(folder/'fem'),'--young-mpa',str(material['young_mpa']),'--poisson',str(material['poisson']),'--force-n',str(load['force_n']),'--load-mode',load_mode])}
     commands=[adapters[name] for name in route]
     stages=[]
     try:
@@ -174,6 +180,7 @@ def execute(dossier_path, output):
 def main():
     p=argparse.ArgumentParser(); sub=p.add_subparsers(dest='action',required=True)
     run=sub.add_parser('run'); run.add_argument('dossier'); run.add_argument('--output',required=True)
+    bench=sub.add_parser('benchmark3d'); bench.add_argument('--protocol',required=True); bench.add_argument('--output',required=True)
     doe=sub.add_parser('doe'); doe.add_argument('dossier'); doe.add_argument('--protocol',required=True); doe.add_argument('--output',required=True)
     refine=sub.add_parser('refine'); refine.add_argument('dossier'); refine.add_argument('--protocol',required=True); refine.add_argument('--output',required=True)
     study=sub.add_parser('study'); study.add_argument('study_file'); study.add_argument('--output',required=True)
@@ -183,6 +190,9 @@ def main():
     args=p.parse_args()
     try:
         if args.action=='run': print(execute(args.dossier,args.output))
+        elif args.action=='benchmark3d':
+            from .benchmark3d import run as run_benchmark
+            print(run_benchmark(args.protocol,args.output))
         elif args.action=='doe':
             from .doe import run as run_doe
             print(run_doe(args.dossier,args.protocol,args.output))

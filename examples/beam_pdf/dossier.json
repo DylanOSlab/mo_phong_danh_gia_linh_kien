@@ -6,7 +6,8 @@
     "name": "synthetic linear elastic",
     "young_mpa": 2000,
     "poisson": 0.35,
-    "source": "synthetic assumption"
+    "source": "synthetic assumption",
+    "catalog_id": "synthetic-demo"
   },
   "load": {
     "force_n": 10,
@@ -26,7 +27,8 @@
   "dimension_tolerance_mm": 0.1,
   "analyses": [
     "structural_3d",
-    "beam_2d_uncertainty"
+    "beam_2d_uncertainty",
+    "thermal_1d"
   ],
   "beam_model": {
     "applicability": "rectangular_prismatic_solid",
@@ -43,5 +45,13 @@
     "kind": "rectangular_stock_min_dimension",
     "min_mm": 3.0,
     "source": "synthetic rule, not a manufacturing standard"
+  },
+  "thermal": {
+    "model": "steady_1d_constant_k_insulated_sides",
+    "conductivity_w_mk": 10,
+    "left_temperature_c": 100,
+    "right_temperature_c": 20,
+    "segments": 10,
+    "source": "synthetic illustrative assumption"
   }
 }
