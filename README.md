@@ -1,34 +1,39 @@
-# V6 CAD STEP + Gmsh 3D (GitHub Actions miễn phí)
+# V6.1: CAD STEP → Gmsh 3D → FEM 3D → Dashboard
 
-## Mục tiêu và phạm vi thực tế
+## Bổ sung mới
 
-V6 bổ sung **workflow CAD và chia lưới 3D độc lập** bên cạnh workflow FEM 2D V5. Trên runner Ubuntu, Gmsh OpenCASCADE tạo chi tiết mẫu 80 × 40 × 8 mm có lỗ xuyên đường kính 12 mm, xuất `bracket_demo.step`, nhập STEP lại và tạo `mesh3d.msh`. Script kiểm tra khối 3D, thể tích CAD, số nút, số phần tử tứ diện và các kiểm tra hình học cơ bản. Gmsh hỗ trợ nhập STEP qua OpenCASCADE; **FreeCAD chưa được thực thi**.
+- Workflow `.github/workflows/structural-v61.yml` chạy liên tiếp `cad/run_cad_mesh.py` rồi `structural/run_fem3d.py` trên cùng một runner Ubuntu GitHub Actions.
+- Gmsh xuất `cad_results/mesh3d.msh`; FEM SciPy đọc **chính lưới đó**, xây dựng ma trận độ cứng tứ diện tuyến tính 4 nút và giải chuyển vị.
+- Điều kiện biên demo: khóa mặt `x_min`; tổng lực `-Z` trên các nút mặt `x_max`.
+- Xuất `structural_results/summary.json`, `displacement.csv`, `stress.csv`, cùng CAD STEP và lưới MSH trong artifact `v61-cad-fem3d`.
+- Dashboard có mục V6.1 để xem ứng suất Von Mises, chuyển vị, số phần tử và sai lệch cân bằng lực.
 
 ## Cập nhật repository
 
-Giải nén ZIP và đưa đúng đường dẫn vào thư mục gốc repository `DylanOSlab/mo_phong_danh_gia_linh_kien`:
+Đặt các file vào đúng đường dẫn gốc:
 
-- `index.html` (thay bản V5)
-- `cad/run_cad_mesh.py` (mới)
-- `.github/workflows/cad-mesh-v6.yml` (mới)
-- `.github/workflows/demo-simulation.yml` (giữ bản sửa lỗi APT V5.1)
-- `demo/run_demo.py`, `integration/*`, `server.py` (giữ nền V5)
+- `index.html`
+- `structural/run_fem3d.py` **mới**
+- `.github/workflows/structural-v61.yml` **mới**
+- `cad/run_cad_mesh.py` (giữ V6)
 - `README.md`
 
-## RUN V6
+Các file còn lại trong ZIP giữ nguyên chức năng V5/V6.
 
-1. GitHub → **Actions → V6 CAD STEP va Gmsh 3D → Run workflow**.
-2. Nhập `mesh_mm` từ 1 đến 20 (mặc định 5), chạy trên `main`.
-3. Chờ job thành công. Tải artifact `v6-cad-mesh` để lấy STEP, MSH và JSON.
-4. Workflow cũng công bố `cad_results/latest/summary.json`, `mesh3d.msh`, `bracket_demo.step` vào repository công khai.
-5. Mở website GitHub Pages, đến mục **V6 · CAD STEP & Gmsh 3D** và nhấn **Đọc kết quả CAD**.
+## RUN
 
-Nếu lỗi publish, vào Settings → Actions → General → Workflow permissions → Read and write permissions, nếu chính sách tổ chức cho phép.
+1. GitHub → Actions → **V6.1 CAD Gmsh FEM 3D** → Run workflow.
+2. Dùng mặc định: mesh 5 mm, Young 2000 MPa, Poisson 0.35, lực 10 N.
+3. Nếu thành công, workflow tạo artifact và công bố `structural_results/latest/summary.json` vào nhánh main.
+4. Mở website, đến mục **V6.1 CAD → Gmsh 3D → FEM 3D** và nhấn **Đọc kết quả FEM 3D**.
 
-## Giới hạn quan trọng
+## Giới hạn
 
-- Workflow V6 mặc định chỉ sử dụng **CAD mẫu công khai**, không tự tải tệp STEP từ trình duyệt lên GitHub Actions. Tham số `--step /path/to/model.step` có trong script cho runner riêng nhưng workflow công khai chưa nhận file người dùng.
-- Không chạy FreeCAD, OpenFOAM, MBDyn, Code_Aster, OpenRadioss, OpenTURNS, ParaView. Không tính ứng suất của mô hình 3D mới; mô phỏng FEM 2D V5 vẫn là workflow khác.
-- Dữ liệu CAD được giả định có đơn vị **mm**; với STEP nhập ngoài cần kiểm tra đơn vị và hệ tọa độ.
-- Kiểm tra tỉ lệ cạnh và thể tích chưa đủ để chứng nhận chất lượng lưới; cần kiểm tra Jacobian, phần tử suy biến, hội tụ lưới và điều kiện biên trước khi chạy bộ giải.
-- Không tải CAD hoặc dữ liệu công ty lên repository công khai; không đưa NVIDIA_API_KEY hoặc GitHub token vào HTML.
+- Bộ giải hiện là SciPy FEM 3D tuyến tính viết riêng, **không phải Code_Aster/OpenRadioss**. Chưa có mô hình ép phun, MBDyn, OpenTURNS, ParaView hoặc kết nối NVIDIA.
+- Điều kiện biên và lực đang được đặt tự động theo mặt x nhỏ nhất/lớn nhất của chi tiết mẫu. Không dùng để đánh giá thiết kế sản phẩm thật.
+- Chưa có kiểm tra hội tụ lưới, hiệu chuẩn vật liệu, kiểm chứng thực nghiệm hoặc tiếp xúc phi tuyến.
+- Chỉ dùng dữ liệu CAD mẫu công khai, không đưa dữ liệu công ty lên GitHub công khai.
+
+## Trạng thái xác nhận
+
+Đã kiểm tra cú pháp Python, YAML và JavaScript. Chưa chạy solver trên GitHub Actions; cần một lần RUN thực tế để xác nhận thuật toán và các điều kiện biên hoạt động với lưới V6.
