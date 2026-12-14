@@ -1,4 +1,4 @@
-# IVES — Intelligent Virtual Engineering System
+# Mô phỏng & Đánh giá linh kiện — IVES
 
 IVES is an evidence-oriented engineering assessment research project. Its V7 proof of concept generates a public bracket, creates a STEP and tetrahedral mesh using Gmsh/OpenCASCADE, and runs a custom SciPy linear-elastic FEM. A separate legacy 2D FEM / Monte Carlo demo is retained. Results are demonstrations, not engineering qualification or proof of physical accuracy.
 
@@ -9,7 +9,7 @@ The `ives` Python package provides an initial typed dossier, input validation, e
 | Capability | Status |
 | --- | --- |
 | Gmsh/OpenCASCADE and SciPy FEM 3D | V7 demonstration; locally rerun in WO-001 |
-| SciPy 2D FEM / Monte Carlo | Legacy standalone implementation; not rerun in WO-001 |
+| SciPy 2D FEM / Monte Carlo | Legacy solver connected for supported rectangular beam cases |
 | Dossier validation and case planning | Foundation interfaces with unit tests; no user-facing persistence |
 | Code_Aster, FreeCAD, OpenFOAM, MBDyn, OpenRadioss, OpenTURNS, ParaView, NVIDIA NIM | Unavailable; planned only |
 | Engineering acceptance / physical validation | Not established |
@@ -59,10 +59,14 @@ Two actual synthetic run packages are in `evidence/wo001/e01` and `evidence/wo00
 
 ### Operational limitations discovered by mesh refinement
 
-The example 10 N bracket has maximum displacement 0.1811, 0.3506 and 0.4499 mm at target mesh sizes 5, 3 and 2 mm respectively. Its comparison to the example 0.25 mm limit changes with the mesh; the result is **not converged** and cannot support an acceptance decision. The structural CLI now checks declared overall dimensions in the text note against the CAD bounding box to 0.1 mm; it does not extract PDF, check holes, or reconcile material and load text. The saved `inputs/replay.json` can be rerun as a new case ID because the rewritten input filenames change the dossier bytes. Verify with optional `--expected-case` or `--expected-manifest` from an independent trusted channel; unsigned evidence is not an authenticity proof.
+The example 10 N bracket has maximum displacement 0.1811, 0.3506 and 0.4499 mm at target mesh sizes 5, 3 and 2 mm respectively. Its comparison to the example 0.25 mm limit changes with the mesh; the result is **not converged** and cannot support an acceptance decision. The structural CLI checks declared overall dimensions against the CAD bounding box using a dossier-specified tolerance; it supports limited text-bearing PDF extraction and optional explicit material/load reconciliation, but does not assess holes. The saved `inputs/replay.json` can be rerun as a new case ID because the rewritten input filenames change the dossier bytes. Verify with optional `--expected-case` or `--expected-manifest` from an independent trusted channel; unsigned evidence is not an authenticity proof.
 
 ### Scientific decision and separate 2D beam route
 
 For a 3D single-mesh run the `requirement.raw_comparison` is a numerical comparison only; `requirement.decision` is `INDETERMINATE`. No automatic path currently promotes a requirement decision to pass: verified numerical convergence for the specific case remains a prerequisite to implement. Dimension tolerance is an explicit `dimension_tolerance_mm` dossier field. Documents must contain exactly one supported overall dimension statement and explicit millimetre units.
 
 A separate model is available through the same CLI: `python -m ives.chain beam examples/beam/dossier.json --output ./runs`. It executes the retained 2D plane-stress demo and separately samples analytical beam stress using explicit seed and coefficients of variation. Its probability is not a 3D component failure probability. Both route outputs can be checked with `python -m ives.chain verify ./runs/RUN_ID`. The manifests provide integrity relative to an unsigned manifest, not authentication. `demo/run_demo.py` keeps its original defaults and accepts an optional output directory and uncertainty parameters.
+
+## Common component assessment and bounded study
+
+For a supported synthetic rectangular beam, `python -m ives.chain assess examples/beam_pdf/dossier.json --output ./runs` performs the 3D and 2D/analytical uncertainty routes from one dossier and writes one Vietnamese report. `python -m ives.chain study examples/study.json --output ./studies` runs three cases sequentially. Verify an output with `python -m ives.chain verify ./runs/RUN_ID` (or a study ID). Install `pypdf` for text-bearing PDFs. This is a limited supported slice, not a general industrial assessment system. See [runbook](docs/runbook.md) and [capability inventory](docs/capabilities.md).

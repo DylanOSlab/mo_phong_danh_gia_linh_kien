@@ -1,7 +1,7 @@
 # Capability inventory
 
-- **Legacy numerical scripts:** `cad/run_cad_mesh.py`, `structural/run_fem3d.py`, `pipeline/run_all.py`, `demo/run_demo.py`. The 3D chain has been rerun locally; other paths need separate regression.
-- **Initial foundation:** `ives/core.py`, tested in `tests/`. Contracts are not yet a persistent or connected application.
-- **Experimental / legacy UI and backends:** root `server.py` and the named archived package directories are preserved but not validated or endorsed. They are not connected to the new static site.
-- **Published examples:** `cad_results/latest`, `structural_results/latest`, `pipeline_results/latest`, and `demo_results`; historical evidence of earlier executions, not physical validation.
-- **Unavailable:** Code_Aster, FreeCAD executable, OpenFOAM, MBDyn, OpenRadioss, OpenTURNS, ParaView and NVIDIA NIM in the IVES foundation. A name in the registry is not an integration.
+- **Connected:** common CLI `assess` routes a supported dossier through STEP/OpenCASCADE/Gmsh geometry and mesh, V7 SciPy 3D linear tetrahedra, and, when explicitly selected and geometrically screened, 2D plane-stress SciPy FEM with separate NumPy analytical Monte Carlo. Gmsh writes VTK mesh only. PDFs require pypdf and must contain text; bounded explicit facts only.
+- **Connected with limitations:** SHA-256 manifests, bounded sequential study, Vietnamese report, source-revision capture, run-specific directories, input replay, raw comparisons and conservative indeterminate requirement gate. Unsigned hashes are not authentication; results do not imply physical validation or acceptance.
+- **Legacy:** standalone V7 3D, 2D/Monte Carlo scripts and historical artifacts remain. `run` and `beam` CLI interfaces remain.
+- **Not integrated / not verified:** FreeCAD executable, Code_Aster, OpenFOAM, MBDyn, OpenRadioss, OpenTURNS, ParaView application, PyVista, NVIDIA NIM. The VTK mesh is not a connected ParaView solver and contains no computed stress/displacement fields. No validated manufacturing, CFD or AI model.
+- **Not implemented:** general document interpretation, scanned drawing OCR, GD&T, semantic full provenance, general material knowledge catalog, trustworthy positive convergence gate, fully normalized universal case schema, arbitrary material laws or boundary conditions.

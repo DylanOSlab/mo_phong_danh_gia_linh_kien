@@ -1,0 +1,1 @@
+Synthetic rectangular beam. Units: mm. Overall dimensions: 100 x 4 x 16.
