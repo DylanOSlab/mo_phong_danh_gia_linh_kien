@@ -1,0 +1,63 @@
+name: V6 CAD STEP va Gmsh 3D
+on:
+  workflow_dispatch:
+    inputs:
+      mesh_mm:
+        description: 'Kich thuoc luoi (mm), 1-20'
+        required: true
+        default: '5'
+permissions:
+  contents: write
+concurrency:
+  group: publish-cad-v6
+  cancel-in-progress: false
+jobs:
+  cad-mesh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Gmsh OCC and NumPy
+        run: |
+          set -euo pipefail
+          sudo python3 - <<'PYAPT'
+          from pathlib import Path
+          root=Path('/etc/apt/sources.list.d')
+          if root.exists():
+              for p in root.iterdir():
+                  if p.suffix not in ('.list','.sources') or not p.is_file(): continue
+                  text=p.read_text()
+                  if 'packages.microsoft.com' not in text: continue
+                  if p.suffix=='.list':
+                      text='\n'.join('# '+line if 'packages.microsoft.com' in line and not line.lstrip().startswith('#') else line for line in text.splitlines())+'\n'
+                  else:
+                      text='\n\n'.join(('Enabled: no\n'+part if 'packages.microsoft.com' in part and 'Enabled:' not in part else part) for part in text.split('\n\n'))
+                  p.write_text(text)
+          PYAPT
+          sudo apt-get update -qq
+          sudo apt-get install -y gmsh python3-gmsh python3-numpy
+      - name: CAD STEP roundtrip and 3D meshing
+        env:
+          MESH_MM: ${{ inputs.mesh_mm }}
+        run: python3 cad/run_cad_mesh.py --mesh-mm "$MESH_MM"
+      - name: Upload CAD and mesh artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: v6-cad-mesh
+          path: cad_results/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Publish CAD summary and mesh to main
+        run: |
+          set -euo pipefail
+          mkdir -p cad_results/latest
+          cp cad_results/summary.json cad_results/mesh3d.msh cad_results/latest/
+          cp cad_results/bracket_demo.step cad_results/latest/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add cad_results/latest/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish public V6 CAD mesh demo [skip ci]'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
