@@ -40,11 +40,19 @@ def input_file(root, name, extensions):
 
 def verify(folder, expected_case=None, expected_manifest=None):
     folder=Path(folder).resolve(); manifest=json.loads((folder/'manifest.json').read_text(encoding='utf-8'))
+    if manifest.get('schema')=='ives-doe-evidence-v1':
+        from .doe import verify as verify_doe
+        if expected_case: raise ValueError('expected case not applicable to DOE')
+        return verify_doe(folder,expected_manifest)
+    if manifest.get('schema')=='ives-refinement-evidence-v1':
+        from .refinement import verify as verify_refinement
+        if expected_case: raise ValueError('expected case not applicable to refinement')
+        return verify_refinement(folder,expected_manifest)
     if manifest.get('schema')=='ives-study-evidence-v1':
         from .study import verify as verify_study
         if expected_case: raise ValueError('expected case is not applicable to a study')
         return verify_study(folder,expected_manifest)
-    if manifest.get('schema')=='ives-component-evidence-v1':
+    if manifest.get('schema') in ('ives-component-evidence-v1','ives-component-evidence-v2'):
         from .assessment import verify as verify_component
         return verify_component(folder,expected_case,expected_manifest)
     if manifest.get('schema')=='ives-beam-evidence-v1':
@@ -69,6 +77,10 @@ def verify(folder, expected_case=None, expected_manifest=None):
     if document_artifact not in ('inputs/technical.txt','inputs/technical.pdf') or document_artifact not in manifest['artifacts']: raise ValueError('missing or unsupported document artifact')
     case_hash=hashlib.sha256(saved+(folder/'inputs/geometry.step').read_bytes()+(folder/document_artifact).read_bytes()).hexdigest()
     report=(folder/'report_vi.md').read_text(encoding='utf-8')
+    dossier=normalized['dossier'];fem=json.loads((folder/'fem/summary.json').read_text());cad=json.loads((folder/'cad/summary.json').read_text())
+    inputs=fem['input'];requirement=result['requirement']
+    if inputs['young_mpa']!=dossier['material']['young_mpa'] or inputs['poisson']!=dossier['material']['poisson'] or inputs['force_n']!=dossier['load']['force_n'] or inputs['fixed_plane']!='x_min' or inputs['load_plane']!='x_max' or inputs['load_direction']!='-Z' or cad['mesh_size_mm']!=dossier['mesh_mm']:raise ValueError('solver input mismatch')
+    if requirement['value_mm']!=fem['max_displacement_mm'] or requirement['limit_mm']!=dossier['requirement']['max_displacement_mm'] or result['stress_mpa']!=fem['max_von_mises_mpa'] or fem['nodes']!=cad['nodes'] or fem['tetrahedra']!=cad['tetrahedra']:raise ValueError('solver result mismatch')
     if result.get('mesh_sha256') != digest(folder/'cad/mesh3d.msh') or case_hash != manifest['case_id'] or normalized.get('case_id') != case_hash:
         raise ValueError('mesh or input case mismatch')
     if manifest['case_id'] not in report or manifest['run_id'] not in report:
@@ -162,6 +174,8 @@ def execute(dossier_path, output):
 def main():
     p=argparse.ArgumentParser(); sub=p.add_subparsers(dest='action',required=True)
     run=sub.add_parser('run'); run.add_argument('dossier'); run.add_argument('--output',required=True)
+    doe=sub.add_parser('doe'); doe.add_argument('dossier'); doe.add_argument('--protocol',required=True); doe.add_argument('--output',required=True)
+    refine=sub.add_parser('refine'); refine.add_argument('dossier'); refine.add_argument('--protocol',required=True); refine.add_argument('--output',required=True)
     study=sub.add_parser('study'); study.add_argument('study_file'); study.add_argument('--output',required=True)
     assess=sub.add_parser('assess'); assess.add_argument('dossier'); assess.add_argument('--output',required=True)
     beam=sub.add_parser('beam'); beam.add_argument('dossier'); beam.add_argument('--output',required=True)
@@ -169,6 +183,12 @@ def main():
     args=p.parse_args()
     try:
         if args.action=='run': print(execute(args.dossier,args.output))
+        elif args.action=='doe':
+            from .doe import run as run_doe
+            print(run_doe(args.dossier,args.protocol,args.output))
+        elif args.action=='refine':
+            from .refinement import run as run_refinement
+            print(run_refinement(args.dossier,args.protocol,args.output))
         elif args.action=='study':
             from .study import run as run_study
             print(run_study(args.study_file,args.output))

@@ -37,5 +37,11 @@
       "seed": 2027,
       "source": "synthetic demonstration assumptions"
     }
+  },
+  "measurement_csv": "measurements.csv",
+  "geometry_screening_rule": {
+    "kind": "rectangular_stock_min_dimension",
+    "min_mm": 3.0,
+    "source": "synthetic rule, not a manufacturing standard"
   }
 }

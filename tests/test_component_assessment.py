@@ -32,3 +32,51 @@ class ComponentAssessmentTest(unittest.TestCase):
                 note=base/'technical.txt';note.write_text('Units: mm. Overall dimensions: 100 x 4 x 20.\n'+statement+'\n')
                 with self.assertRaises(ValueError): run(base/'dossier.json',Path(td)/'out')
             self.assertEqual(len(list((Path(td)/'out').glob('*/failure.json'))),3)
+
+    def test_metrology_intervals(self):
+        from ives.metrology import assess_measurements
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/'measurements.csv';p.write_text('axis,measured_mm,uncertainty_mm,source\nx,100.02,0.01,synthetic\ny,4.10,0.03,synthetic\nz,20.30,0.01,synthetic\n')
+            values=assess_measurements(p,[100,4,20],.1)
+            self.assertEqual([v['comparison'] for v in values],['WITHIN_DECLARED_TOLERANCE','INDETERMINATE','OUTSIDE_DECLARED_TOLERANCE'])
+
+    def test_rehashed_parent_geometry_is_rejected(self):
+        import hashlib,shutil
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)/'case';shutil.copytree('evidence/wo001/mvp_324330b/pdf_case',root)
+            a=json.loads((root/'assessment.json').read_text());a['geometry']['extent_mm'][0]+=1
+            (root/'assessment.json').write_text(json.dumps(a))
+            m=json.loads((root/'manifest.json').read_text());m['artifacts']['assessment.json']=hashlib.sha256((root/'assessment.json').read_bytes()).hexdigest();(root/'manifest.json').write_text(json.dumps(m))
+            with self.assertRaisesRegex(ValueError,'geometry or decision mismatch'):verify(root)
+
+    def test_rehashed_study_metric_is_rejected(self):
+        import hashlib,shutil
+        from ives.study import verify as verify_study
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)/'study';shutil.copytree('evidence/wo001/mvp_324330b/study',root)
+            a=json.loads((root/'results.json').read_text());a['cases'][0]['displacement_mm']+=1
+            (root/'results.json').write_text(json.dumps(a))
+            m=json.loads((root/'manifest.json').read_text());m['artifacts']['results.json']=hashlib.sha256((root/'results.json').read_bytes()).hexdigest();(root/'manifest.json').write_text(json.dumps(m))
+            with self.assertRaisesRegex(ValueError,'does not match child'):verify_study(root)
+
+    def test_numerical_field_mapping(self):
+        import importlib.util
+        if importlib.util.find_spec('vtk') is None:self.skipTest('VTK reader unavailable')
+        import vtk
+        with tempfile.TemporaryDirectory() as td:
+            root=run('examples/beam_a/dossier.json',td)
+            a=json.loads((root/'assessment.json').read_text())
+            self.assertEqual(a['visualization']['state'],'CONNECTED')
+            r=vtk.vtkUnstructuredGridReader();r.SetFileName(str(root/'structural_fields.vtk'));r.Update();g=r.GetOutput()
+            child=root/'structural'/a['stages'][0]['run_id'];summary=json.loads((child/'fem/summary.json').read_text())
+            self.assertEqual(g.GetNumberOfPoints(),summary['nodes']);self.assertEqual(g.GetNumberOfCells(),summary['tetrahedra'])
+            self.assertAlmostEqual(g.GetCellData().GetScalars().GetRange()[1],summary['max_von_mises_mpa'])
+
+    def test_nonbeam_blocks_only_inapplicable_model(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as td:
+            base=Path(td)/'input';base.mkdir()
+            for n in ('dossier.json','component.step','technical.txt'):shutil.copy(Path('examples/bracket')/n,base/n)
+            d=json.loads((base/'dossier.json').read_text());template=json.loads(Path('examples/beam_a/dossier.json').read_text());d['analyses']=template['analyses'];d['beam_model']=template['beam_model'];(base/'dossier.json').write_text(json.dumps(d))
+            output=run(base/'dossier.json',Path(td)/'out');a=json.loads((output/'assessment.json').read_text())
+            self.assertEqual(a['state'],'COMPLETED_WITH_LIMITATIONS');self.assertEqual(a['stages'][0]['state'],'COMPLETED');self.assertEqual(a['stages'][1]['state'],'BLOCKED');self.assertEqual(verify(output)['integrity'],'verified')

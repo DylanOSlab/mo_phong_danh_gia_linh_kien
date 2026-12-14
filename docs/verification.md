@@ -23,3 +23,7 @@ A separate legacy 2D cantilever model (not the bracket and not the 3D route) was
 ## Scientific decision gate
 
 New 3D runs preserve the numeric above/below comparison but set the requirement decision to INDETERMINATE because no scope-matched convergence proof exists. This applies even when a single-mesh value is below the limit. No physical validation or design acceptance follows. The 3D solver now records actual fixed and loaded node tags, total force and moment, and the equal-node load representation, enabling investigation of changes across meshes. A definitive separation of mesh discretization and evolving load representation has not yet been completed. The supported 2D route uses the legacy solver and distinct analytical Monte Carlo; it is not an independent verification of the 3D bracket.
+
+## M4 research protocol
+
+`examples/refinement_protocol.json` declares 5/3/2 mm target sizes, 5% relative-change threshold, max-displacement metric, legacy tet4 solver, equal nodal end load and x-min clamp before the next clean rerun. A stable trend is not called verified: benchmark and model/load verification remain necessary. The existing 3D decision stays INDETERMINATE. The DOE protocol prespecifies force 5/10 N and modulus 2000/4000 MPa. VTK must be independently read and checked against solver point/cell counts and peak stress. Axis measurement uncertainty intervals use synthetic data and declared tolerance; they do not establish calibration. SHA-256 manifests remain unsigned.

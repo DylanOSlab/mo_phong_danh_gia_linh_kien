@@ -70,3 +70,11 @@ A separate model is available through the same CLI: `python -m ives.chain beam e
 ## Common component assessment and bounded study
 
 For a supported synthetic rectangular beam, `python -m ives.chain assess examples/beam_pdf/dossier.json --output ./runs` performs the 3D and 2D/analytical uncertainty routes from one dossier and writes one Vietnamese report. `python -m ives.chain study examples/study.json --output ./studies` runs three cases sequentially. Verify an output with `python -m ives.chain verify ./runs/RUN_ID` (or a study ID). Install `pypdf` for text-bearing PDFs. This is a limited supported slice, not a general industrial assessment system. See [runbook](docs/runbook.md) and [capability inventory](docs/capabilities.md).
+
+## Verification, dimensional checks and design experiments
+
+`python -m ives.chain refine examples/bracket/dossier.json --protocol examples/refinement_protocol.json --output ./studies` runs three bounded meshes with a predeclared model, quantity, load/constraint and threshold. The report distinguishes stable trends from numerical verification: a mesh trend alone cannot certify a result or change the conservative requirement decision. `python -m ives.chain doe examples/beam_a/dossier.json --protocol examples/doe_protocol.json --output ./studies` runs a 2×2 load/modulus experiment. Both study outputs use the `verify` command.
+
+A component dossier may supply an explicit CSV measurement file; the report compares axis measurements and declared uncertainties against declared tolerances without claiming calibration or conformity. A declared rectangular-stock minimum-dimension rule is a geometric screen, not a manufacturing simulation. `structural_fields.vtk` holds actual nodal displacement (mm) and cell von Mises stress (MPa), with the V7 order checked against mesh and CSV. Recommendations in `insights.json` use deterministic rules with evidence links; no AI provider is configured.
+
+For an isolated installation use `python -m venv .venv`, activate it, then `python -m pip install -r requirements.txt`. The main Python packages are pinned; system libraries and transitive dependencies also affect reproducibility. See [runbook](docs/runbook.md).
