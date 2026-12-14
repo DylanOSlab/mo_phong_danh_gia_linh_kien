@@ -2,13 +2,18 @@ name: Demo mo phong mien phi
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: publish-demo-results
+  cancel-in-progress: false
 jobs:
   demo:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - name: Install Gmsh and Python scientific libraries
         run: |
           sudo apt-get update -qq
@@ -16,10 +21,25 @@ jobs:
       - name: Run real mesh and numerical demo
         run: python3 demo/run_demo.py
       - name: Upload reports
-        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: demo-results
           path: demo_results/
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 7
+      - name: Publish latest public demo results to GitHub Pages root
+        run: |
+          set -euo pipefail
+          mkdir -p demo_results/latest
+          cp demo_results/results.json demo_results/report.png demo_results/latest/
+          printf '{"run_id":"%s","commit":"%s","published_at":"%s"}\n' \
+            "$GITHUB_RUN_ID" "$GITHUB_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > demo_results/latest/metadata.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add demo_results/latest/results.json demo_results/latest/report.png demo_results/latest/metadata.json
+          if git diff --cached --quiet; then
+            echo "No changes to publish"
+          else
+            git commit -m "Publish latest public simulation demo results [skip ci]"
+            git push origin HEAD:main
+          fi
