@@ -94,3 +94,18 @@ def report(dossier: Dossier, evidence: dict):
     return {'component_id': dossier.component_id, 'case_id': dossier.identity(),
             'evidence': evidence, 'assessment': verify_evidence(dossier, evidence),
             'limitations': 'Execution alone does not establish numerical verification, physical validation or design acceptance.'}
+
+# Registry-owned execution order for the currently supported structural route.
+ROUTES = {'static_linear_3d': ('gmsh', 'scipy_fem3d')}
+DEPENDENCIES = {'gmsh': (), 'scipy_fem3d': ('gmsh',)}
+
+def registered_route(goal):
+    if goal not in ROUTES:
+        raise UnavailableAdapter(f'unsupported goal: {goal}')
+    ordered = ROUTES[goal]
+    for index, name in enumerate(ordered):
+        if name not in REGISTRY or REGISTRY[name].status == 'unavailable':
+            raise UnavailableAdapter(name)
+        if any(dep not in ordered[:index] for dep in DEPENDENCIES[name]):
+            raise CaseError(f'unsatisfied adapter dependencies: {name}')
+    return ordered

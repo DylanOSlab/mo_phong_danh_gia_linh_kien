@@ -14,13 +14,14 @@ class ChainTests(unittest.TestCase):
             d['material']['young_mpa']=2000; d['load']['direction']='+X'; path.write_text(json.dumps(d))
             with self.assertRaisesRegex(ValueError,'unsupported'): execute(path, Path(temp)/'out')
     def test_integrity_tampering_and_invalid_hash(self):
+        import shutil
         with tempfile.TemporaryDirectory() as temp:
-            root=Path(temp); (root/'assessment.json').write_text(json.dumps({'case_id':'case','run_id':'run'})); (root/'data').write_text('original')
-            manifest={'case_id':'case','run_id':'run','artifacts':{'data':digest(root/'data'),'assessment.json':digest(root/'assessment.json')}}
-            (root/'manifest.json').write_text(json.dumps(manifest)); self.assertEqual(verify(root)['integrity'],'verified')
-            (root/'data').write_text('tampered')
+            root=Path(temp)/'package'; shutil.copytree('evidence/wo001/e01',root)
+            self.assertEqual(verify(root)['integrity'],'verified')
+            manifest=json.loads((root/'manifest.json').read_text())
+            manifest['artifacts'].pop('cad/mesh3d.msh'); (root/'manifest.json').write_text(json.dumps(manifest))
             with self.assertRaises(ValueError): verify(root)
-            manifest['artifacts']['data']='abc'; (root/'manifest.json').write_text(json.dumps(manifest))
+            shutil.copy('evidence/wo001/e01/manifest.json',root/'manifest.json')
+            (root/'fem/summary.json').write_text('tampered')
             with self.assertRaises(ValueError): verify(root)
-            (root/'data').unlink()
-            with self.assertRaises(ValueError): verify(root)
+            with self.assertRaises(ValueError): verify(root, expected_case='0'*64)
