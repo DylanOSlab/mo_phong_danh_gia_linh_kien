@@ -1,0 +1,25 @@
+name: Demo mo phong mien phi
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Gmsh and Python scientific libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y gmsh python3-numpy python3-scipy python3-matplotlib
+      - name: Run real mesh and numerical demo
+        run: python3 demo/run_demo.py
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-results
+          path: demo_results/
+          if-no-files-found: warn
+          retention-days: 7
