@@ -1,0 +1,35 @@
+{
+  "schema": "ives-independent-study-v1",
+  "study_id": "a862baf574774878be9480221e6cfd55",
+  "physical_id": "54609c365624583d0f4f7a0a23da8bfebc12291df261849a450fcebbf6e8aa45",
+  "rows": [
+    {
+      "mesh_mm": 5,
+      "production_run_id": "e9d9554a4ca14ae898ec0d49191275ba",
+      "production_mean_uz_mm": -0.17978094087071145,
+      "surface_area_mm2": 320.0,
+      "reference_p1_mm": -0.1797809408708436,
+      "reference_p2_mm": -0.5402556557269328,
+      "p1_agreement_mm": 1.3214429550600926e-13
+    },
+    {
+      "mesh_mm": 3,
+      "production_run_id": "bbaee60e64d84bd79d984c76ec5bdaa1",
+      "production_mean_uz_mm": -0.3492472466016893,
+      "surface_area_mm2": 320.0000000000001,
+      "reference_p1_mm": -0.3492472466012659,
+      "reference_p2_mm": -0.5476084893224686,
+      "p1_agreement_mm": 4.234390615920347e-13
+    }
+  ],
+  "p2_relative_change": 0.013427172403103494,
+  "p1_p2_relative_gap": 0.3622318619753371,
+  "numerical_verification": "INDETERMINATE",
+  "physical_validation": "NOT_PERFORMED",
+  "engineering_acceptance": "NOT_ASSESSED",
+  "scope": "Gmsh STEP bracket, isotropic linear elasticity, uniform surface traction -Z at x_max, clamp x_min; no physical validation",
+  "source_revision": "5fdf866c3bc4d2f523e7c2c86b721560f8d57d36",
+  "working_tree_dirty": false,
+  "solver_source_sha256": "8123a6f81d9febf63085c31ad7b549306dda9995f6a87b18ec0f70c73324e9da",
+  "production_source_sha256": "a66aa77d52ae6c3e80e4a80439a04f124fe5098491e63e27b4ea13a5911fd446"
+}

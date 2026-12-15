@@ -1,0 +1,37 @@
+{
+  "schema": "ives-structural-case-v1",
+  "case_id": "9a092bd45dde7f20d435d9eed29f79a43ca622dd021e7fa7e63527d3f80986ad",
+  "units": {
+    "length": "mm",
+    "stress": "MPa",
+    "force": "N"
+  },
+  "dossier": {
+    "component_id": "synthetic-bracket",
+    "geometry": "component.step",
+    "document": "technical.txt",
+    "material": {
+      "name": "synthetic linear elastic",
+      "young_mpa": 2000,
+      "poisson": 0.35,
+      "source": "synthetic assumption"
+    },
+    "load": {
+      "force_n": 10,
+      "direction": "-Z",
+      "plane": "x_max",
+      "source": "synthetic assumption"
+    },
+    "boundary": {
+      "fixed_plane": "x_min",
+      "source": "synthetic assumption"
+    },
+    "mesh_mm": 5,
+    "requirement": {
+      "max_displacement_mm": 0.25,
+      "source": "illustrative threshold"
+    }
+  },
+  "geometry_sha256": "607f8bafa5302474068afe1e7457662e526fd53c8d1a315d52487c8fbe867984",
+  "document_sha256": "79eedfb390ed1ad4b45624ecdc79897612d3024dacccfd89aeb100a697426f1b"
+}

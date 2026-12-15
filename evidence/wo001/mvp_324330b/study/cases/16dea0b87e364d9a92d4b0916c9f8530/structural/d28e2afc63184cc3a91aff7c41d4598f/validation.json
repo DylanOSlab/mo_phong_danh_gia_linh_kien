@@ -1,0 +1,12 @@
+{
+  "status": "supported_structured_inputs",
+  "unverified_document_facts": [
+    "young_mpa",
+    "force_n",
+    "max_displacement_mm"
+  ],
+  "limitations": [
+    "Only explicitly labeled modulus, load and displacement requirement are reconciled; absent or other facts remain unverified.",
+    "No material verification or physical validation."
+  ]
+}

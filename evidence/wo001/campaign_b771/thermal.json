@@ -1,0 +1,47 @@
+{
+  "schema": "ives-steady-thermal-v1",
+  "model": "steady_1d_constant_k_insulated_sides",
+  "length_m": 0.1,
+  "area_m2": 8e-05,
+  "conductivity_w_mk": 10,
+  "boundary_temperature_c": [
+    100,
+    20
+  ],
+  "segments": 10,
+  "source": "synthetic illustrative assumption",
+  "x_m": [
+    0.0,
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1
+  ],
+  "temperature_c": [
+    100.0,
+    92.0,
+    83.99999999999999,
+    75.99999999999999,
+    68.0,
+    60.0,
+    52.00000000000001,
+    44.0,
+    36.0,
+    28.0,
+    20.0
+  ],
+  "heat_flow_w": 0.6399999999999999,
+  "analytic_heat_flow_w": 0.64,
+  "max_temperature_error_c": 1.4210854715202004e-14,
+  "max_flux_balance_error_w": 1.2212453270876722e-15,
+  "numerical_verification": "ANALYTICAL_1D_COMPARISON_PASS",
+  "physical_validation": "NOT_PERFORMED",
+  "engineering_acceptance": "NOT_ASSESSED",
+  "limitations": "steady constant conductivity, 1D, insulated sides, no heat generation, no contact or transient effects"
+}

@@ -13,6 +13,10 @@ ROOT=Path(__file__).resolve().parent.parent
 OUT=ROOT/'demo_results'; OUT.mkdir(exist_ok=True)
 # 2D plane-stress cantilever in SI units, generated and meshed by Gmsh.
 parser=argparse.ArgumentParser(description='Parameterized cantilever FEM demonstration')
+parser.add_argument('--output', default=str(OUT))
+parser.add_argument('--seed', type=int, default=2027)
+parser.add_argument('--load-cov', type=float, default=0.1)
+parser.add_argument('--thickness-cov', type=float, default=0.05)
 parser.add_argument('--length-mm',type=float,default=100)
 parser.add_argument('--height-mm',type=float,default=20)
 parser.add_argument('--thickness-mm',type=float,default=4)
@@ -21,6 +25,8 @@ parser.add_argument('--poisson',type=float,default=0.35)
 parser.add_argument('--force-n',type=float,default=10)
 parser.add_argument('--limit-mpa',type=float,default=5)
 args=parser.parse_args()
+OUT=Path(args.output).resolve(); OUT.mkdir(parents=True, exist_ok=True)
+if not (0 <= args.seed <= 2**32-1 and 0 <= args.load_cov <= 0.25 and 0 <= args.thickness_cov <= 0.1): parser.error("invalid seed or uncertainty coefficients")
 for key,low,high in [('length_mm',20,300),('height_mm',5,80),('thickness_mm',1,30),('young_mpa',100,200000),('force_n',0.1,1000),('limit_mpa',0.1,1000)]:
     val=getattr(args,key)
     if not math.isfinite(val) or not low<=val<=high: parser.error(f'{key} must be between {low} and {high}')
@@ -75,11 +81,11 @@ for tri in tris:
     sig=D@(B@disp[tri].flatten());vm.append(math.sqrt(sig[0]**2-sig[0]*sig[1]+sig[1]**2+3*sig[2]**2))
 vm=np.array(vm)
 # Actual uncertainty propagation for beam analytical stress (separate from FEM), not OpenTURNS.
-rng=np.random.default_rng(2027); samples=10000
-loads=rng.normal(abs(F),0.1*abs(F),samples); thicknesses=rng.normal(t,0.05*t,samples)
+rng=np.random.default_rng(args.seed); samples=10000
+loads=rng.normal(abs(F),args.load_cov*abs(F),samples); thicknesses=rng.normal(t,args.thickness_cov*t,samples)
 # bending stress at root for rectangular section: sigma=6FL/(t H^2) (thickness t is width)
 sigma=np.abs(6*loads*L/(thicknesses*H**2))
-result={'kind':'technical_demo','solvers':{'geometry_mesh':'Gmsh','structural':'custom Python SciPy 2D linear plane-stress FEM','uncertainty':'NumPy Monte Carlo','plots':'Matplotlib'},'not_connected':['OpenFOAM','MBDyn','Code_Aster','OpenRadioss','OpenTURNS','ParaView','NVIDIA NIM'], 'input':{'length_m':L,'height_m':H,'thickness_m':t,'E_Pa':E,'nu':nu,'load_N':F,'limit_MPa':args.limit_mpa},'mesh':{'nodes':n,'triangles':len(tris)},'fem':{'max_displacement_m':float(np.linalg.norm(disp,axis=1).max()),'max_von_mises_Pa':float(vm.max())},'uncertainty':{'samples':samples,'analytical_bending_stress_mean_Pa':float(sigma.mean()),'probability_exceeding_limit':float(np.mean(sigma>limit)),'probability_exceeding_5MPa':float(np.mean(sigma>limit)) if args.limit_mpa==5 else None}}
+result={'kind':'technical_demo','solvers':{'geometry_mesh':'Gmsh','structural':'custom Python SciPy 2D linear plane-stress FEM','uncertainty':'NumPy Monte Carlo','plots':'Matplotlib'},'not_connected':['OpenFOAM','MBDyn','Code_Aster','OpenRadioss','OpenTURNS','ParaView','NVIDIA NIM'], 'input':{'length_m':L,'height_m':H,'thickness_m':t,'E_Pa':E,'nu':nu,'load_N':F,'limit_MPa':args.limit_mpa},'mesh':{'nodes':n,'triangles':len(tris)},'fem':{'max_displacement_m':float(np.linalg.norm(disp,axis=1).max()),'max_von_mises_Pa':float(vm.max())},'uncertainty':{'samples':samples,'seed':args.seed,'load_cov':args.load_cov,'thickness_cov':args.thickness_cov,'analytical_bending_stress_mean_Pa':float(sigma.mean()),'probability_exceeding_limit':float(np.mean(sigma>limit)),'probability_exceeding_5MPa':float(np.mean(sigma>limit)) if args.limit_mpa==5 else None}}
 # Transparent validation metrics: no assertion of engineering approval.
 result['quality']={'mesh_generated':bool(n>0 and len(tris)>0),
     'fem_finite':bool(np.all(np.isfinite(u)) and np.all(np.isfinite(vm))),

@@ -1,0 +1,1 @@
+{"goal": "beam_2d_uncertainty", "length_mm": 100, "height_mm": 20, "thickness_mm": 4, "young_mpa": 2000, "poisson": 0.35, "force_n": 20, "limit_mpa": 5, "load_cov": 0.1, "thickness_cov": 0.05, "seed": 2027}

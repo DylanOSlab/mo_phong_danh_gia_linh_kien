@@ -13,10 +13,13 @@ p.add_argument('--out',default='structural_results')
 p.add_argument('--young-mpa',type=float,default=2000)
 p.add_argument('--poisson',type=float,default=0.35)
 p.add_argument('--force-n',type=float,default=10)
+p.add_argument('--load-mode',choices=['equal_nodal','uniform_surface'],default='equal_nodal')
+p.add_argument('--manufactured-strain',type=float,default=None,help='Affine displacement patch test; not a component load case')
 a=p.parse_args()
 if not (math.isfinite(a.young_mpa) and 100<=a.young_mpa<=200000):p.error('Young 100..200000 MPa')
 if not (math.isfinite(a.poisson) and 0<=a.poisson<0.49):p.error('Poisson 0..0.49')
 if not (math.isfinite(a.force_n) and 0.1<=a.force_n<=1000):p.error('Force 0.1..1000 N')
+if a.manufactured_strain is not None and not (math.isfinite(a.manufactured_strain) and 0<a.manufactured_strain<=0.01):p.error('manufactured strain must be >0 and <=0.01')
 mesh=Path(a.mesh);out=Path(a.out);out.mkdir(exist_ok=True,parents=True)
 if not mesh.is_file():raise FileNotFoundError(mesh)
 gmsh.initialize()
@@ -56,14 +59,36 @@ for tet in tets:
     rows.extend(np.repeat(dofs,12));cols.extend(np.tile(dofs,12));vals.extend(ke.ravel())
     volumes.append(volume);Bcache.append(B)
 K=coo_matrix((vals,(rows,cols)),shape=(3*N,3*N)).tocsr()
-# Demo boundary conditions: clamp x=0 plane, apply total negative Z force on x=max plane.
-xmin,xmax=xyz[:,0].min(),xyz[:,0].max()
-fixed_nodes=np.flatnonzero(np.isclose(xyz[:,0],xmin,atol=1e-6))
-load_nodes=np.flatnonzero(np.isclose(xyz[:,0],xmax,atol=1e-6))
-if len(fixed_nodes)<3 or len(load_nodes)<3:raise RuntimeError('Insufficient nodes on boundary planes')
-fixed=(fixed_nodes[:,None]*3+np.arange(3)).ravel();free=np.setdiff1d(np.arange(3*N),fixed)
-F=np.zeros(3*N);F[3*load_nodes+2]=-a.force_n/len(load_nodes)
-u=np.zeros(3*N);u[free]=spsolve(K[free,:][:,free],F[free])
+# Legacy load remains the default. The patch test prescribes exact affine displacement
+# on all boundary nodes and solves interior DOFs with the same stiffness assembly.
+if a.manufactured_strain is None:
+    xmin,xmax=xyz[:,0].min(),xyz[:,0].max()
+    fixed_nodes=np.flatnonzero(np.isclose(xyz[:,0],xmin,atol=1e-6))
+    load_nodes=np.flatnonzero(np.isclose(xyz[:,0],xmax,atol=1e-6))
+    if len(fixed_nodes)<3 or len(load_nodes)<3:raise RuntimeError('Insufficient nodes on boundary planes')
+    fixed=(fixed_nodes[:,None]*3+np.arange(3)).ravel();free=np.setdiff1d(np.arange(3*N),fixed)
+    F=np.zeros(3*N);loaded_area=None
+    if a.load_mode=='equal_nodal':F[3*load_nodes+2]=-a.force_n/len(load_nodes)
+    else:
+        from collections import Counter
+        face_counts=Counter(tuple(sorted(int(tet[i]) for i in face)) for tet in tets for face in ((0,1,2),(0,1,3),(0,2,3),(1,2,3)))
+        weights=np.zeros(N);loaded_area=0.0
+        for face,count in face_counts.items():
+            if count==1 and all(np.isclose(xyz[i,0],xmax,rtol=0,atol=1e-6) for i in face):
+                pt=xyz[list(face)];area=float(np.linalg.norm(np.cross(pt[1]-pt[0],pt[2]-pt[0]))/2)
+                if area<=0:raise ValueError('degenerate traction face')
+                weights[list(face)]+=area/3;loaded_area+=area
+        if loaded_area<=0:raise RuntimeError('no surface triangles on x_max')
+        F[2::3]=-a.force_n*weights/loaded_area
+        load_nodes=np.flatnonzero(weights>0)
+    u=np.zeros(3*N);u[free]=spsolve(K[free,:][:,free],F[free])
+else:
+    lower=xyz.min(axis=0); upper=xyz.max(axis=0)
+    fixed_nodes=np.flatnonzero(np.any(np.isclose(xyz,lower,rtol=0,atol=1e-7)|np.isclose(xyz,upper,rtol=0,atol=1e-7),axis=1))
+    fixed=(fixed_nodes[:,None]*3+np.arange(3)).ravel();free=np.setdiff1d(np.arange(3*N),fixed)
+    if not len(free):raise RuntimeError('Manufactured test requires interior DOFs')
+    exact=a.manufactured_strain*xyz*np.array([1,-nu,-nu]); F=np.zeros(3*N);u=np.zeros(3*N);u[fixed]=exact.ravel()[fixed]
+    u[free]=spsolve(K[free,:][:,free],-K[free,:][:,fixed]@u[fixed]);load_nodes=np.array([],dtype=int)
 if not np.isfinite(u).all():raise RuntimeError('FEM solution contains nonfinite values')
 reactions=K@u-F
 stress=[]
@@ -76,14 +101,29 @@ stress=np.asarray(stress)
 reaction_sum=reactions[fixed_nodes[:,None]*3+np.arange(3)].sum(axis=0)
 force_sum=F.reshape(-1,3).sum(axis=0)
 result={'schema':'structural-fem3d-v1','solver':'custom SciPy linear tetrahedral FEM (not Code_Aster)',
- 'mesh':'cad_results/mesh3d.msh','units':{'length':'mm','force':'N','stress':'MPa'},
- 'input':{'young_mpa':E,'poisson':nu,'force_n':a.force_n,'fixed_plane':'x_min','load_plane':'x_max','load_direction':'-Z'},
+ 'mesh':str(mesh),'units':{'length':'mm','force':'N','stress':'MPa'},
+ 'input':{'young_mpa':E,'poisson':nu,'force_n':a.force_n,'fixed_plane':'x_min','load_plane':'x_max','load_direction':'-Z','load_mode':a.load_mode},
  'nodes':N,'tetrahedra':len(tets),'fixed_nodes':len(fixed_nodes),'load_nodes':len(load_nodes),
  'max_displacement_mm':float(np.linalg.norm(u.reshape(-1,3),axis=1).max()),
  'max_von_mises_mpa':float(stress.max()),'reaction_n':reaction_sum.tolist(),
  'force_balance_residual_n':float(np.linalg.norm(reaction_sum+force_sum)),
  'min_tet_volume_mm3':float(min(volumes)),
+ 'boundary_evidence':{'fixed_node_tags':[int(tags[i]) for i in fixed_nodes], 'loaded_node_tags':[int(tags[i]) for i in load_nodes],
+ 'load_representation':'equal nodal forces -Z on x_max' if a.load_mode=='equal_nodal' else 'uniform traction integrated over boundary triangles on x_max',
+ 'load_mode':a.load_mode,'loaded_area_mm2':loaded_area if a.manufactured_strain is None else None,
+ 'applied_resultant_n':force_sum.tolist(),
+ 'applied_moment_about_origin_nmm':np.cross(xyz,F.reshape(-1,3)).sum(axis=0).tolist(),
+ 'element':'4-node linear tetrahedron, small-strain isotropic elasticity'},
  'limitations':'Linear elastic 4-node tetrahedra; nodal load approximation; no mesh convergence or experimental validation. Not suitable for approval.'}
+if a.manufactured_strain is not None:
+    expected_stress=E*a.manufactured_strain
+    result['input']={'young_mpa':E,'poisson':nu,'manufactured_strain':a.manufactured_strain,'boundary':'exact affine displacement on all exterior faces'}
+    result['benchmark']={'kind':'3d_affine_uniaxial_patch','expected_von_mises_mpa':expected_stress,
+        'max_displacement_error_mm':float(np.max(np.abs(u.reshape(-1,3)-exact))),
+        'max_von_mises_error_mpa':float(np.max(np.abs(stress-expected_stress))),
+        'interior_dofs':len(free),'physical_validation':'not_performed'}
+    result['boundary_evidence']['load_representation']='prescribed affine displacement on exterior; zero body force'
+    result['limitations']='Manufactured affine patch tests the tet4 stiffness/solution on this boundary; it does not verify the legacy cantilever load case or physical behavior.'
 (out/'summary.json').write_text(json.dumps(result,indent=2))
 # Nodal displacement and cell von Mises in CSV for downstream postprocessing.
 with (out/'displacement.csv').open('w') as f:

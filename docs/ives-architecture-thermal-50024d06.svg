@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1010" viewBox="0 0 1440 1010" font-family="Arial, DejaVu Sans, sans-serif"><title>IVES architecture at the structural and thermal research milestone</title><desc>Evidence-backed Vietnamese architecture snapshot. M4 not accepted; structural requirements remain indeterminate. Three pillars are a functional classification, not three complete independent services.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#6b8494"/></marker></defs><rect x="0" y="0" width="1440" height="1010" rx="0" fill="#f1f5f7" stroke="none"/>
+<rect x="0" y="0" width="1440" height="108" rx="0" fill="#102a3c" stroke="none"/>
+<text x="30" y="41" font-size="34" fill="#fff" font-weight="700">IVES / KIẾN TRÚC HIỆN TẠI</text>
+<text x="32" y="76" font-size="20" fill="#d2e3ec" font-weight="400">Mô phỏng &amp; Đánh giá linh kiện · Intelligent Virtual Engineering System</text>
+<rect x="1080" y="19" width="330" height="70" rx="12" fill="#24485c" stroke="none"/>
+<text x="1095" y="43" font-size="16" fill="#fff" font-weight="700">M3 mở rộng → M4 chưa nghiệm thu</text>
+<text x="1095" y="69" font-size="14" fill="#d2e3ec" font-weight="400">PR #2 · bằng chứng 50024d06</text>
+<rect x="30" y="122" width="1380" height="40" rx="12" fill="#e4eaee" stroke="none"/>
+<text x="45" y="147" font-size="14" fill="#687782" font-weight="700">WEBSITE ĐÓNG BĂNG</text>
+<text x="242" y="147" font-size="15" fill="#17374b" font-weight="400">CLI Python hoạt động; website chưa kết nối chuỗi mới. Không merge / deploy.</text>
+<rect x="30" y="178" width="1380" height="83" rx="12" fill="#fff" stroke="#c9d7df"/>
+<text x="46" y="204" font-size="17" fill="#25688a" font-weight="700">01 · HỒ SƠ LINH KIỆN</text>
+<text x="46" y="230" font-size="18" fill="#17374b" font-weight="400">STEP · PDF/TXT có văn bản · JSON · CSV số đo · Tham chiếu vật liệu tổng hợp</text>
+<text x="46" y="248" font-size="13" fill="#526d7d" font-weight="400">Đọc trường hỗ trợ, đối chiếu nguồn, kiểm tra đơn vị và mâu thuẫn; chưa hiểu bản vẽ tổng quát.</text>
+<path d="M720 261 L720 279" fill="none" stroke="#6b8494" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30" y="280" width="1380" height="75" rx="12" fill="#17374b" stroke="none"/>
+<text x="46" y="307" font-size="22" fill="#fff" font-weight="700">02 · IVES CORE</text>
+<text x="46" y="333" font-size="17" fill="#d2e3ec" font-weight="400">CLI → assessment.py → tuyến phân tích theo hồ sơ · tạo ca / lần chạy · cô lập lỗi · tổng hợp</text>
+<text x="1060" y="308" font-size="14" fill="#f8d79f" font-weight="700">Schema &amp; registry chưa thống nhất</text>
+<text x="1060" y="332" font-size="13" fill="#d2e3ec" font-weight="400">Chưa tự lựa chọn phương pháp tổng quát</text>
+<path d="M260 355 L260 376" fill="none" stroke="#6b8494" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M720 355 L720 376" fill="none" stroke="#6b8494" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1180 355 L1180 376" fill="none" stroke="#6b8494" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30" y="377" width="450" height="304" rx="12" fill="#fff" stroke="#c9d7df"/>
+<text x="45" y="403" font-size="19" fill="#25688a" font-weight="700">03A · ENGINEERING</text>
+<text x="45" y="424" font-size="13" fill="#526d7d" font-weight="400">Tính toán và đánh giá kỹ thuật</text>
+<rect x="495" y="377" width="450" height="304" rx="12" fill="#fff" stroke="#c9d7df"/>
+<text x="510" y="403" font-size="19" fill="#13785f" font-weight="700">03B · SCIENCE</text>
+<text x="510" y="424" font-size="13" fill="#526d7d" font-weight="400">Thực nghiệm và kiểm chứng</text>
+<rect x="960" y="377" width="450" height="304" rx="12" fill="#fff" stroke="#c9d7df"/>
+<text x="975" y="403" font-size="19" fill="#7656a4" font-weight="700">03C · INTELLIGENCE</text>
+<text x="975" y="424" font-size="13" fill="#526d7d" font-weight="400">Hiểu và giải thích</text>
+<rect x="45" y="440" width="205" height="88" rx="12" fill="#e4f3ed" stroke="none"/>
+<text x="57" y="463" font-size="16" fill="#13785f" font-weight="700">CAD / Geometry</text>
+<text x="57" y="485" font-size="13" fill="#365469" font-weight="400">OpenCASCADE, Gmsh</text>
+<text x="57" y="504" font-size="13" fill="#365469" font-weight="400">Bao, diện tích, thể tích</text>
+<rect x="260" y="440" width="205" height="88" rx="12" fill="#e4f3ed" stroke="none"/>
+<text x="272" y="463" font-size="16" fill="#13785f" font-weight="700">FEM 3D / FEM 2D</text>
+<text x="272" y="485" font-size="13" fill="#365469" font-weight="400">SciPy · tet4 / dầm</text>
+<text x="272" y="504" font-size="13" fill="#365469" font-weight="400">Tải nút hoặc tải mặt</text>
+<rect x="45" y="538" width="205" height="86" rx="12" fill="#e4f3ed" stroke="none"/>
+<text x="57" y="561" font-size="16" fill="#13785f" font-weight="700">Thermal 1D</text>
+<text x="57" y="583" font-size="13" fill="#365469" font-weight="400">Dẫn nhiệt ổn định</text>
+<text x="57" y="602" font-size="13" fill="#365469" font-weight="400">Không ghép nhiệt–cơ</text>
+<rect x="260" y="538" width="205" height="86" rx="12" fill="#e4f3ed" stroke="none"/>
+<text x="272" y="561" font-size="16" fill="#13785f" font-weight="700">Metrology / Screening</text>
+<text x="272" y="583" font-size="13" fill="#365469" font-weight="400">Đo trục, dung sai</text>
+<text x="272" y="602" font-size="13" fill="#365469" font-weight="400">Quy tắc phôi chữ nhật</text>
+<text x="45" y="655" font-size="13" fill="#17374b" font-weight="400">VTK: trường chuyển vị nút và ứng suất phần tử.</text>
+<rect x="510" y="440" width="205" height="88" rx="12" fill="#e4f3ed" stroke="none"/>
+<text x="522" y="463" font-size="16" fill="#13785f" font-weight="700">Benchmark 3D</text>
+<text x="522" y="485" font-size="13" fill="#365469" font-weight="400">Affine patch: đạt</text>
+<text x="522" y="504" font-size="13" fill="#365469" font-weight="400">Chỉ phạm vi phép thử</text>
+<rect x="725" y="440" width="205" height="88" rx="12" fill="#fff0db" stroke="none"/>
+<text x="737" y="463" font-size="16" fill="#a35d12" font-weight="700">Refinement</text>
+<text x="737" y="485" font-size="13" fill="#365469" font-weight="400">Hai kiểu tải: UNSTABLE</text>
+<text x="737" y="504" font-size="13" fill="#365469" font-weight="400">Chưa hội tụ bracket</text>
+<rect x="510" y="538" width="205" height="86" rx="12" fill="#e4f3ed" stroke="none"/>
+<text x="522" y="561" font-size="16" fill="#13785f" font-weight="700">DOE / Monte Carlo</text>
+<text x="522" y="583" font-size="13" fill="#365469" font-weight="400">2×2 lực–mô đun</text>
+<text x="522" y="602" font-size="13" fill="#365469" font-weight="400">Bất định dầm giải tích</text>
+<rect x="725" y="538" width="205" height="86" rx="12" fill="#fff0db" stroke="none"/>
+<text x="737" y="561" font-size="16" fill="#a35d12" font-weight="700">Scientific Gate</text>
+<text x="737" y="583" font-size="13" fill="#365469" font-weight="400">INDETERMINATE cho</text>
+<text x="737" y="602" font-size="13" fill="#365469" font-weight="400">yêu cầu kết cấu</text>
+<text x="510" y="655" font-size="13" fill="#17374b" font-weight="400">Nhiệt 1D: so sánh giải tích đạt trong mô hình mẫu.</text>
+<rect x="975" y="440" width="205" height="88" rx="12" fill="#e4f3ed" stroke="none"/>
+<text x="987" y="463" font-size="16" fill="#13785f" font-weight="700">Document Intake</text>
+<text x="987" y="485" font-size="13" fill="#365469" font-weight="400">PDF/TXT + dữ liệu</text>
+<text x="987" y="504" font-size="13" fill="#365469" font-weight="400">Đối chiếu có giới hạn</text>
+<rect x="1190" y="440" width="205" height="88" rx="12" fill="#e4f3ed" stroke="none"/>
+<text x="1202" y="463" font-size="16" fill="#13785f" font-weight="700">Material Catalog</text>
+<text x="1202" y="485" font-size="13" fill="#365469" font-weight="400">Tham chiếu tổng hợp</text>
+<text x="1202" y="504" font-size="13" fill="#365469" font-weight="400">Không chứng nhận</text>
+<rect x="975" y="538" width="205" height="86" rx="12" fill="#e4f3ed" stroke="none"/>
+<text x="987" y="561" font-size="16" fill="#13785f" font-weight="700">Rule-based Insights</text>
+<text x="987" y="583" font-size="13" fill="#365469" font-weight="400">Đề xuất có bằng chứng</text>
+<text x="987" y="602" font-size="13" fill="#365469" font-weight="400">Không suy diễn tùy ý</text>
+<rect x="1190" y="538" width="205" height="86" rx="12" fill="#e8edf0" stroke="none"/>
+<text x="1202" y="561" font-size="16" fill="#687782" font-weight="700">AI Gateway</text>
+<text x="1202" y="583" font-size="13" fill="#365469" font-weight="400">Chưa có nhà cung cấp</text>
+<text x="1202" y="602" font-size="13" fill="#365469" font-weight="400">Không gọi AI</text>
+<text x="975" y="655" font-size="13" fill="#17374b" font-weight="400">Báo cáo tiếng Việt; không thay chuyên gia kỹ thuật.</text>
+<path d="M260 681 L260 700" fill="none" stroke="#6b8494" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M720 681 L720 700" fill="none" stroke="#6b8494" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1180 681 L1180 700" fill="none" stroke="#6b8494" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30" y="702" width="1380" height="80" rx="12" fill="#e5eef5" stroke="#c9d7df"/>
+<text x="46" y="729" font-size="20" fill="#25688a" font-weight="700">04 · HỒ SƠ ĐÁNH GIÁ &amp; EVIDENCE STORE</text>
+<text x="46" y="754" font-size="17" fill="#17374b" font-weight="400">JSON / CSV · báo cáo tiếng Việt · VTK · giao thức nghiên cứu · manifest SHA-256 · kết quả và giới hạn</text>
+<text x="46" y="773" font-size="13" fill="#526d7d" font-weight="400">Hash không ký không chứng thực nhà phát hành; liên kết ngữ nghĩa và phục hồi khi ngắt chưa hoàn chỉnh.</text>
+<rect x="30" y="797" width="850" height="160" rx="12" fill="#fff" stroke="#c9d7df"/>
+<text x="45" y="824" font-size="16" fill="#25688a" font-weight="700">VÍ DỤ ĐÃ CHẠY · DẦM 100 × 4 × 20 mm</text>
+<text x="45" y="850" font-size="13" fill="#526d7d" font-weight="700">FEM 3D</text>
+<text x="45" y="882" font-size="23" fill="#13785f" font-weight="700">0,5808 mm</text>
+<text x="45" y="903" font-size="13" fill="#526d7d" font-weight="400">Chuyển vị</text>
+<text x="250" y="850" font-size="13" fill="#526d7d" font-weight="700">FEM 2D</text>
+<text x="250" y="882" font-size="23" fill="#13785f" font-weight="700">0,6152 mm</text>
+<text x="250" y="903" font-size="13" fill="#526d7d" font-weight="400">Chuyển vị</text>
+<text x="455" y="850" font-size="13" fill="#526d7d" font-weight="700">DẪN NHIỆT 1D</text>
+<text x="455" y="882" font-size="23" fill="#13785f" font-weight="700">0,64 W</text>
+<text x="455" y="903" font-size="13" fill="#526d7d" font-weight="400">Khớp giải tích</text>
+<text x="660" y="850" font-size="13" fill="#526d7d" font-weight="700">MONTE CARLO</text>
+<text x="660" y="882" font-size="23" fill="#13785f" font-weight="700">0,3%</text>
+<text x="660" y="903" font-size="13" fill="#526d7d" font-weight="400">Vượt 5 MPa (dầm)</text>
+<text x="45" y="930" font-size="14" fill="#a35d12" font-weight="400">Yêu cầu kết cấu: INDETERMINATE. Dữ liệu tổng hợp; không xác nhận vật lý.</text>
+<rect x="895" y="797" width="515" height="160" rx="12" fill="#fff" stroke="#c9d7df"/>
+<text x="911" y="824" font-size="16" fill="#a35d12" font-weight="700">CHƯA ĐẠT / CHƯA TÍCH HỢP</text>
+<text x="911" y="849" font-size="13" fill="#365469" font-weight="400">Hội tụ bracket, solver 3D độc lập, cổng theo ca,</text>
+<text x="911" y="868" font-size="13" fill="#365469" font-weight="400">provenance đầy đủ, phục hồi, xác nhận vật lý.</text>
+<text x="911" y="887" font-size="13" fill="#365469" font-weight="400">CFD, động lực học, AI provider, hiểu bản vẽ tổng quát.</text>
+<text x="911" y="906" font-size="13" fill="#365469" font-weight="400">FreeCAD, Code_Aster, OpenFOAM, MBDyn,</text>
+<text x="911" y="925" font-size="13" fill="#365469" font-weight="400">OpenRadioss, OpenTURNS, PyVista: chưa kiểm chứng.</text>
+<text x="30" y="984" font-size="14" fill="#526d7d" font-weight="400">Nguồn: campaign_b771 · mã chạy b7711d55 · bằng chứng 50024d06 · 22/23 kiểm thử đạt, 1 bỏ qua VTK.</text></svg>

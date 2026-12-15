@@ -1,0 +1,53 @@
+{
+  "schema": "ives-structural-case-v1",
+  "case_id": "2d9487959e9a005e99921b6e4efde10b486c26557f4b6a0dd1260d4acc8a5b5f",
+  "units": {
+    "length": "mm",
+    "stress": "MPa",
+    "force": "N"
+  },
+  "dossier": {
+    "component_id": "beam_pdf",
+    "geometry": "component.step",
+    "document": "technical.pdf",
+    "material": {
+      "name": "synthetic linear elastic",
+      "young_mpa": 2000,
+      "poisson": 0.35,
+      "source": "synthetic assumption"
+    },
+    "load": {
+      "force_n": 10,
+      "direction": "-Z",
+      "plane": "x_max",
+      "source": "synthetic assumption"
+    },
+    "boundary": {
+      "fixed_plane": "x_min",
+      "source": "synthetic assumption"
+    },
+    "mesh_mm": 5,
+    "requirement": {
+      "max_displacement_mm": 0.25,
+      "source": "illustrative threshold"
+    },
+    "dimension_tolerance_mm": 0.1,
+    "analyses": [
+      "structural_3d",
+      "beam_2d_uncertainty"
+    ],
+    "beam_model": {
+      "applicability": "rectangular_prismatic_solid",
+      "uncertainty": {
+        "load_cov": 0.1,
+        "thickness_cov": 0.05,
+        "stress_limit_mpa": 5,
+        "seed": 2027,
+        "source": "synthetic demonstration assumptions"
+      }
+    }
+  },
+  "geometry_sha256": "5c34558406662d6b5ab8916aca0535778a8d50d72ebf652d19549ba7371e31e3",
+  "document_sha256": "18290a3d545356c03ebbfe34e8dde5fbf44d3a2a836d345488d55c98ff083b7d",
+  "document_artifact": "inputs/technical.pdf"
+}

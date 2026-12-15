@@ -1,0 +1,181 @@
+{
+  "schema": "ives-adaptive-result-v1",
+  "run_id": "a38e637fe00641a18038fca91fa78310",
+  "physical_id": "54609c365624583d0f4f7a0a23da8bfebc12291df261849a450fcebbf6e8aa45",
+  "state": "COMPLETED",
+  "rows": [
+    {
+      "mesh_mm": 5,
+      "selected_reason": "initial protocol",
+      "p1": {
+        "state": "COMPLETED",
+        "run_id": "1835bb7bbec64f5bb5635475a322a88f",
+        "value_mm": -0.17978094087071145,
+        "seconds": 1.4260221520000869,
+        "tetrahedra": 1169,
+        "nodes": 440,
+        "min_edge_ratio": 0.381889033223604,
+        "nominal_thickness_over_target_h": 1.6,
+        "moment_nmm": [
+          -199.99999999999997,
+          800.0,
+          0.0
+        ],
+        "force_n": [
+          0.0,
+          0.0,
+          -10.000000000000002
+        ]
+      },
+      "p2": {
+        "state": "COMPLETED",
+        "value_mm": -0.5402556557269328,
+        "dofs": 7458,
+        "seconds": 3.1803622060000407,
+        "peak_rss_kib": 159980,
+        "linear_residual": 2.6845171341428626e-10,
+        "reaction_balance_n": [
+          -2.164503897106664e-11,
+          4.663482789225424e-12,
+          3.707256723828323e-12
+        ],
+        "force_n": [
+          0.0,
+          0.0,
+          -10.000000000000002
+        ],
+        "moment_nmm": [
+          -199.99999999999994,
+          799.9999999999995,
+          0.0
+        ],
+        "surface_area_mm2": 320.0000000000006,
+        "vtk": "p2_runs/5/fields_p2.vtk",
+        "result": "p2_runs/5/result.json"
+      }
+    },
+    {
+      "mesh_mm": 3,
+      "selected_reason": "initial protocol",
+      "p1": {
+        "state": "COMPLETED",
+        "run_id": "471ec8282d974e0a9d5a96eb8956b9aa",
+        "value_mm": -0.3492472466016893,
+        "seconds": 2.905215140999985,
+        "tetrahedra": 5082,
+        "nodes": 1488,
+        "min_edge_ratio": 0.37022098810714177,
+        "nominal_thickness_over_target_h": 2.6666666666666665,
+        "moment_nmm": [
+          -199.99999999999994,
+          799.9999999999997,
+          0.0
+        ],
+        "force_n": [
+          0.0,
+          0.0,
+          -9.999999999999996
+        ]
+      },
+      "p2": {
+        "state": "COMPLETED",
+        "value_mm": -0.5476084893224686,
+        "dofs": 27849,
+        "seconds": 19.907025281000074,
+        "peak_rss_kib": 438328,
+        "linear_residual": 9.311264505546851e-10,
+        "reaction_balance_n": [
+          -1.6321642317348514e-11,
+          -6.9495856905280865e-12,
+          -4.631139916000393e-11
+        ],
+        "force_n": [
+          0.0,
+          0.0,
+          -9.999999999999993
+        ],
+        "moment_nmm": [
+          -200.00000000000006,
+          799.9999999999995,
+          0.0
+        ],
+        "surface_area_mm2": 320.0000000000007,
+        "vtk": "p2_runs/3/fields_p2.vtk",
+        "result": "p2_runs/3/result.json"
+      }
+    },
+    {
+      "mesh_mm": 2.5,
+      "selected_reason": "predeclared trigger: P1/P2 gap=0.362232, P2 change=0.0134272",
+      "p1": {
+        "state": "COMPLETED",
+        "run_id": "9053e63cc3604da3b9bf5ca73e36ed4e",
+        "value_mm": -0.41510126971957045,
+        "seconds": 4.4406793429999425,
+        "tetrahedra": 9004,
+        "nodes": 2361,
+        "min_edge_ratio": 0.3675279471493019,
+        "nominal_thickness_over_target_h": 3.2,
+        "moment_nmm": [
+          -199.99999999999997,
+          800.0,
+          0.0
+        ],
+        "force_n": [
+          0.0,
+          0.0,
+          -9.999999999999996
+        ]
+      },
+      "p2": {
+        "state": "COMPLETED",
+        "value_mm": -0.5489466315323315,
+        "dofs": 46302,
+        "seconds": 29.038881278999952,
+        "peak_rss_kib": 717520,
+        "linear_residual": 1.3829484895770908e-09,
+        "reaction_balance_n": [
+          7.66686440099264e-12,
+          -8.56163388699898e-13,
+          1.6783374690021446e-10
+        ],
+        "force_n": [
+          0.0,
+          0.0,
+          -9.999999999999993
+        ],
+        "moment_nmm": [
+          -199.99999999999991,
+          800.0000000000011,
+          0.0
+        ],
+        "surface_area_mm2": 320.0000000000007,
+        "vtk": "p2_runs/2_5/fields_p2.vtk",
+        "result": "p2_runs/2_5/result.json"
+      }
+    }
+  ],
+  "escalated": true,
+  "p2_relative_changes": [
+    0.013427172403103494,
+    0.002437654469483748
+  ],
+  "decision": {
+    "metric": "area_mean_uz_on_x_max_mm",
+    "numerical_verification": "INDETERMINATE",
+    "trend": "STABLE_TREND_ONLY",
+    "reason": "A stable P2 trend alone does not establish geometry convergence or independent matched P2 verification.",
+    "physical_validation": "NOT_PERFORMED",
+    "engineering_acceptance": "NOT_ASSESSED",
+    "existing_peak_requirement": "NOT_ASSESSED: area-mean is not peak displacement"
+  },
+  "elapsed_seconds": 63.38205585000014,
+  "source_revision": "dbeea4f3cc8367fe54d990f9cc348ea3896b3041",
+  "working_tree_dirty": false,
+  "source_sha256": {
+    "adaptive.py": "b795d0e8eed5d0604a26198c86d8be31c18bbbe29b666f4f5be8a9aefae07247",
+    "p2_adapter.py": "fac22c9a74b18c75338b2c336474433e9cd52984de80b36f6adbb26d27e6e20b",
+    "p2_validate.py": "d14d92ede50de5f9dcf335b558f690312d05efbf1ec41b3c44eabd9f61771c2d",
+    "run_fem3d.py": "a66aa77d52ae6c3e80e4a80439a04f124fe5098491e63e27b4ea13a5911fd446"
+  }
+}

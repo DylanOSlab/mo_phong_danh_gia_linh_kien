@@ -1,0 +1,7 @@
+{
+  "status": "supported_structured_inputs",
+  "limitations": [
+    "Only explicit overall dimensions are reconciled with the CAD bounding box; other document facts are not reconciled.",
+    "No material verification or physical validation."
+  ]
+}

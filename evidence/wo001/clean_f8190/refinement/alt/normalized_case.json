@@ -1,0 +1,37 @@
+{
+  "schema": "ives-structural-case-v1",
+  "case_id": "91588e18b92a7429b0a4ebdb95b4d567418c91f75b63da12aa88515f50051321",
+  "units": {
+    "length": "mm",
+    "stress": "MPa",
+    "force": "N"
+  },
+  "dossier": {
+    "component_id": "synthetic-rectangular-plate",
+    "geometry": "component.step",
+    "document": "technical.txt",
+    "material": {
+      "name": "synthetic linear elastic",
+      "young_mpa": 2000,
+      "poisson": 0.35,
+      "source": "synthetic assumption"
+    },
+    "load": {
+      "force_n": 10,
+      "direction": "-Z",
+      "plane": "x_max",
+      "source": "synthetic assumption"
+    },
+    "boundary": {
+      "fixed_plane": "x_min",
+      "source": "synthetic assumption"
+    },
+    "mesh_mm": 5,
+    "requirement": {
+      "max_displacement_mm": 0.25,
+      "source": "illustrative threshold"
+    }
+  },
+  "geometry_sha256": "ff05eae17f448f4d4301ecb0c29fad637a47f38571cb7cba6efc8441634f614e",
+  "document_sha256": "3464bf341726372a00a66f3c93c3ecb3c251366023fd4e82311e0eb2216b964c"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "cad-mesh-v6",
+  "status": "completed",
+  "input_kind": "provided_STEP_on_runner",
+  "tools": {
+    "CAD_kernel": "Gmsh OpenCASCADE",
+    "mesher": "Gmsh",
+    "FreeCAD": "not_executed"
+  },
+  "units": "mm",
+  "mesh_size_mm": 5.0,
+  "solid_count": 1,
+  "cad_volume_mm3": 19200.0,
+  "bbox_mm": [
+    -0.0,
+    -0.0,
+    -0.0,
+    60.0,
+    40.0,
+    8.0
+  ],
+  "nodes": 323,
+  "tetrahedra": 852,
+  "minimum_tetra_volume_mm3": 8.697209102235844,
+  "minimum_edge_ratio": 0.40417668336180546,
+  "checks": {
+    "solid_positive_volume": true,
+    "tetra_positive_volume": true,
+    "tetra_present": true
+  },
+  "artifacts": [
+    "mesh3d.msh"
+  ],
+  "limitations": "Demo geometry or STEP on runner only. No FreeCAD executed, no solver simulation, no mesh convergence or certification."
+}
