@@ -1,0 +1,64 @@
+{
+  "met": {
+    "schema": "ives-axial-numerical-decision-v1",
+    "physical_id": "9ea49e12cee4977f8fe6e79a1c63e772018407c2f465bb26fe87fef922e7a40e",
+    "manifest_sha256": "7cc905576dd5d02ead29b42cb49a1429f22d7f8f96a06693feb3b398e680518e",
+    "metric": "area_mean_ux_on_x_max_mm",
+    "value_mm": 0.0049999999999998665,
+    "numerical_envelope_mm": 1.0000013357370765e-10,
+    "limit_mm": 0.006,
+    "source": "synthetic model-only requirement",
+    "decision": "MET_WITHIN_NUMERICAL_MODEL",
+    "scope": "specified synthetic axial bar and boundary conditions only",
+    "physical_validation": "NOT_PERFORMED",
+    "engineering_acceptance": "NOT_ASSESSED"
+  },
+  "not_met": {
+    "schema": "ives-axial-numerical-decision-v1",
+    "physical_id": "9ea49e12cee4977f8fe6e79a1c63e772018407c2f465bb26fe87fef922e7a40e",
+    "manifest_sha256": "7cc905576dd5d02ead29b42cb49a1429f22d7f8f96a06693feb3b398e680518e",
+    "metric": "area_mean_ux_on_x_max_mm",
+    "value_mm": 0.0049999999999998665,
+    "numerical_envelope_mm": 1.0000013357370765e-10,
+    "limit_mm": 0.004,
+    "source": "synthetic model-only requirement",
+    "decision": "NOT_MET_WITHIN_NUMERICAL_MODEL",
+    "scope": "specified synthetic axial bar and boundary conditions only",
+    "physical_validation": "NOT_PERFORMED",
+    "engineering_acceptance": "NOT_ASSESSED"
+  },
+  "near": {
+    "schema": "ives-axial-numerical-decision-v1",
+    "physical_id": "9ea49e12cee4977f8fe6e79a1c63e772018407c2f465bb26fe87fef922e7a40e",
+    "manifest_sha256": "7cc905576dd5d02ead29b42cb49a1429f22d7f8f96a06693feb3b398e680518e",
+    "metric": "area_mean_ux_on_x_max_mm",
+    "value_mm": 0.0049999999999998665,
+    "numerical_envelope_mm": 1.0000013357370765e-10,
+    "limit_mm": 0.005,
+    "source": "synthetic model-only requirement",
+    "decision": "INDETERMINATE",
+    "scope": "specified synthetic axial bar and boundary conditions only",
+    "physical_validation": "NOT_PERFORMED",
+    "engineering_acceptance": "NOT_ASSESSED"
+  },
+  "wrong_case": {
+    "state": "REJECTED",
+    "error": "axial case mismatch"
+  },
+  "bracket": {
+    "schema": "ives-numerical-decision-v1",
+    "study_id": "a862baf574774878be9480221e6cfd55",
+    "physical_id": "54609c365624583d0f4f7a0a23da8bfebc12291df261849a450fcebbf6e8aa45",
+    "manifest_sha256": "20dbd39df0c7d61fe50c74da6b5a9a3674882abaf5ba5a6afb877070129badd3",
+    "metric": "area_mean_uz_on_x_max_mm",
+    "value_mm": -0.3492472466016893,
+    "uncertainty_envelope_mm": 0.19836124272077932,
+    "limit_mm": 0.25,
+    "requirement_source": "synthetic reference limit on mean surface displacement only",
+    "numerical_decision": "INDETERMINATE",
+    "numerical_verification": "INDETERMINATE",
+    "physical_validation": "NOT_PERFORMED",
+    "engineering_acceptance": "NOT_ASSESSED",
+    "limitations": "Numerical decision applies only to the case, load, metric and model in the evidence; unsigned digest must come from an independent trusted channel."
+  }
+}
