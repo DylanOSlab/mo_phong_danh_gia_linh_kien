@@ -1,0 +1,7 @@
+{
+ "schema":"ives-p2-nonaffine-patch-v1", "box_mm":[20,10,10], "mesh_mm":[5,3],
+ "young_mpa":2000, "poisson":0.3, "alpha_per_mm":0.00001,
+ "displacement":"ux=0, uy=0, uz=alpha*x^2", "boundary":"exact displacement on all exterior faces",
+ "body_force":"fz=-2*mu*alpha; fx=fy=0", "max_p2_rms_error_mm":1e-8,
+ "resource_limit":"two meshes, P1 and P2, <=2000 tetrahedra per mesh"
+}

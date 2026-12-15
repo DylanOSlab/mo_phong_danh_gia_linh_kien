@@ -22,3 +22,14 @@ class P2FieldTest(unittest.TestCase):
             self.assertEqual(r['vtk_points']*3,r['dofs']);self.assertEqual(r['vtk_cells'],r['tetrahedra']);self.assertTrue(math.isclose(v['mean_uz_mm'],r['mean_uz_mm'],abs_tol=1e-9));self.assertTrue(math.isclose(r['mean_uz_mm'],ref['value_mm'],abs_tol=1e-8));self.assertLess(max(abs(x) for x in r['reaction_balance_n']),1e-6)
             path=out/'fields_p2.vtk';text=path.read_text();path.write_text(text.replace('CELL_TYPES '+str(r['vtk_cells'])+'\n24\n','CELL_TYPES '+str(r['vtk_cells'])+'\n10\n',1))
             with self.assertRaises(ValueError):inspect(path)
+
+@unittest.skipIf(importlib.util.find_spec('skfem') is None,'optional reference adapter unavailable')
+class NonAffinePatchTest(unittest.TestCase):
+    def test_nonaffine_patch_and_protocol_tampering(self):
+        import hashlib
+        from ives.p2_patch import run,verify
+        with tempfile.TemporaryDirectory() as td:
+            root=run('examples/p2_patch_protocol.json',td);r=json.loads((root/'results.json').read_text());self.assertEqual(r['numerical_decision'],'VERIFIED_FOR_NONAFFINE_PATCH_ONLY')
+            self.assertGreater(r['rows'][0]['rms_uz_error_mm'],r['rows'][1]['rms_uz_error_mm']*100)
+            m=json.loads((root/'manifest.json').read_text());p=json.loads((root/'protocol.json').read_text());p['max_p2_rms_error_mm']=1;(root/'protocol.json').write_text(json.dumps(p));m['artifacts']['protocol.json']=hashlib.sha256((root/'protocol.json').read_bytes()).hexdigest();(root/'manifest.json').write_text(json.dumps(m))
+            with self.assertRaisesRegex(ValueError,'scope/source'):verify(root)
