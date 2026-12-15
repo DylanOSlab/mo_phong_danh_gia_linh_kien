@@ -45,8 +45,8 @@ class ComponentAssessmentTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td)/'case';shutil.copytree('evidence/wo001/mvp_324330b/pdf_case',root)
             a=json.loads((root/'assessment.json').read_text());a['geometry']['extent_mm'][0]+=1
-            (root/'assessment.json').write_text(json.dumps(a))
-            m=json.loads((root/'manifest.json').read_text());m['artifacts']['assessment.json']=hashlib.sha256((root/'assessment.json').read_bytes()).hexdigest();(root/'manifest.json').write_text(json.dumps(m))
+            (root/'assessment.json').write_text(json.dumps(a));(root/'state.json').write_text(json.dumps(a))
+            m=json.loads((root/'manifest.json').read_text());m['artifacts']['assessment.json']=hashlib.sha256((root/'assessment.json').read_bytes()).hexdigest();m['artifacts']['state.json']=hashlib.sha256((root/'state.json').read_bytes()).hexdigest();(root/'manifest.json').write_text(json.dumps(m))
             with self.assertRaisesRegex(ValueError,'geometry or decision mismatch'):verify(root)
 
     def test_rehashed_study_metric_is_rejected(self):
@@ -80,3 +80,11 @@ class ComponentAssessmentTest(unittest.TestCase):
             d=json.loads((base/'dossier.json').read_text());template=json.loads(Path('examples/beam_a/dossier.json').read_text());d['analyses']=template['analyses'];d['beam_model']=template['beam_model'];(base/'dossier.json').write_text(json.dumps(d))
             output=run(base/'dossier.json',Path(td)/'out');a=json.loads((output/'assessment.json').read_text())
             self.assertEqual(a['state'],'COMPLETED_WITH_LIMITATIONS');self.assertEqual(a['stages'][0]['state'],'COMPLETED');self.assertEqual(a['stages'][1]['state'],'BLOCKED');self.assertEqual(verify(output)['integrity'],'verified')
+
+    def test_rehashed_report_metric_is_rejected(self):
+        import hashlib,shutil
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)/'case';shutil.copytree('evidence/wo001/mvp_324330b/pdf_case',root)
+            p=root/'report_vi.md';text=p.read_text();self.assertIn('FEM 3D: chuyển vị cực đại 0.580832 mm',text);p.write_text(text.replace('FEM 3D: chuyển vị cực đại 0.580832 mm','FEM 3D: chuyển vị cực đại 0.000001 mm'))
+            m=json.loads((root/'manifest.json').read_text());m['artifacts']['report_vi.md']=hashlib.sha256(p.read_bytes()).hexdigest();(root/'manifest.json').write_text(json.dumps(m))
+            with self.assertRaisesRegex(ValueError,'report structural metric mismatch'):verify(root)

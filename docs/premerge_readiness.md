@@ -11,3 +11,9 @@ The branch contains an operational research slice with structural and one-dimens
 - Prior branch changes include website files from an earlier batch; this campaign must not deploy or merge them. No license/legal or independent scientific audit is asserted.
 
 Before requesting approval to merge, establish a verified numerical path with appropriate case-specific scope, additional independent comparisons, complete negative/integration tests, reproducible environment and provenance, plus independent review. Keep M4 open, PR draft and physical/design acceptance unassessed.
+
+## Independent-reference continuation
+
+The branch now includes an independent scikit-fem formulation, a same-geometry bracket comparison and a separate analytical axial-bar numerical reference with a case-scoped decision. These reduce specific numerical gaps but do not close M4: the bracket must satisfy its predeclared criteria before that metric can receive a positive numerical decision; two P2 meshes do not prove general convergence; physical validation and general provenance/interrupt recovery remain absent. The positive axial result is limited to the defined synthetic bar and is not component approval.
+
+The existing PR still includes `index.html` changes relative to `main` from an earlier batch. For a possible future review, prepare a separate docs/backend-only candidate that excludes the frontend diff, verify its exact diff and evidence on its own head, then obtain management and independent review. Do not reset the current PR or merge/deploy as part of this work. Historical architecture SVGs and authorized documentation remain intact.

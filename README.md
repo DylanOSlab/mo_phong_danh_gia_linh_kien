@@ -2,6 +2,12 @@
 
 **Intelligent Virtual Engineering System** · Expanded M3 research prototype, progressing toward M4 Operational MVP. **M4 acceptance: NOT MET.** The development branch remains draft; no merge or deployment is authorized.
 
+## Independent reference and scoped decisions — latest research snapshot
+
+[![IVES independent reference research architecture](docs/ives-architecture-m4-independent.svg)](docs/ives-architecture-m4-independent.svg)
+
+This is a new versioned research diagram; the earlier M3 and thermal snapshots below are preserved. The axial numerical decisions apply only to the documented synthetic reference case and are not design approval. The bracket remains indeterminate.
+
 ## Current visual architecture — Sơ đồ kiến trúc hiện tại
 
 [![IVES structural and thermal research architecture](docs/ives-architecture-thermal-50024d06.svg)](docs/ives-architecture-thermal-50024d06.svg)
@@ -21,7 +27,7 @@ IVES is an evidence-oriented engineering assessment research project. A shared C
 | Intelligence | Bounded document reconciliation, synthetic material-reference checks, rule-based evidence-linked investigation suggestions | No configured AI provider, no general automatic method selection |
 | Evidence and operations | Run-specific artifacts, partial semantic verification, SHA-256 manifests, isolated pinned main dependencies, V7 regressions | Unsigned manifests do not authenticate origin; full provenance, recovery and independent review remain incomplete |
 
-The latest campaign reports 22 passed tests and one optional VTK-reader test skipped in the isolated Python environment. The benchmark checks and reported results are scoped to synthetic examples. The website remains frozen and is not connected to the new assessment service.
+The preceding structural–thermal campaign reported 22 passed tests and one optional VTK-reader test skipped in its isolated Python environment; the independent-reference continuation has separate evidence and test results. The benchmark checks and reported results are scoped to synthetic examples. The website remains frozen and is not connected to the new assessment service.
 
 ## Running
 
@@ -93,3 +99,7 @@ For an isolated installation use `python -m venv .venv`, activate it, then `pyth
 `python -m ives.chain benchmark3d --protocol examples/benchmark3d_protocol.json --output ./studies` exercises the 3D tet4 assembly with an analytically prescribed affine displacement on every exterior face. Its positive numerical result is valid only for that manufactured patch and cannot approve the bracket. The original equal-nodal load remains the default; `load.distribution` may explicitly select `uniform_surface` to integrate a constant traction over boundary triangles.
 
 The shared component assessment supports an explicitly requested `thermal_1d` steady conduction model for a screened rectangular bar with constant conductivity, specified end temperatures and insulated sides. It uses the dossier's declared synthetic inputs and compares its 1D discretization to the matching analytic line solution; no heat exchange, transient or thermomechanical coupling is modeled. The numerical comparison is not physical validation. See [Vietnamese architecture snapshot](docs/architecture_m4_thermal_vn.md) and [pre-merge readiness](docs/premerge_readiness.md).
+
+## Independent structural comparison and scoped reference
+
+`python -m pip install -r requirements-reference.txt` enables the optional scikit-fem reference. `python -m ives.chain compare3d examples/bracket_surface/dossier.json --protocol examples/independent_protocol.json --output ./studies` compares P1/P2 and production P1 on the same mesh, uniform traction and area-mean end-displacement metric. `python -m ives.chain axial3d --protocol examples/axial_reference_protocol.json --output ./studies` runs a separate analytical roller-supported bar. The axial result supports an identity/digest-bound numerical comparison **only for that synthetic reference**; bracket numerical status must follow its own study. See [reference protocol](docs/independent_reference_protocol.md), [runbook](docs/runbook.md), and [pre-merge readiness](docs/premerge_readiness.md).

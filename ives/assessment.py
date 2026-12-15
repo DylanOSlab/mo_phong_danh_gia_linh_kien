@@ -142,6 +142,7 @@ def verify(folder,expected_case=None,expected_manifest=None):
         if not p.is_relative_to(folder) or not p.is_file() or digest(p)!=h: raise ValueError('missing or altered evidence '+n)
     a=json.loads((folder/'assessment.json').read_text());report=(folder/'report_vi.md').read_text()
     if a.get('case_id')!=m.get('case_id') or a.get('run_id')!=m.get('run_id') or m['case_id'] not in report or m['run_id'] not in report or (expected_case and expected_case!=m['case_id']): raise ValueError('component identity mismatch')
+    if json.loads((folder/'state.json').read_text())!=a:raise ValueError('component state mismatch')
     d=json.loads((folder/'component_input.json').read_text())
     if d.get('material',{}).get('catalog_id') is not None:
         from .materials import reconcile as reconcile_material
@@ -157,6 +158,7 @@ def verify(folder,expected_case=None,expected_manifest=None):
                 dim=geometry_reference['cad_extent_mm'];box=math.prod(dim)
                 if cad_reference['solid_count']!=1 or abs(cad_reference['cad_volume_mm3']-box)>max(.001*box,.01):raise ValueError('thermal geometry scope mismatch')
                 if json.loads((folder/'thermal_assessment.json').read_text())!=solve_thermal(dim,d.get('thermal')):raise ValueError('thermal calculation mismatch')
+                if f"dòng nhiệt {solve_thermal(dim,d.get('thermal'))['heat_flow_w']:.6g} W" not in report:raise ValueError('report thermal metric mismatch')
                 continue
             if stage['name'] not in ('structural_3d','beam_2d_uncertainty') or not re.fullmatch('[0-9a-f]{32}',stage['run_id']): raise ValueError('invalid stage identity')
             parent='structural' if stage['name']=='structural_3d' else 'beam'
@@ -179,11 +181,16 @@ def verify(folder,expected_case=None,expected_manifest=None):
                     if geometry_analysis!=actual_geometry:raise ValueError('geometry analysis mismatch')
                     if not math.isclose(geometry_analysis['volume_mm3'],cad_reference['cad_volume_mm3'],rel_tol=1e-6,abs_tol=1e-6):raise ValueError('geometry volume mismatch')
                 if a['geometry']!=expected_geometry or a['scientific_decision']!=child_result['requirement']['decision']:raise ValueError('parent geometry or decision mismatch')
+                expected_text=f"FEM 3D: chuyển vị cực đại {child_result['requirement']['value_mm']:.6g} mm; ứng suất {child_result['stress_mpa']:.6g} MPa."
+                if expected_text not in report:raise ValueError('report structural metric mismatch')
             else:
                 if 'derived_beam_dossier.json' not in items: raise ValueError('beam input omitted')
                 bd=json.loads((folder/prefix/'dossier.json').read_text()); derived=json.loads((folder/'derived_beam_dossier.json').read_text())
                 g=a['geometry']['extent_mm'];u=d['beam_model']['uncertainty']; expected={'goal':'beam_2d_uncertainty','length_mm':g[0],'height_mm':g[2],'thickness_mm':g[1],'force_n':d['load']['force_n'],'young_mpa':d['material']['young_mpa'],'poisson':d['material']['poisson'],'limit_mpa':u['stress_limit_mpa'],'load_cov':u['load_cov'],'thickness_cov':u['thickness_cov'],'seed':u['seed']}
                 if bd!=derived or bd!=expected: raise ValueError('beam inputs mismatch')
+                br=json.loads((folder/prefix/'results/results.json').read_text());bi=br['input'];bu=br['uncertainty']
+                if not all(math.isclose(bi[k],v,rel_tol=1e-12,abs_tol=1e-12) for k,v in {'length_m':bd['length_mm']/1000,'height_m':bd['height_mm']/1000,'thickness_m':bd['thickness_mm']/1000,'E_Pa':bd['young_mpa']*1e6,'nu':bd['poisson'],'load_N':-bd['force_n'],'limit_MPa':bd['limit_mpa']}.items()) or bu.get('seed')!=bd['seed'] or bu.get('load_cov')!=bd['load_cov'] or bu.get('thickness_cov')!=bd['thickness_cov']:raise ValueError('beam solver parameter mismatch')
+                if f"chuyển vị {br['fem']['max_displacement_m']*1000:.6g} mm, ứng suất {br['fem']['max_von_mises_Pa']/1e6:.6g} MPa" not in report:raise ValueError('report beam metric mismatch')
     if 'measurement_csv' in d:
         from .metrology import assess_measurements
         if not {'measurements.csv','measurement_assessment.json'}.issubset(items) or not geometry_reference:raise ValueError('missing measurement evidence')

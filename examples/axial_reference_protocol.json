@@ -1,0 +1,8 @@
+{
+ "schema":"ives-axial-reference-protocol-v1", "geometry_mm":[100,10,10], "mesh_mm":[8,5], "orders":[1,2],
+ "young_mpa":2000, "poisson":0.3, "force_n":10, "max_error_mm":1e-8,
+ "max_refinement_change_mm":1e-8, "uncertainty_floor_mm":1e-10,
+ "boundary":"x_min ux=0; pin uy,uz at origin; pin uz at (0,10,0); uniform +x traction on x_max",
+ "metric":"area_mean_ux_on_x_max_mm", "limit_source":"synthetic numeric demonstration; not design approval",
+ "resource_limit":"two target meshes, two element orders; maximum 6000 linear tetrahedra"
+}

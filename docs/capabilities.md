@@ -12,3 +12,9 @@
 - CONNECTED: rectangular-bar, constant-conductivity steady 1D thermal analysis with supplied temperatures and material parameters and analytic comparison; no thermal–structural coupling.
 - CONNECTED: optional illustrative synthetic material reference with explicit conflict checks; no real grade or certification.
 - UNRESOLVED: bracket mesh convergence, independent structural solver, physical validation, positive decision for the bracket or general case, and general thermal/CFD/dynamics applications.
+
+## Independent 3D reference continuation
+
+- CONNECTED: optional pinned scikit-fem P1/P2 comparison with IVES P1 on the same bracket mesh, material, clamp, uniform traction and area-mean end displacement metric. Verification re-executes the reference adapter; outcome remains metric- and case-scoped.
+- CONNECTED: separate analytical axial-bar reference under explicitly matched roller/pin constraints, and an externally identity/digest-bound numerical decision for that reference only. The expected limit is a synthetic requirement, not physical or industrial approval.
+- Still unresolved: bracket P1/P2 discrepancy, additional refinement/asymptotic verification, generalized evidence-conditioned production decisions, physical experiments, general canonical adapter lineage and pre-merge review. The reference adapter is optional and is installed via `requirements-reference.txt`.

@@ -37,3 +37,16 @@ python -m ives.chain verify ./studies/STUDY_ID
 ```
 
 The sample common dossier requests structural, beam and independent steady 1D thermal analyses. The 3D manufactured benchmark uses exact affine boundary displacement, not the bracket's traction boundary; its positive comparison cannot be applied to bracket requirements. See the model limitations and pre-merge readiness document.
+
+## Independent 3D reference and scoped decision
+
+Install the optional reference adapter using `python -m pip install -r requirements-reference.txt`; the pinned scikit-fem version adds an independent assembly implementation while retaining SciPy and Gmsh. Execute:
+
+```
+python -m ives.chain compare3d examples/bracket_surface/dossier.json --protocol examples/independent_protocol.json --output ./studies
+python -m ives.chain axial3d --protocol examples/axial_reference_protocol.json --output ./studies
+python -m ives.chain verify ./studies/STUDY_ID
+python -m ives.chain decide-axial ./studies/STUDY_ID --physical-id TRUSTED_CASE_ID --manifest-sha256 TRUSTED_MANIFEST_SHA256 --limit-mm 0.006 --requirement-source "synthetic reference"
+```
+
+For the bracket `decide3d` accepts the same externally trusted identifiers and compares only the supported area-mean z displacement metric. The study's current bracket evidence is INDETERMINATE; it is not a peak-displacement result. Verification reruns independent solves and requires the installed reference source to match its evidence snapshot. Exact external hash and identity establish consistency with what was supplied, not the authenticity of that channel. See [protocol and limitations](independent_reference_protocol.md).
