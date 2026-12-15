@@ -1,25 +1,27 @@
 # Mô phỏng & Đánh giá linh kiện — IVES
 
-## Visual architecture overview — Sơ đồ kiến trúc IVES
+**Intelligent Virtual Engineering System** · Expanded M3 research prototype, progressing toward M4 Operational MVP. **M4 acceptance: NOT MET.** The development branch remains draft; no merge or deployment is authorized.
 
-[![IVES architecture at the M3 structural research PoC milestone](docs/ives-architecture-m3-9a26d243.svg)](docs/ives-architecture-m3-9a26d243.svg)
+## Current visual architecture — Sơ đồ kiến trúc hiện tại
 
-This diagram explains the demonstrated M3 architecture at commit [`9a26d243`](https://github.com/DylanOSlab/mo_phong_danh_gia_linh_kien/tree/9a26d2438761c76fe95cbd2740a6df75de7c80be) in Vietnamese. It is a versioned snapshot, not a claim that all later branch changes have been verified. See [current architecture](docs/architecture.md), [capability inventory](docs/capabilities.md), and [PR #2](https://github.com/DylanOSlab/mo_phong_danh_gia_linh_kien/pull/2) for the evolving implementation. The operational MVP remains under review; this illustration is not engineering qualification.
+[![IVES structural and thermal research architecture](docs/ives-architecture-thermal-50024d06.svg)](docs/ives-architecture-thermal-50024d06.svg)
 
+The diagram represents the demonstrated research scope of clean source revision [`b7711d55`](https://github.com/DylanOSlab/mo_phong_danh_gia_linh_kien/tree/b7711d55a4b55d56a16ab699e9ba95534fd78e77) and published evidence revision [`50024d06`](https://github.com/DylanOSlab/mo_phong_danh_gia_linh_kien/tree/50024d06d98352cac8da99b87616c7008b184749). The three pillars are a functional explanation, not three completed standalone services. For an accessible Vietnamese explanation, see [IVES architecture and current status](docs/architecture_m4_thermal_vn.md). The [historical M3 diagram](docs/ives-architecture-m3-9a26d243.svg) is retained.
 
-IVES is an evidence-oriented engineering assessment research project. Its V7 proof of concept generates a public bracket, creates a STEP and tetrahedral mesh using Gmsh/OpenCASCADE, and runs a custom SciPy linear-elastic FEM. A separate legacy 2D FEM / Monte Carlo demo is retained. Results are demonstrations, not engineering qualification or proof of physical accuracy.
+**Evidence:** [Campaign report](evidence/wo001/campaign_b771/CAMPAIGN_VI.md) · [Integrated structural–thermal assessment](evidence/wo001/campaign_b771/REPORT_VI.md) · [Portable evidence](evidence/wo001/campaign_b771/) · [Pre-merge readiness](docs/premerge_readiness.md) · [Capability inventory](docs/capabilities.md).
 
-## Status
+## Current status
 
-The `ives` Python package provides an initial typed dossier, input validation, explicit workflow planning, adapter availability registry, command execution and evidence/report checks. A narrow structured dossier route connects actual STEP geometry to the existing 3D solver and persists per-run artifacts. It does not support arbitrary dossiers, physical validation, or a connected web backend. Legacy entry points are unchanged. The root website is a static guide and published-demo viewer: it cannot upload or run analyses.
+IVES is an evidence-oriented engineering assessment research project. A shared CLI processes supported STEP, text-bearing PDF/TXT, structured JSON and measurement CSV dossiers, calls applicable geometry, structural and steady 1D thermal routes, and produces an integrated Vietnamese report and evidence package. It retains the original V7 tools. The current core still wraps legacy route-specific schemas, not a fully generalized engineering orchestrator.
 
-| Capability | Status |
-| --- | --- |
-| Gmsh/OpenCASCADE and SciPy FEM 3D | V7 demonstration; locally rerun in WO-001 |
-| SciPy 2D FEM / Monte Carlo | Legacy solver connected for supported rectangular beam cases |
-| Dossier validation and case planning | Foundation interfaces with unit tests; no user-facing persistence |
-| Code_Aster, FreeCAD, OpenFOAM, MBDyn, OpenRadioss, OpenTURNS, ParaView, NVIDIA NIM | Unavailable; planned only |
-| Engineering acceptance / physical validation | Not established |
+| Pillar | Demonstrated capabilities | Important limits |
+| --- | --- | --- |
+| Engineering | CAD geometry, 3D/2D FEM, optional steady 1D conduction, declared measurement intervals, rectangular-stock screening, VTK stress/displacement fields | No thermomechanical coupling, general drawing interpretation, material certification, physical validation or manufacturing approval |
+| Science | Manufactured affine 3D patch, analytical 1D thermal comparison, equal-nodal versus surface-traction studies, three-mesh refinement, 2×2 DOE, analytical beam Monte Carlo | Patch only, not independent solver validation; bracket remains UNSTABLE; general structural requirement decisions remain INDETERMINATE |
+| Intelligence | Bounded document reconciliation, synthetic material-reference checks, rule-based evidence-linked investigation suggestions | No configured AI provider, no general automatic method selection |
+| Evidence and operations | Run-specific artifacts, partial semantic verification, SHA-256 manifests, isolated pinned main dependencies, V7 regressions | Unsigned manifests do not authenticate origin; full provenance, recovery and independent review remain incomplete |
+
+The latest campaign reports 22 passed tests and one optional VTK-reader test skipped in the isolated Python environment. The benchmark checks and reported results are scoped to synthetic examples. The website remains frozen and is not connected to the new assessment service.
 
 ## Running
 
@@ -37,7 +39,7 @@ Open `http://localhost:8000/` for the static website. Existing GitHub Actions in
 
 ## User journey and limitations
 
-A future connected workflow will collect component geometry, material, requirements and measurements; assess missing or conflicting inputs; build a case plan; run supported solvers; and present traceable evidence and limitations. Today the available demonstration is a fixed synthetic bracket with explicit load and boundary assumptions. A successful run and force balance are not a mesh convergence study, experimental validation, safety determination, or approval to manufacture. AI is not a substitute for numerical solvers or engineering review.
+The current research workflow accepts a bounded set of component dossiers and executes explicitly supported analyses. The V7 fixed synthetic bracket remains available as a historical regression example. General-purpose dossier interpretation and goal-driven orchestration remain future work. A successful run and force balance are not a mesh convergence study, experimental validation, safety determination, or approval to manufacture. AI is not a substitute for numerical solvers or engineering review.
 
 ## Layout
 
@@ -50,7 +52,7 @@ A future connected workflow will collect component geometry, material, requireme
 
 For changes, use a branch, run the tests and relevant numerical workflows on isolated public samples, document deviations and evidence, and open a pull request. See [architecture](docs/architecture.md), [migration](docs/migration.md), [capability registry](docs/capabilities.md), and [verification](docs/verification.md).
 
-## Experimental structural chain (WO-001 continuation)
+## Historical WO-001 structural chain (legacy entry point)
 
 Run one supported synthetic structured dossier end-to-end:
 
@@ -62,7 +64,7 @@ python -m ives.chain verify ./runs/RUN_ID
 
 The CLI accepts a JSON dossier with explicit units in field names, one STEP/STP and one UTF-8 `.txt` technical note in the dossier directory. It snapshots inputs, imports and meshes the actual STEP, invokes the existing 3D FEM, and produces a Vietnamese report and SHA-256 manifest in a unique run directory. Load must be `-Z` at `x_max` and clamp at `x_min`. Do not use untrusted data for production: intake is deliberately narrow and the FEM is research code. Checksums detect changes relative to the manifest; they do not authenticate a modified manifest.
 
-Two actual synthetic run packages are in `evidence/wo001/e01` and `evidence/wo001/e02`. They were executed with a dirty working tree based on the previous PR head; each package records the chain source hash. These are illustrative demonstrations, not engineering approval. Document interpretation, drawing-to-CAD conflict detection, analytical benchmarks, integrated 2D/Monte Carlo and broader solver support remain incomplete. Website work is frozen.
+Two actual synthetic run packages are in `evidence/wo001/e01` and `evidence/wo001/e02`. They were executed with a dirty working tree based on the previous PR head; each package records the chain source hash. These are illustrative demonstrations, not engineering approval. At this historical milestone, document interpretation, drawing-to-CAD conflict detection, analytical benchmarks and integrated 2D/Monte Carlo were incomplete; later bounded capabilities are summarized above. Website work is frozen.
 
 ### Operational limitations discovered by mesh refinement
 
