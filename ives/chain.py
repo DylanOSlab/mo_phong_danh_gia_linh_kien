@@ -40,6 +40,10 @@ def input_file(root, name, extensions):
 
 def verify(folder, expected_case=None, expected_manifest=None):
     folder=Path(folder).resolve(); manifest=json.loads((folder/'manifest.json').read_text(encoding='utf-8'))
+    if manifest.get('schema')=='ives-adaptive-evidence-v1':
+        from .adaptive import verify as verify_adaptive
+        if expected_case: raise ValueError('expected case not applicable to generic adaptive verify')
+        return verify_adaptive(folder,expected_manifest)
     if manifest.get('schema')=='ives-axial-reference-evidence-v1':
         from .axial_reference import verify as verify_axial
         if expected_case: raise ValueError('expected case not applicable to generic verify; use axial decision')
@@ -188,6 +192,7 @@ def execute(dossier_path, output):
 def main():
     p=argparse.ArgumentParser(); sub=p.add_subparsers(dest='action',required=True)
     run=sub.add_parser('run'); run.add_argument('dossier'); run.add_argument('--output',required=True)
+    adaptive=sub.add_parser('adaptive'); adaptive.add_argument('dossier'); adaptive.add_argument('--protocol',required=True); adaptive.add_argument('--output',required=True)
     axial=sub.add_parser('axial3d'); axial.add_argument('--protocol',required=True); axial.add_argument('--output',required=True)
     axialgate=sub.add_parser('decide-axial'); axialgate.add_argument('study'); axialgate.add_argument('--physical-id',required=True); axialgate.add_argument('--manifest-sha256',required=True); axialgate.add_argument('--limit-mm',type=float,required=True); axialgate.add_argument('--requirement-source',required=True)
     gate=sub.add_parser('decide3d'); gate.add_argument('study'); gate.add_argument('--physical-id',required=True); gate.add_argument('--manifest-sha256',required=True); gate.add_argument('--limit-mm',type=float,required=True); gate.add_argument('--requirement-source',required=True)
@@ -202,6 +207,9 @@ def main():
     args=p.parse_args()
     try:
         if args.action=='run': print(execute(args.dossier,args.output))
+        elif args.action=='adaptive':
+            from .adaptive import run as run_adaptive
+            print(run_adaptive(args.dossier,args.protocol,args.output))
         elif args.action=='axial3d':
             from .axial_reference import run as run_axial
             print(run_axial(args.protocol,args.output))

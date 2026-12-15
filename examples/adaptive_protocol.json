@@ -1,0 +1,20 @@
+{
+  "schema": "ives-adaptive-protocol-v1",
+  "goal": "area_mean_uz_on_x_max_mm",
+  "initial_mesh_mm": [
+    5,
+    3
+  ],
+  "escalation_mesh_mm": 2.5,
+  "load": "uniform_surface_xmax_negative_z",
+  "constraint": "clamp_xmin",
+  "material_model": "isotropic_linear_elastic",
+  "trigger_p1_p2_relative_gap": 0.05,
+  "trigger_p2_relative_change": 0.02,
+  "max_solver_seconds": 180,
+  "max_p2_tetrahedra": 10000,
+  "max_p2_dofs": 50000,
+  "max_p1_p2_attempts": 6,
+  "gate_policy": "trend-only; no numerical requirement approval without independent matched P2 and geometry verification",
+  "max_p2_address_space_mib": 3072
+}
