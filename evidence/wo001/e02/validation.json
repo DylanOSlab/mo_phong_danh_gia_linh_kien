@@ -1,0 +1,7 @@
+{
+  "status": "supported_structured_inputs",
+  "limitations": [
+    "Document statements are not automatically reconciled with CAD or structured data.",
+    "No material verification or physical validation."
+  ]
+}

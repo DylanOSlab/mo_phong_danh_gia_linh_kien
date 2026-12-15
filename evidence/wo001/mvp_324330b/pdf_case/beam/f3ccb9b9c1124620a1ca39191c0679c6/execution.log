@@ -1,0 +1,112 @@
+{
+  "kind": "technical_demo",
+  "solvers": {
+    "geometry_mesh": "Gmsh",
+    "structural": "custom Python SciPy 2D linear plane-stress FEM",
+    "uncertainty": "NumPy Monte Carlo",
+    "plots": "Matplotlib"
+  },
+  "not_connected": [
+    "OpenFOAM",
+    "MBDyn",
+    "Code_Aster",
+    "OpenRadioss",
+    "OpenTURNS",
+    "ParaView",
+    "NVIDIA NIM"
+  ],
+  "input": {
+    "length_m": 0.1,
+    "height_m": 0.02,
+    "thickness_m": 0.004,
+    "E_Pa": 2000000000.0,
+    "nu": 0.35,
+    "load_N": -10.0,
+    "limit_MPa": 5.0
+  },
+  "mesh": {
+    "nodes": 185,
+    "triangles": 308
+  },
+  "fem": {
+    "max_displacement_m": 0.0006151563336229854,
+    "max_von_mises_Pa": 3581258.7358778995
+  },
+  "uncertainty": {
+    "samples": 10000,
+    "seed": 2027,
+    "load_cov": 0.1,
+    "thickness_cov": 0.05,
+    "analytical_bending_stress_mean_Pa": 3760353.901273688,
+    "probability_exceeding_limit": 0.003,
+    "probability_exceeding_5MPa": 0.003
+  },
+  "quality": {
+    "mesh_generated": true,
+    "fem_finite": true,
+    "max_displacement_to_length": 0.0061515633362298535,
+    "load_reaction_residual_N": 5.506706202140776e-13,
+    "note": "Numerical sanity checks only; no mesh convergence study or experimental validation"
+  },
+  "workflow": {
+    "mode": "verified_partial_demo",
+    "stages": [
+      {
+        "id": "geometry",
+        "tool": "Gmsh",
+        "status": "completed",
+        "artifact": "cantilever.geo"
+      },
+      {
+        "id": "meshing",
+        "tool": "Gmsh",
+        "status": "completed",
+        "artifact": "cantilever.msh"
+      },
+      {
+        "id": "structural",
+        "tool": "SciPy FEM",
+        "status": "completed",
+        "artifact": "results.json"
+      },
+      {
+        "id": "uncertainty",
+        "tool": "NumPy Monte Carlo",
+        "status": "completed",
+        "artifact": "results.json"
+      },
+      {
+        "id": "report",
+        "tool": "Matplotlib",
+        "status": "completed",
+        "artifact": "report.png"
+      },
+      {
+        "id": "injection_molding",
+        "tool": "OpenFOAM",
+        "status": "not_integrated"
+      },
+      {
+        "id": "multibody",
+        "tool": "MBDyn",
+        "status": "not_integrated"
+      },
+      {
+        "id": "advanced_structural",
+        "tool": "Code_Aster/OpenRadioss",
+        "status": "not_integrated"
+      },
+      {
+        "id": "uq_solver",
+        "tool": "OpenTURNS",
+        "status": "not_integrated"
+      },
+      {
+        "id": "postprocessing",
+        "tool": "ParaView",
+        "status": "not_integrated"
+      }
+    ]
+  }
+}
+

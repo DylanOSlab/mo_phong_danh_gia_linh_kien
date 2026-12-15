@@ -1,0 +1,38 @@
+Info    : Reading '/tmp/ives-final-e01/3ffc7c0367f144d4a2a6c0e1eb3fe023/cad/mesh3d.msh'...
+Info    : 33 entities
+Info    : 440 nodes
+Info    : 2175 elements
+Info    : Done reading '/tmp/ives-final-e01/3ffc7c0367f144d4a2a6c0e1eb3fe023/cad/mesh3d.msh'
+{
+  "schema": "structural-fem3d-v1",
+  "solver": "custom SciPy linear tetrahedral FEM (not Code_Aster)",
+  "mesh": "cad_results/mesh3d.msh",
+  "units": {
+    "length": "mm",
+    "force": "N",
+    "stress": "MPa"
+  },
+  "input": {
+    "young_mpa": 2000.0,
+    "poisson": 0.35,
+    "force_n": 10.0,
+    "fixed_plane": "x_min",
+    "load_plane": "x_max",
+    "load_direction": "-Z"
+  },
+  "nodes": 440,
+  "tetrahedra": 1169,
+  "fixed_nodes": 28,
+  "load_nodes": 28,
+  "max_displacement_mm": 0.18111754835466456,
+  "max_von_mises_mpa": 1.1860164681865915,
+  "reaction_n": [
+    -3.6348701826227625e-12,
+    4.639844064513454e-12,
+    9.999999999990838
+  ],
+  "force_balance_residual_n": 1.0893041344097666e-11,
+  "min_tet_volume_mm3": 4.699656360493457,
+  "limitations": "Linear elastic 4-node tetrahedra; nodal load approximation; no mesh convergence or experimental validation. Not suitable for approval."
+}
+

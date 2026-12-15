@@ -1,0 +1,61 @@
+{
+  "case_id": "6a814b7ffe11d972dab8cb4c532d7daf2911c8685b7f4d71bfa3b8790a5b22f9",
+  "run_id": "0b0cfe267792456fb9332498142c4765",
+  "execution": "completed",
+  "stages": [
+    {
+      "stage": "mesh",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/8d9274796360/ives/cad/run_cad_mesh.py",
+        "--step",
+        "/tmp/ives-mvp-clean-study/cece101e9e35435785fe3520d545c5fc/cases/4b51feff71bf4abdae93276122ef03c0/structural/0b0cfe267792456fb9332498142c4765/inputs/geometry.step",
+        "--output",
+        "/tmp/ives-mvp-clean-study/cece101e9e35435785fe3520d545c5fc/cases/4b51feff71bf4abdae93276122ef03c0/structural/0b0cfe267792456fb9332498142c4765/cad",
+        "--mesh-mm",
+        "5"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "fem",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/8d9274796360/ives/structural/run_fem3d.py",
+        "--mesh",
+        "/tmp/ives-mvp-clean-study/cece101e9e35435785fe3520d545c5fc/cases/4b51feff71bf4abdae93276122ef03c0/structural/0b0cfe267792456fb9332498142c4765/cad/mesh3d.msh",
+        "--out",
+        "/tmp/ives-mvp-clean-study/cece101e9e35435785fe3520d545c5fc/cases/4b51feff71bf4abdae93276122ef03c0/structural/0b0cfe267792456fb9332498142c4765/fem",
+        "--young-mpa",
+        "2000",
+        "--poisson",
+        "0.35",
+        "--force-n",
+        "10"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "versions": {
+    "gmsh": "4.15.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "source_revision": "324330b0a1cd3e4ff19bd82f15a21b37c4180a8d",
+  "working_tree_dirty": false,
+  "chain_source_sha256": "b06e4011002a07d40a30c06687f3cd452f958c90a68ee1b983209af09b277311",
+  "mesh_sha256": "418cc4205685ad18da81ca27fc0f03120f0ab0a231fed373d606f326c8556d6c",
+  "force_balance": "passed",
+  "numerical_verification": "limited sanity check only",
+  "physical_validation": "not performed",
+  "engineering_acceptance": "not assessed",
+  "requirement": {
+    "metric": "maximum displacement",
+    "value_mm": 0.5808318436457369,
+    "limit_mm": 0.25,
+    "raw_comparison": "above threshold",
+    "decision": "INDETERMINATE",
+    "decision_reason": "No scope-matched numerical convergence verification has been established"
+  },
+  "stress_mpa": 3.249651048802922
+}

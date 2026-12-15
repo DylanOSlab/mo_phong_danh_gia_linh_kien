@@ -1,0 +1,78 @@
+{
+  "schema": "structural-fem3d-v1",
+  "solver": "custom SciPy linear tetrahedral FEM (not Code_Aster)",
+  "mesh": "/tmp/ives-mvp-clean-study/cece101e9e35435785fe3520d545c5fc/cases/16dea0b87e364d9a92d4b0916c9f8530/structural/d28e2afc63184cc3a91aff7c41d4598f/cad/mesh3d.msh",
+  "units": {
+    "length": "mm",
+    "force": "N",
+    "stress": "MPa"
+  },
+  "input": {
+    "young_mpa": 2000.0,
+    "poisson": 0.35,
+    "force_n": 10.0,
+    "fixed_plane": "x_min",
+    "load_plane": "x_max",
+    "load_direction": "-Z"
+  },
+  "nodes": 270,
+  "tetrahedra": 669,
+  "fixed_nodes": 14,
+  "load_nodes": 14,
+  "max_displacement_mm": 1.0804580230623222,
+  "max_von_mises_mpa": 4.93969322806439,
+  "reaction_n": [
+    1.355182632778451e-11,
+    4.220956917322383e-12,
+    9.99999999996896
+  ],
+  "force_balance_residual_n": 3.4129803531645606e-11,
+  "min_tet_volume_mm3": 3.3333333333333255,
+  "boundary_evidence": {
+    "fixed_node_tags": [
+      1,
+      2,
+      3,
+      4,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      97,
+      98,
+      99,
+      100
+    ],
+    "loaded_node_tags": [
+      5,
+      6,
+      7,
+      8,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      101,
+      102,
+      103,
+      104
+    ],
+    "load_representation": "equal nodal forces -Z on x_max; not surface quadrature",
+    "applied_resultant_n": [
+      0.0,
+      0.0,
+      -9.999999999999998
+    ],
+    "applied_moment_about_origin_nmm": [
+      -19.999999999999996,
+      1000.0000000000001,
+      0.0
+    ],
+    "element": "4-node linear tetrahedron, small-strain isotropic elasticity"
+  },
+  "limitations": "Linear elastic 4-node tetrahedra; nodal load approximation; no mesh convergence or experimental validation. Not suitable for approval."
+}

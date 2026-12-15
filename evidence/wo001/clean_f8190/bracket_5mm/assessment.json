@@ -1,0 +1,59 @@
+{
+  "case_id": "e28839919f72c70d5c9f6d04367b723c002b739c2cccd25bde07e9555c11df52",
+  "run_id": "6da156394f844dadaf2a1a3f536d2f6d",
+  "execution": "completed",
+  "stages": [
+    {
+      "stage": "mesh",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/8d9274796360/ives/cad/run_cad_mesh.py",
+        "--step",
+        "/tmp/ives-clean/5/6da156394f844dadaf2a1a3f536d2f6d/inputs/geometry.step",
+        "--output",
+        "/tmp/ives-clean/5/6da156394f844dadaf2a1a3f536d2f6d/cad",
+        "--mesh-mm",
+        "5"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "fem",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/8d9274796360/ives/structural/run_fem3d.py",
+        "--mesh",
+        "/tmp/ives-clean/5/6da156394f844dadaf2a1a3f536d2f6d/cad/mesh3d.msh",
+        "--out",
+        "/tmp/ives-clean/5/6da156394f844dadaf2a1a3f536d2f6d/fem",
+        "--young-mpa",
+        "2000",
+        "--poisson",
+        "0.35",
+        "--force-n",
+        "10"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "versions": {
+    "gmsh": "4.15.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "source_revision": "f8190a474b34b658531cdeeab766113f9f5abe94",
+  "working_tree_dirty": false,
+  "chain_source_sha256": "15a7e06043749431a74d90f7a947357ebb83fb007cb64e61c11f077138378343",
+  "mesh_sha256": "e275e9fc3eb8b467c32ac8efc6c2f88874ec34a736f04981499081edde64d455",
+  "force_balance": "passed",
+  "numerical_verification": "limited sanity check only",
+  "physical_validation": "not performed",
+  "engineering_acceptance": "not assessed",
+  "requirement": {
+    "metric": "maximum displacement",
+    "value_mm": 0.18111754835466456,
+    "limit_mm": 0.25,
+    "comparison": "below threshold"
+  },
+  "stress_mpa": 1.1860164681865915
+}

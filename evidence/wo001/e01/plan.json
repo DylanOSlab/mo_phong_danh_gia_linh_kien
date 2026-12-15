@@ -1,0 +1,16 @@
+{
+  "route": "static_linear_3d",
+  "steps": [
+    "STEP import and tetrahedral mesh",
+    "linear tetrahedral FEM",
+    "force balance check",
+    "displacement comparison",
+    "evidence and report"
+  ],
+  "excluded": [
+    "nonlinear",
+    "dynamic",
+    "fatigue",
+    "manufacturing"
+  ]
+}

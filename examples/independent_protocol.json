@@ -1,0 +1,6 @@
+{
+ "schema":"ives-independent-protocol-v1", "problem":"bracket_uniform_traction_clamp_xmin", "metric":"area_mean_uz_on_x_max_mm",
+ "mesh_mm":[5,3], "orders":[1,2], "max_p1_agreement_mm":1e-6, "max_p2_relative_change":0.05,
+ "max_p1_p2_relative_gap":0.05, "max_seconds_per_solver":180,
+ "scope":"Gmsh STEP bracket, isotropic linear elasticity, uniform surface traction -Z at x_max, clamp x_min; no physical validation"
+}

@@ -1,0 +1,14 @@
+{
+  "declared_mm": [
+    80.0,
+    40.0,
+    8.0
+  ],
+  "cad_extent_mm": [
+    80.0,
+    40.0,
+    8.0
+  ],
+  "tolerance_mm": 0.1,
+  "hole": "not evaluated"
+}

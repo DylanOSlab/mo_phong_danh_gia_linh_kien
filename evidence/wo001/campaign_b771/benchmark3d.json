@@ -1,0 +1,40 @@
+{
+  "schema": "ives-affine-benchmark-v1",
+  "run_id": "a2e34a0c250a42b5a56d75af9fe41d5f",
+  "source_revision": "b7711d55a4b55d56a16ab699e9ba95534fd78e77",
+  "working_tree_dirty": false,
+  "solver_source_sha256": "a66aa77d52ae6c3e80e4a80439a04f124fe5098491e63e27b4ea13a5911fd446",
+  "versions": {
+    "gmsh": "4.15.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "results": [
+    {
+      "mesh_mm": 5,
+      "nodes": 62,
+      "tetrahedra": 144,
+      "kind": "3d_affine_uniaxial_patch",
+      "expected_von_mises_mpa": 2.0,
+      "max_displacement_error_mm": 1.734723475976807e-18,
+      "max_von_mises_error_mpa": 4.440892098500626e-15,
+      "interior_dofs": 6,
+      "physical_validation": "not_performed"
+    },
+    {
+      "mesh_mm": 3,
+      "nodes": 203,
+      "tetrahedra": 582,
+      "kind": "3d_affine_uniaxial_patch",
+      "expected_von_mises_mpa": 2.0,
+      "max_displacement_error_mm": 8.673617379884035e-18,
+      "max_von_mises_error_mpa": 7.549516567451064e-15,
+      "interior_dofs": 63,
+      "physical_validation": "not_performed"
+    }
+  ],
+  "numerical_decision": "VERIFIED_FOR_AFFINE_PATCH_ONLY",
+  "engineering_acceptance": "NOT_ASSESSED",
+  "physical_validation": "NOT_PERFORMED",
+  "scope": "affine uniaxial manufactured solution under exact boundary displacement; not verification of the legacy end-load bracket"
+}

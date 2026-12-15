@@ -1,0 +1,71 @@
+{
+  "schema": "ives-p2-patch-result-v1",
+  "run_id": "02d6c165499540799d5073a2e5ce10a5",
+  "rows": [
+    {
+      "mesh_mm": 5,
+      "order": 1,
+      "nodes": 62,
+      "tetrahedra": 144,
+      "dofs": 186,
+      "interior_dofs": 6,
+      "rms_uz_error_mm": 3.7673236002327974e-05,
+      "max_quadrature_uz_error_mm": 0.00015022746535590763,
+      "relative_linear_residual": 1.4504814973706605e-16,
+      "solver": "scikit-fem",
+      "solver_version": "12.0.2"
+    },
+    {
+      "mesh_mm": 5,
+      "order": 2,
+      "nodes": 62,
+      "tetrahedra": 144,
+      "dofs": 975,
+      "interior_dofs": 273,
+      "rms_uz_error_mm": 7.493676588905013e-19,
+      "max_quadrature_uz_error_mm": 3.0357660829594124e-18,
+      "relative_linear_residual": 4.3771928625751155e-16,
+      "solver": "scikit-fem",
+      "solver_version": "12.0.2"
+    },
+    {
+      "mesh_mm": 3,
+      "order": 1,
+      "nodes": 203,
+      "tetrahedra": 582,
+      "dofs": 609,
+      "interior_dofs": 63,
+      "rms_uz_error_mm": 1.1980980009461691e-05,
+      "max_quadrature_uz_error_mm": 4.81292057886982e-05,
+      "relative_linear_residual": 3.714134690526243e-16,
+      "solver": "scikit-fem",
+      "solver_version": "12.0.2"
+    },
+    {
+      "mesh_mm": 3,
+      "order": 2,
+      "nodes": 203,
+      "tetrahedra": 582,
+      "dofs": 3501,
+      "interior_dofs": 1335,
+      "rms_uz_error_mm": 1.192606520218936e-18,
+      "max_quadrature_uz_error_mm": 6.5052130349130266e-18,
+      "relative_linear_residual": 1.1362415848016739e-15,
+      "solver": "scikit-fem",
+      "solver_version": "12.0.2"
+    }
+  ],
+  "numerical_decision": "VERIFIED_FOR_NONAFFINE_PATCH_ONLY",
+  "source_revision": "dbeea4f3cc8367fe54d990f9cc348ea3896b3041",
+  "working_tree_dirty": false,
+  "source_sha256": "05b0e62aa2f5f4ecf6946775d5bb3858c8e61031394c7eac4bdf047c74fc3cf9",
+  "versions": {
+    "gmsh": "4.15.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-fem": "12.0.2"
+  },
+  "physical_validation": "NOT_PERFORMED",
+  "engineering_acceptance": "NOT_ASSESSED",
+  "limitation": "Quadratic manufactured Dirichlet/body-force patch; same scikit-fem P2 formulation, not an independent P2 solver or bracket validation."
+}

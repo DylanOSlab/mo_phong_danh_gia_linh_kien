@@ -1,0 +1,28 @@
+test_integrity_tampering_and_invalid_hash (test_chain.ChainTests.test_integrity_tampering_and_invalid_hash) ... ok
+test_missing_material_and_unsupported_boundary (test_chain.ChainTests.test_missing_material_and_unsupported_boundary) ... ok
+test_v2_omission_rejected (test_chain.ChainTests.test_v2_omission_rejected) ... ok
+test_blocked_input_is_recorded (test_component_assessment.ComponentAssessmentTest.test_blocked_input_is_recorded) ... ok
+test_document_conflict_and_unit_are_blocked (test_component_assessment.ComponentAssessmentTest.test_document_conflict_and_unit_are_blocked) ... ok
+test_metrology_intervals (test_component_assessment.ComponentAssessmentTest.test_metrology_intervals) ... ok
+test_nonbeam_blocks_only_inapplicable_model (test_component_assessment.ComponentAssessmentTest.test_nonbeam_blocks_only_inapplicable_model) ... ok
+test_numerical_field_mapping (test_component_assessment.ComponentAssessmentTest.test_numerical_field_mapping) ... skipped 'VTK reader unavailable'
+test_real_multimethod_and_tamper (test_component_assessment.ComponentAssessmentTest.test_real_multimethod_and_tamper) ... ok
+test_rehashed_parent_geometry_is_rejected (test_component_assessment.ComponentAssessmentTest.test_rehashed_parent_geometry_is_rejected) ... ok
+test_rehashed_study_metric_is_rejected (test_component_assessment.ComponentAssessmentTest.test_rehashed_study_metric_is_rejected) ... ok
+test_failure_propagation (test_foundation.FoundationTests.test_failure_propagation) ... ok
+test_missing_and_invalid (test_foundation.FoundationTests.test_missing_and_invalid) ... ok
+test_plan_and_dependencies (test_foundation.FoundationTests.test_plan_and_dependencies) ... ok
+test_stale_failed_evidence (test_foundation.FoundationTests.test_stale_failed_evidence) ... ok
+test_unavailable (test_foundation.FoundationTests.test_unavailable) ... ok
+test_exact_and_sign (test_thermal_benchmark.ThermalTest.test_exact_and_sign) ... ok
+test_integrated_thermal_and_rehashed_input (test_thermal_benchmark.ThermalTest.test_integrated_thermal_and_rehashed_input) ... ok
+test_invalid_optional_thermal_preserves_structural (test_thermal_benchmark.ThermalTest.test_invalid_optional_thermal_preserves_structural) ... ok
+test_invalid_parameters (test_thermal_benchmark.ThermalTest.test_invalid_parameters) ... ok
+test_manufactured_patch (test_thermal_benchmark.ThermalTest.test_manufactured_patch) ... ok
+test_material_reference_does_not_fill_or_override (test_thermal_benchmark.ThermalTest.test_material_reference_does_not_fill_or_override) ... ok
+test_uniform_surface_load_and_reaction (test_thermal_benchmark.ThermalTest.test_uniform_surface_load_and_reaction) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 7.378s
+
+OK (skipped=1)

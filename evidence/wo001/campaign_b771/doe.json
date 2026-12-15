@@ -1,0 +1,53 @@
+{
+  "schema": "ives-doe-v1",
+  "run_id": "4a11fd929a3c425e83579e6e9442fde6",
+  "study_id": "ad13f57316664190bc54a20ccf6b5807",
+  "records": [
+    {
+      "force_n": 5,
+      "young_mpa": 2000,
+      "input": "inputs/0/dossier.json",
+      "status": "completed",
+      "case_id": "59365d5bb836a1896f9a7909e39768192caa2e8410f045dab276f28d495b5296",
+      "run_id": "7fcf1778611043a68157e41866dd80be",
+      "displacement_mm": 0.29041592182286846,
+      "decision": "INDETERMINATE"
+    },
+    {
+      "force_n": 5,
+      "young_mpa": 4000,
+      "input": "inputs/1/dossier.json",
+      "status": "completed",
+      "case_id": "565379183765ba3197d4e0c0da0695516f8d8c16013833a639146b6f695ba036",
+      "run_id": "dec9c315e29549048628c79c67065efa",
+      "displacement_mm": 0.14520796091143423,
+      "decision": "INDETERMINATE"
+    },
+    {
+      "force_n": 10,
+      "young_mpa": 2000,
+      "input": "inputs/2/dossier.json",
+      "status": "completed",
+      "case_id": "6a814b7ffe11d972dab8cb4c532d7daf2911c8685b7f4d71bfa3b8790a5b22f9",
+      "run_id": "55125c0083834ceea9091054edf2d5ca",
+      "displacement_mm": 0.5808318436457369,
+      "decision": "INDETERMINATE"
+    },
+    {
+      "force_n": 10,
+      "young_mpa": 4000,
+      "input": "inputs/3/dossier.json",
+      "status": "completed",
+      "case_id": "1da7cb760b2f046f9d3931ff30d52851095221dfd4d39bc5707763cc77ed7b46",
+      "run_id": "372d69e6341844c483aaf5424c1efd5f",
+      "displacement_mm": 0.29041592182286846,
+      "decision": "INDETERMINATE"
+    }
+  ],
+  "status": "completed",
+  "interpretation": "screening only; no convergence or optimality claim",
+  "effects_mm": {
+    "force_high_minus_low": 0.21781194136715135,
+    "young_high_minus_low": -0.21781194136715135
+  }
+}

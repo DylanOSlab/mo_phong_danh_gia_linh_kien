@@ -1,0 +1,1 @@
+{"model":"legacy_linear_tet4","metric":"max_displacement_mm","load":"equal_nodal_xmax_negative_z","constraint":"clamp_xmin","mesh_mm":[5,3,2],"max_relative_change":0.05,"resource_limits":"three meshes, minimum 2 mm, each solver timeout 180 s"}

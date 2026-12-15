@@ -1,0 +1,16 @@
+{
+  "schema": "ives-beam-evidence-v1",
+  "case_id": "9c97c7dfd94944bd9e7c69fbf2b0686b3703e590a701deae4f6966dbecd21f83",
+  "run_id": "3f2065cc172c4b5ebe7cef27bb942657",
+  "artifacts": {
+    "report_vi.md": "81affe1f766df5298fd6fe73ed55084c27e992dc35b7686f5d0a8291d593b89b",
+    "execution.log": "ceac725b3da1baf320d90f02963a9a28565b3c8b365c6010dd51fb2a5194393e",
+    "dossier.json": "9c97c7dfd94944bd9e7c69fbf2b0686b3703e590a701deae4f6966dbecd21f83",
+    "results/manifest.json": "93852e977cae2ad81e4c675caed1aeb515294f9f35d496e12c7d0700478d34ba",
+    "results/README.txt": "9042a9ba56cac19a84bf2bd3ead273fe4c4c97ca2e643d2370aa2182bb436946",
+    "results/report.png": "f9971543a6c471954fbf25774f9e02d13cd2dbb824eecef1409032867699981a",
+    "results/results.json": "346da8f91aae204a7d1cd2d6595d028eff7559beeed4a158cf88d742e320e29e",
+    "results/cantilever.msh": "94851f9814b921536336b49b851405ac0bedc1fd3b3c7dc23f3e59014ab51c98",
+    "results/cantilever.geo": "8a103f4e0903524a4c939e612a25431d3993d43dfc87717f382bea8ec485f7e7"
+  }
+}

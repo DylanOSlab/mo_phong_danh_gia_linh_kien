@@ -1,0 +1,57 @@
+{
+  "component_id": "beam_pdf",
+  "geometry": "component.step",
+  "document": "technical.pdf",
+  "material": {
+    "name": "synthetic linear elastic",
+    "young_mpa": 2000,
+    "poisson": 0.35,
+    "source": "synthetic assumption",
+    "catalog_id": "synthetic-demo"
+  },
+  "load": {
+    "force_n": 10,
+    "direction": "-Z",
+    "plane": "x_max",
+    "source": "synthetic assumption"
+  },
+  "boundary": {
+    "fixed_plane": "x_min",
+    "source": "synthetic assumption"
+  },
+  "mesh_mm": 5,
+  "requirement": {
+    "max_displacement_mm": 0.25,
+    "source": "illustrative threshold"
+  },
+  "dimension_tolerance_mm": 0.1,
+  "analyses": [
+    "structural_3d",
+    "beam_2d_uncertainty",
+    "thermal_1d"
+  ],
+  "beam_model": {
+    "applicability": "rectangular_prismatic_solid",
+    "uncertainty": {
+      "load_cov": 0.1,
+      "thickness_cov": 0.05,
+      "stress_limit_mpa": 5,
+      "seed": 2027,
+      "source": "synthetic demonstration assumptions"
+    }
+  },
+  "measurement_csv": "measurements.csv",
+  "geometry_screening_rule": {
+    "kind": "rectangular_stock_min_dimension",
+    "min_mm": 3.0,
+    "source": "synthetic rule, not a manufacturing standard"
+  },
+  "thermal": {
+    "model": "steady_1d_constant_k_insulated_sides",
+    "conductivity_w_mk": 10,
+    "left_temperature_c": 100,
+    "right_temperature_c": 20,
+    "segments": 10,
+    "source": "synthetic illustrative assumption"
+  }
+}

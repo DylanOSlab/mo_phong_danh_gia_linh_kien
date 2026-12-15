@@ -1,0 +1,84 @@
+{
+  "schema": "simulation-manifest-v1",
+  "run_id": "local",
+  "generated_at": "2026-12-14T15:32:34.161855+00:00",
+  "units": {
+    "length": "m",
+    "force": "N",
+    "stress": "Pa",
+    "displacement": "m"
+  },
+  "artifacts": [
+    "cantilever.geo",
+    "cantilever.msh",
+    "results.json",
+    "report.png"
+  ],
+  "workflow": {
+    "mode": "verified_partial_demo",
+    "stages": [
+      {
+        "id": "geometry",
+        "tool": "Gmsh",
+        "status": "completed",
+        "artifact": "cantilever.geo"
+      },
+      {
+        "id": "meshing",
+        "tool": "Gmsh",
+        "status": "completed",
+        "artifact": "cantilever.msh"
+      },
+      {
+        "id": "structural",
+        "tool": "SciPy FEM",
+        "status": "completed",
+        "artifact": "results.json"
+      },
+      {
+        "id": "uncertainty",
+        "tool": "NumPy Monte Carlo",
+        "status": "completed",
+        "artifact": "results.json"
+      },
+      {
+        "id": "report",
+        "tool": "Matplotlib",
+        "status": "completed",
+        "artifact": "report.png"
+      },
+      {
+        "id": "injection_molding",
+        "tool": "OpenFOAM",
+        "status": "not_integrated"
+      },
+      {
+        "id": "multibody",
+        "tool": "MBDyn",
+        "status": "not_integrated"
+      },
+      {
+        "id": "advanced_structural",
+        "tool": "Code_Aster/OpenRadioss",
+        "status": "not_integrated"
+      },
+      {
+        "id": "uq_solver",
+        "tool": "OpenTURNS",
+        "status": "not_integrated"
+      },
+      {
+        "id": "postprocessing",
+        "tool": "ParaView",
+        "status": "not_integrated"
+      }
+    ]
+  },
+  "quality": {
+    "mesh_generated": true,
+    "fem_finite": true,
+    "max_displacement_to_length": 0.0061515633362298535,
+    "load_reaction_residual_N": 5.506706202140776e-13,
+    "note": "Numerical sanity checks only; no mesh convergence study or experimental validation"
+  }
+}

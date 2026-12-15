@@ -1,0 +1,2 @@
+# Evidence manifests refer to exact file bytes; never change line endings on checkout.
+evidence/** -text

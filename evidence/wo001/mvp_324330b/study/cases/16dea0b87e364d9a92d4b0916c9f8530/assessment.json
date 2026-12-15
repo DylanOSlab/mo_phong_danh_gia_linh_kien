@@ -1,0 +1,38 @@
+{
+  "schema": "ives-component-assessment-v1",
+  "run_id": "16dea0b87e364d9a92d4b0916c9f8530",
+  "state": "COMPLETED",
+  "stages": [
+    {
+      "name": "structural_3d",
+      "state": "COMPLETED",
+      "run_id": "d28e2afc63184cc3a91aff7c41d4598f"
+    },
+    {
+      "name": "beam_2d_uncertainty",
+      "state": "COMPLETED",
+      "run_id": "c9ceb8c1f5d044d9b434c5321df205c1",
+      "applicability": "rectangular box volume/extent screening; thin beam approximation not verified"
+    }
+  ],
+  "case_id": "1d19603b8ceebcd71a7b1f7cdccd2c9e7bcdc8d75b3b99d22f74dbfbb78a62fd",
+  "geometry": {
+    "extent_mm": [
+      100.0,
+      4.0,
+      16.0
+    ],
+    "cad_volume_mm3": 6399.999999999998,
+    "solid_count": 1
+  },
+  "scientific_decision": "INDETERMINATE",
+  "visualization": {
+    "state": "CONNECTED",
+    "artifact": "geometry_mesh.vtk",
+    "scope": "mesh only; no displacement or stress fields"
+  },
+  "physical_validation": "NOT_PERFORMED",
+  "engineering_acceptance": "NOT_ASSESSED",
+  "source_revision": "324330b0a1cd3e4ff19bd82f15a21b37c4180a8d",
+  "working_tree_dirty": false
+}

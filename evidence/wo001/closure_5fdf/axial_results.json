@@ -1,0 +1,70 @@
+{
+  "schema": "ives-axial-reference-v1",
+  "run_id": "75d6448c9fc541f6abbc641cd9a08c7e",
+  "physical_id": "9ea49e12cee4977f8fe6e79a1c63e772018407c2f465bb26fe87fef922e7a40e",
+  "analytical_mean_ux_mm": 0.005,
+  "rows": [
+    {
+      "mesh_mm": 8,
+      "order": 1,
+      "mesh_nodes": 124,
+      "tetrahedra": 262,
+      "dofs": 372,
+      "area_mm2": 100.00000000000021,
+      "applied_resultant_n": 10.0,
+      "mean_ux_mm": 0.005000000000000018,
+      "solver": "scikit-fem",
+      "solver_version": "12.0.2"
+    },
+    {
+      "mesh_mm": 8,
+      "order": 2,
+      "mesh_nodes": 124,
+      "tetrahedra": 262,
+      "dofs": 1893,
+      "area_mm2": 100.00000000000021,
+      "applied_resultant_n": 9.999999999999998,
+      "mean_ux_mm": 0.00499999999999997,
+      "solver": "scikit-fem",
+      "solver_version": "12.0.2"
+    },
+    {
+      "mesh_mm": 5,
+      "order": 1,
+      "mesh_nodes": 190,
+      "tetrahedra": 433,
+      "dofs": 570,
+      "area_mm2": 100.00000000000021,
+      "applied_resultant_n": 9.999999999999996,
+      "mean_ux_mm": 0.005000000000000028,
+      "solver": "scikit-fem",
+      "solver_version": "12.0.2"
+    },
+    {
+      "mesh_mm": 5,
+      "order": 2,
+      "mesh_nodes": 190,
+      "tetrahedra": 433,
+      "dofs": 2994,
+      "area_mm2": 100.00000000000021,
+      "applied_resultant_n": 9.999999999999998,
+      "mean_ux_mm": 0.0049999999999998665,
+      "solver": "scikit-fem",
+      "solver_version": "12.0.2"
+    }
+  ],
+  "max_analytical_error_mm": 1.3357370765021415e-16,
+  "p2_mesh_change_mm": 1.0321604682062002e-16,
+  "numerical_verification": "VERIFIED_AXIAL_REFERENCE_ONLY",
+  "source_revision": "5fdf866c3bc4d2f523e7c2c86b721560f8d57d36",
+  "working_tree_dirty": false,
+  "source_sha256": "407c3a1f826da6f61ccb09f0ed817d5fb60d9f0a9b43561048ec719fafde173a",
+  "versions": {
+    "gmsh": "4.15.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-fem": "12.0.2"
+  },
+  "physical_validation": "NOT_PERFORMED",
+  "engineering_acceptance": "NOT_ASSESSED"
+}

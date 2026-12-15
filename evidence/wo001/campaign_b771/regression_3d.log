@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "checks": {
+    "cad_solid": true,
+    "mesh_has_tetrahedra": true,
+    "same_mesh_node_count": true,
+    "same_mesh_tet_count": true,
+    "finite_stress_displacement": true,
+    "force_balance_residual_below_1_percent": true
+  },
+  "stress_MPa": 1.1860164681865915
+}

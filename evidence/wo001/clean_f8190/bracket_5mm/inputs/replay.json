@@ -1,0 +1,26 @@
+{
+  "component_id": "synthetic-bracket",
+  "geometry": "geometry.step",
+  "document": "technical.txt",
+  "material": {
+    "name": "synthetic linear elastic",
+    "young_mpa": 2000,
+    "poisson": 0.35,
+    "source": "synthetic assumption"
+  },
+  "load": {
+    "force_n": 10,
+    "direction": "-Z",
+    "plane": "x_max",
+    "source": "synthetic assumption"
+  },
+  "boundary": {
+    "fixed_plane": "x_min",
+    "source": "synthetic assumption"
+  },
+  "mesh_mm": 5,
+  "requirement": {
+    "max_displacement_mm": 0.25,
+    "source": "illustrative threshold"
+  }
+}

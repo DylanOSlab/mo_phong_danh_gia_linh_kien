@@ -1,0 +1,61 @@
+{
+  "case_id": "b777db917ce83284d2b77c35d22ba245a61c86e2a678bfa25f657350f0edf47c",
+  "run_id": "f74b17b66d2644e08e9736b36b0184c2",
+  "execution": "completed",
+  "stages": [
+    {
+      "stage": "mesh",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/8d9274796360/ives/cad/run_cad_mesh.py",
+        "--step",
+        "/tmp/ives-gate-clean/f74b17b66d2644e08e9736b36b0184c2/inputs/geometry.step",
+        "--output",
+        "/tmp/ives-gate-clean/f74b17b66d2644e08e9736b36b0184c2/cad",
+        "--mesh-mm",
+        "5"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "fem",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/8d9274796360/ives/structural/run_fem3d.py",
+        "--mesh",
+        "/tmp/ives-gate-clean/f74b17b66d2644e08e9736b36b0184c2/cad/mesh3d.msh",
+        "--out",
+        "/tmp/ives-gate-clean/f74b17b66d2644e08e9736b36b0184c2/fem",
+        "--young-mpa",
+        "2000",
+        "--poisson",
+        "0.35",
+        "--force-n",
+        "10"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "versions": {
+    "gmsh": "4.15.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "source_revision": "3315ccd06e5619c8c11309170da0b1d3bb029250",
+  "working_tree_dirty": false,
+  "chain_source_sha256": "ad9355e9049a99cb19150f9e56534e68377dbd36014431944d22132642cb52d7",
+  "mesh_sha256": "e275e9fc3eb8b467c32ac8efc6c2f88874ec34a736f04981499081edde64d455",
+  "force_balance": "passed",
+  "numerical_verification": "limited sanity check only",
+  "physical_validation": "not performed",
+  "engineering_acceptance": "not assessed",
+  "requirement": {
+    "metric": "maximum displacement",
+    "value_mm": 0.18111754835466456,
+    "limit_mm": 0.25,
+    "raw_comparison": "below threshold",
+    "decision": "INDETERMINATE",
+    "decision_reason": "No scope-matched numerical convergence verification has been established"
+  },
+  "stress_mpa": 1.1860164681865915
+}

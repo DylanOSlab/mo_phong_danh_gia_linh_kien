@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Arial, DejaVu Sans, sans-serif"><title>IVES M3 architecture snapshot at 9a26d243</title><desc>Vietnamese overview of the demonstrated structural research PoC. Historical snapshot, not the evolving branch head.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#436a80"/></marker></defs><rect x="0" y="0" width="1440" height="900" rx="0" fill="#f1f5f7" stroke="none"/>
+<rect x="0" y="0" width="1440" height="116" rx="0" fill="#102a3c" stroke="none"/>
+<text x="32" y="44" font-size="32" fill="#fff" font-weight="700">IVES / SƠ ĐỒ KIẾN TRÚC — MỐC M3</text>
+<text x="34" y="78" font-size="20" fill="#d2e3ec" font-weight="400">Mô phỏng &amp; Đánh giá linh kiện · Intelligent Virtual Engineering System</text>
+<rect x="1130" y="22" width="278" height="68" rx="12" fill="#24485c" stroke="none"/>
+<text x="1144" y="46" font-size="17" fill="#fff" font-weight="700">PoC đa phương pháp</text>
+<text x="1144" y="69" font-size="13" fill="#d2e3ec" font-weight="400">PR #2 | 9a26d243 | chưa merge</text>
+<rect x="32" y="130" width="1376" height="48" rx="12" fill="#e4eaee" stroke="none"/>
+<text x="48" y="160" font-size="14" fill="#687782" font-weight="700">WEBSITE</text>
+<text x="166" y="160" font-size="16" fill="#17374b" font-weight="400">Đóng băng; chưa kết nối với chuỗi mới. Vận hành bằng CLI Python tại mốc này.</text>
+<rect x="32" y="198" width="240" height="450" rx="15" fill="#fff" stroke="#c9d7df"/>
+<text x="48" y="226" font-size="13" fill="#25688a" font-weight="700">01 / INPUT</text>
+<text x="48" y="255" font-size="22" fill="#17374b" font-weight="700">Hồ sơ đầu vào</text>
+<text x="48" y="278" font-size="13" fill="#526d7d" font-weight="400">Dữ liệu kỹ thuật có cấu trúc</text>
+<rect x="48" y="294" width="208" height="72" rx="12" fill="#e1f2eb" stroke="none"/>
+<text x="60" y="318" font-size="16" fill="#13785f" font-weight="700">STEP / STP</text>
+<text x="60" y="340" font-size="13" fill="#365469" font-weight="400">Hình học CAD 3D</text>
+<rect x="48" y="378" width="208" height="82" rx="12" fill="#e1f2eb" stroke="none"/>
+<text x="60" y="402" font-size="16" fill="#13785f" font-weight="700">PDF / TXT</text>
+<text x="60" y="424" font-size="13" fill="#365469" font-weight="400">Tài liệu kỹ thuật; PDF</text>
+<text x="60" y="442" font-size="13" fill="#365469" font-weight="400">phải có lớp chữ</text>
+<rect x="48" y="472" width="208" height="96" rx="12" fill="#e1f2eb" stroke="none"/>
+<text x="60" y="496" font-size="16" fill="#13785f" font-weight="700">JSON</text>
+<text x="60" y="518" font-size="13" fill="#365469" font-weight="400">Vật liệu, tải, điều kiện biên,</text>
+<text x="60" y="536" font-size="13" fill="#365469" font-weight="400">yêu cầu, phương pháp</text>
+<text x="48" y="597" font-size="13" fill="#365469" font-weight="400">Dữ liệu mẫu tổng hợp; chưa</text>
+<text x="48" y="615" font-size="13" fill="#365469" font-weight="400">hiểu bản vẽ tổng quát.</text>
+<rect x="294" y="198" width="278" height="450" rx="15" fill="#fff" stroke="#c9d7df"/>
+<text x="310" y="226" font-size="13" fill="#25688a" font-weight="700">02 / CONTROL</text>
+<text x="310" y="255" font-size="22" fill="#17374b" font-weight="700">IVES Core</text>
+<text x="310" y="278" font-size="13" fill="#526d7d" font-weight="400">Điều phối trên cùng hồ sơ</text>
+<rect x="310" y="294" width="246" height="58" rx="12" fill="#17374b" stroke="none"/>
+<text x="327" y="318" font-size="16" fill="#fff" font-weight="700">CLI: ives.chain assess</text>
+<text x="327" y="339" font-size="13" fill="#d2e3ec" font-weight="400">assessment.py</text>
+<path d="M433 354 L433 371" stroke="#436a80" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+<rect x="310" y="375" width="246" height="108" rx="12" fill="#e6f0f5" stroke="none"/>
+<text x="322" y="399" font-size="16" fill="#25688a" font-weight="700">Điều phối chung</text>
+<text x="322" y="421" font-size="13" fill="#365469" font-weight="400">Tạo mã lần chạy; gọi tuyến</text>
+<text x="322" y="439" font-size="13" fill="#365469" font-weight="400">3D và dầm nếu được yêu cầu</text>
+<text x="322" y="457" font-size="13" fill="#365469" font-weight="400">và phù hợp sơ bộ.</text>
+<path d="M433 504 L433 487" stroke="#436a80" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+<rect x="310" y="508" width="246" height="71" rx="12" fill="#e1f2eb" stroke="none"/>
+<text x="322" y="532" font-size="16" fill="#13785f" font-weight="700">study.py</text>
+<text x="322" y="554" font-size="13" fill="#365469" font-weight="400">Tối đa 10 hồ sơ tuần tự</text>
+<text x="310" y="602" font-size="12" fill="#a35d12" font-weight="400">Core còn schema riêng của các</text>
+<text x="310" y="619" font-size="12" fill="#a35d12" font-weight="400">tuyến cũ; chưa tự chọn hoàn toàn.</text>
+<rect x="594" y="198" width="450" height="450" rx="15" fill="#fff" stroke="#c9d7df"/>
+<text x="610" y="226" font-size="13" fill="#25688a" font-weight="700">03 / EXECUTION</text>
+<text x="610" y="255" font-size="22" fill="#17374b" font-weight="700">Công cụ kỹ thuật</text>
+<text x="610" y="278" font-size="13" fill="#526d7d" font-weight="400">Hai tuyến dùng cùng dữ liệu linh kiện</text>
+<rect x="610" y="294" width="418" height="80" rx="12" fill="#e1f2eb" stroke="none"/>
+<text x="622" y="318" font-size="16" fill="#13785f" font-weight="700">chain.py · Đọc và đối chiếu</text>
+<text x="622" y="340" font-size="13" fill="#365469" font-weight="400">pypdf / TXT: kiểm tra kích thước, đơn vị, E, tải,</text>
+<text x="622" y="358" font-size="13" fill="#365469" font-weight="400">ngưỡng ghi rõ; đối chiếu dữ liệu CAD.</text>
+<path d="M819 375 L819 392" stroke="#436a80" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+<rect x="610" y="396" width="418" height="62" rx="12" fill="#e1f2eb" stroke="none"/>
+<text x="622" y="420" font-size="16" fill="#13785f" font-weight="700">OpenCASCADE + Gmsh</text>
+<text x="622" y="442" font-size="13" fill="#365469" font-weight="400">Nhập STEP, đối chiếu bao, tạo lưới 3D</text>
+<path d="M711 459 L711 485" stroke="#436a80" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+<path d="M1027 366 H1034 V474 H926 V485" stroke="#436a80" stroke-width="2" stroke-dasharray="5 3" fill="none" marker-end="url(#arrow)"/>
+<rect x="610" y="488" width="202" height="112" rx="12" fill="#e1f2eb" stroke="none"/>
+<text x="622" y="512" font-size="16" fill="#13785f" font-weight="700">FEM 3D</text>
+<text x="622" y="534" font-size="13" fill="#365469" font-weight="400">SciPy · đàn hồi tuyến tính</text>
+<text x="622" y="552" font-size="13" fill="#365469" font-weight="400">Ứng suất, chuyển vị</text>
+<text x="622" y="570" font-size="13" fill="#365469" font-weight="400">Kiểm tra cân bằng lực</text>
+<rect x="824" y="488" width="204" height="112" rx="12" fill="#fff0db" stroke="none"/>
+<text x="836" y="512" font-size="16" fill="#a35d12" font-weight="700">FEM 2D + Monte Carlo</text>
+<text x="836" y="534" font-size="13" fill="#365469" font-weight="400">beam.py · lưới 2D riêng</text>
+<text x="836" y="552" font-size="13" fill="#365469" font-weight="400">Dẫn xuất từ hồ sơ khi</text>
+<text x="836" y="570" font-size="13" fill="#365469" font-weight="400">được yêu cầu và phù hợp</text>
+<text x="610" y="628" font-size="13" fill="#17374b" font-weight="400">VTK: xuất lưới; chưa có trường ứng suất/chuyển vị.</text>
+<rect x="1066" y="198" width="342" height="450" rx="15" fill="#fff" stroke="#c9d7df"/>
+<text x="1082" y="226" font-size="13" fill="#25688a" font-weight="700">04 / OUTPUT</text>
+<text x="1082" y="255" font-size="22" fill="#17374b" font-weight="700">Đánh giá &amp; bằng chứng</text>
+<text x="1082" y="278" font-size="13" fill="#526d7d" font-weight="400">Một báo cáo tổng hợp cho mỗi hồ sơ</text>
+<rect x="1082" y="294" width="310" height="104" rx="12" fill="#fff0db" stroke="none"/>
+<text x="1094" y="318" font-size="16" fill="#a35d12" font-weight="700">Scientific Gate: INDETERMINATE</text>
+<text x="1094" y="340" font-size="13" fill="#365469" font-weight="400">Chưa chứng minh hội tụ từng ca 3D;</text>
+<text x="1094" y="358" font-size="13" fill="#365469" font-weight="400">giữ số thô, không kết luận đạt yêu cầu.</text>
+<path d="M1237 399 L1237 416" stroke="#436a80" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+<rect x="1082" y="420" width="310" height="78" rx="12" fill="#e1f2eb" stroke="none"/>
+<text x="1094" y="444" font-size="16" fill="#13785f" font-weight="700">Báo cáo tiếng Việt</text>
+<text x="1094" y="466" font-size="13" fill="#365469" font-weight="400">Kết quả các phương pháp, giới hạn,</text>
+<text x="1094" y="484" font-size="13" fill="#365469" font-weight="400">đề xuất kiểm chứng tiếp.</text>
+<rect x="1082" y="510" width="310" height="94" rx="12" fill="#e6f0f5" stroke="none"/>
+<text x="1094" y="534" font-size="16" fill="#25688a" font-weight="700">Evidence Store</text>
+<text x="1094" y="556" font-size="13" fill="#365469" font-weight="400">JSON, CSV, mesh, log, manifest SHA-256.</text>
+<text x="1094" y="574" font-size="13" fill="#365469" font-weight="400">Hash chưa chứng thực nguồn gốc.</text>
+<path d="M274 420 L291 420" stroke="#436a80" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+<path d="M574 420 L591 420" stroke="#436a80" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+<path d="M1046 420 L1063 420" stroke="#436a80" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+<rect x="32" y="664" width="824" height="180" rx="12" fill="#fff" stroke="#c9d7df"/>
+<text x="48" y="689" font-size="15" fill="#25688a" font-weight="700">VÍ DỤ THỰC TẾ / MẪU A</text>
+<text x="48" y="714" font-size="17" fill="#17374b" font-weight="400">Dầm 100 × 4 × 20 mm · E = 2.000 MPa · tải 10 N</text>
+<text x="48" y="740" font-size="13" fill="#526d7d" font-weight="700">FEM 3D</text>
+<text x="48" y="770" font-size="26" fill="#13785f" font-weight="700">0,5808 mm</text>
+<text x="48" y="792" font-size="13" fill="#526d7d" font-weight="400">Chuyển vị lớn nhất</text>
+<text x="315" y="740" font-size="13" fill="#526d7d" font-weight="700">FEM 2D</text>
+<text x="315" y="770" font-size="26" fill="#13785f" font-weight="700">0,6152 mm</text>
+<text x="315" y="792" font-size="13" fill="#526d7d" font-weight="400">Chuyển vị lớn nhất</text>
+<text x="580" y="740" font-size="13" fill="#526d7d" font-weight="700">MONTE CARLO</text>
+<text x="580" y="770" font-size="26" fill="#13785f" font-weight="700">0,3%</text>
+<text x="580" y="792" font-size="13" fill="#526d7d" font-weight="400">Vượt 5 MPa theo dầm giải tích</text>
+<text x="48" y="826" font-size="14" fill="#a35d12" font-weight="400">Quyết định: INDETERMINATE. Không phải xác suất hỏng 3D hay kết luận an toàn.</text>
+<rect x="874" y="664" width="534" height="180" rx="12" fill="#fff" stroke="#c9d7df"/>
+<text x="890" y="689" font-size="14" fill="#687782" font-weight="700">CHƯA TÍCH HỢP / CHƯA HOÀN THIỆN TẠI MỐC NÀY</text>
+<text x="890" y="715" font-size="13" fill="#365469" font-weight="400">FreeCAD · Code_Aster · OpenFOAM · MBDyn · OpenRadioss</text>
+<text x="890" y="733" font-size="13" fill="#365469" font-weight="400">OpenTURNS · ParaView · PyVista · NVIDIA NIM</text>
+<line x1="890" y1="750" x2="1390" y2="750" stroke="#d6e0e6"/>
+<text x="890" y="773" font-size="13" fill="#526d7d" font-weight="400">Còn thiếu: hội tụ theo ca, benchmark 3D độc lập, dung sai</text>
+<text x="890" y="791" font-size="13" fill="#526d7d" font-weight="400">và đo lường, hiểu bản vẽ, provenance đầy đủ, cài đặt sạch.</text>
+<rect x="32" y="863" width="14" height="14" rx="3" fill="#fff" stroke="#13785f"/>
+<text x="54" y="875" font-size="13" fill="#526d7d" font-weight="400">Đã chạy</text>
+<rect x="172" y="863" width="14" height="14" rx="3" fill="#fff" stroke="#a35d12"/>
+<text x="194" y="875" font-size="13" fill="#526d7d" font-weight="400">Hạn chế / có điều kiện</text>
+<rect x="400" y="863" width="14" height="14" rx="3" fill="#fff" stroke="#687782"/>
+<text x="422" y="875" font-size="13" fill="#526d7d" font-weight="400">Chưa kết nối</text>
+<text x="690" y="875" font-size="12" fill="#526d7d" font-weight="400">Nguồn: PR #2 · docs/architecture.md · docs/capabilities.md · CAMPAIGN_VI.md</text></svg>
