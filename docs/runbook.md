@@ -50,3 +50,7 @@ python -m ives.chain decide-axial ./studies/STUDY_ID --physical-id TRUSTED_CASE_
 ```
 
 For the bracket `decide3d` accepts the same externally trusted identifiers and compares only the supported area-mean z displacement metric. The study's current bracket evidence is INDETERMINATE; it is not a peak-displacement result. Verification reruns independent solves and requires the installed reference source to match its evidence snapshot. Exact external hash and identity establish consistency with what was supplied, not the authenticity of that channel. See [protocol and limitations](independent_reference_protocol.md).
+
+## Bounded adaptive experiment
+
+Install `requirements-reference.txt` in an isolated Linux environment with Gmsh's system dependencies. Run `python -m ives.chain adaptive examples/bracket_surface/dossier.json --protocol examples/adaptive_protocol.json --output runs`. This protocol uses subprocess resource limits, at most six P1/P2 attempts, and may consume about 0.7 GiB for the 2.5 mm P2 case. The saved `state.json` records completed steps but does not implement automatic resume after interruption. Review `report_vi.md`, `results.json`, VTK fields and the decision limitations; verify by replaying with the matching implementation and dependency versions. Run the manufactured non-affine patch separately with `python -m ives.chain p2-patch --protocol examples/p2_patch_protocol.json --output runs`.

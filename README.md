@@ -2,6 +2,12 @@
 
 **Intelligent Virtual Engineering System** · Expanded M3 research prototype, progressing toward M4 Operational MVP. **M4 acceptance: NOT MET.** The development branch remains draft; no merge or deployment is authorized.
 
+## Adaptive multi-method research continuation
+
+[![Adaptive structural workflow](docs/ives-architecture-m4-adaptive.svg)](docs/ives-architecture-m4-adaptive.svg)
+
+A bounded planner executes matched P1 and P2 bracket calculations, adds a third mesh when declared thresholds require it, and records solver fields, resources, case provenance and replayable evidence. A separate non-affine manufactured patch exercises the quadratic formulation. This is research scope, not general adaptive orchestration: the same scikit-fem library is used by the P2 path and patch, geometry convergence and physical validation are unproven, interruption checkpoints do not yet resume automatically, and bracket acceptance remains **INDETERMINATE**. See [capabilities](docs/capabilities.md), [verification](docs/verification.md), and [pre-merge readiness](docs/premerge_readiness.md).
+
 ## Independent reference and scoped decisions — latest research snapshot
 
 [![IVES independent reference research architecture](docs/ives-architecture-m4-independent.svg)](docs/ives-architecture-m4-independent.svg)
@@ -24,7 +30,7 @@ IVES is an evidence-oriented engineering assessment research project. A shared C
 | --- | --- | --- |
 | Engineering | CAD geometry, 3D/2D FEM, optional steady 1D conduction, declared measurement intervals, rectangular-stock screening, VTK stress/displacement fields | No thermomechanical coupling, general drawing interpretation, material certification, physical validation or manufacturing approval |
 | Science | Manufactured affine 3D patch, analytical 1D thermal comparison, equal-nodal versus surface-traction studies, three-mesh refinement, 2×2 DOE, analytical beam Monte Carlo | Patch only, not independent solver validation; bracket remains UNSTABLE; general structural requirement decisions remain INDETERMINATE |
-| Intelligence | Bounded document reconciliation, synthetic material-reference checks, rule-based evidence-linked investigation suggestions | No configured AI provider, no general automatic method selection |
+| Intelligence | Bounded document reconciliation, synthetic material-reference checks, rule-based evidence-linked investigation suggestions | No configured AI provider; adaptive selection is restricted to the declared bracket protocol |
 | Evidence and operations | Run-specific artifacts, partial semantic verification, SHA-256 manifests, isolated pinned main dependencies, V7 regressions | Unsigned manifests do not authenticate origin; full provenance, recovery and independent review remain incomplete |
 
 The preceding structural–thermal campaign reported 22 passed tests and one optional VTK-reader test skipped in its isolated Python environment; the independent-reference continuation has separate evidence and test results. The benchmark checks and reported results are scoped to synthetic examples. The website remains frozen and is not connected to the new assessment service.
@@ -45,7 +51,7 @@ Open `http://localhost:8000/` for the static website. Existing GitHub Actions in
 
 ## User journey and limitations
 
-The current research workflow accepts a bounded set of component dossiers and executes explicitly supported analyses. The V7 fixed synthetic bracket remains available as a historical regression example. General-purpose dossier interpretation and goal-driven orchestration remain future work. A successful run and force balance are not a mesh convergence study, experimental validation, safety determination, or approval to manufacture. AI is not a substitute for numerical solvers or engineering review.
+The current research workflow accepts a bounded set of component dossiers and executes explicitly supported analyses. The V7 fixed synthetic bracket remains available as a historical regression example. General-purpose dossier interpretation and generalized goal-driven orchestration remain future work; the bracket has a bounded adaptive route. A successful run and force balance are not a mesh convergence study, experimental validation, safety determination, or approval to manufacture. AI is not a substitute for numerical solvers or engineering review.
 
 ## Layout
 

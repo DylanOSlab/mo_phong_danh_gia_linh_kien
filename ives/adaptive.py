@@ -101,16 +101,17 @@ def run(dossier,protocol_file,output):
     except Exception as exc:
         state['state']='BLOCKED';state['error']=str(exc);save_state(root,state);write(root/'failure.json',state);raise
 
-def verify(folder,expected_manifest=None):
+def verify(folder,expected_manifest=None,expected_case=None):
     root=Path(folder).resolve(strict=True);m=json.loads((root/'manifest.json').read_text());items=m.get('artifacts',{});required={'protocol.json','plan.json','results.json','state.json','report_vi.md','source/adaptive.py','source/p2_adapter.py','source/p2_validate.py','source/run_fem3d.py'}
     if m.get('schema')!='ives-adaptive-evidence-v1' or not isinstance(items,dict) or not required.issubset(items):raise ValueError('adaptive evidence incomplete')
     if expected_manifest and digest(root/'manifest.json')!=expected_manifest:raise ValueError('manifest digest mismatch')
+    if expected_case and m.get('physical_id')!=expected_case:raise ValueError('unexpected physical case identity')
     for n,h in items.items():
         p=(root/n).resolve()
         if not p.is_relative_to(root) or not isinstance(h,str) or not re.fullmatch('[a-f0-9]{64}',h) or not p.is_file() or digest(p)!=h:raise ValueError('invalid artifact '+n)
     protocol=json.loads((root/'protocol.json').read_text());validate_protocol(protocol);plan_data=json.loads((root/'plan.json').read_text());result=json.loads((root/'results.json').read_text());state=json.loads((root/'state.json').read_text())
     if result['run_id']!=m['run_id'] or state['run_id']!=m['run_id'] or result['physical_id']!=m['physical_id'] or plan_data['case']['physical_id']!=m['physical_id'] or state['attempts']!=result['rows'] or state['state']!=result['state']:raise ValueError('adaptive lineage mismatch')
-    if result['decision']['numerical_verification']!='INDETERMINATE' or state.get('decision')!=result['decision']:raise ValueError('unsafe or mismatched decision')
+    if result['decision']['numerical_verification']!='INDETERMINATE' or state.get('decision')!=result['decision'] or result['decision'].get('physical_validation')!='NOT_PERFORMED' or result['decision'].get('engineering_acceptance')!='NOT_ASSESSED' or result['decision'].get('existing_peak_requirement')!='NOT_ASSESSED: area-mean is not peak displacement':raise ValueError('unsafe or mismatched decision')
     if len(result['rows'])>3 or result['decision']['metric']!=protocol['goal']:raise ValueError('scope or budget mismatch')
     if set(result['source_sha256'])!={'adaptive.py','p2_adapter.py','p2_validate.py','run_fem3d.py'}:raise ValueError('missing source identities')
     if digest(ROOT/'ives/p2_adapter.py')!=result['source_sha256']['p2_adapter.py'] or digest(ROOT/'ives/p2_validate.py')!=result['source_sha256']['p2_validate.py'] or digest(ROOT/'structural/run_fem3d.py')!=result['source_sha256']['run_fem3d.py']:raise ValueError('installed implementation differs; use matching source revision')
@@ -121,6 +122,9 @@ def verify(folder,expected_manifest=None):
     valid_p2=[x for x in result['rows'] if x['p2']['state']=='COMPLETED']
     actual_changes=[abs(valid_p2[i]['p2']['value_mm']-valid_p2[i-1]['p2']['value_mm'])/max(abs(valid_p2[i]['p2']['value_mm']),1e-15) for i in range(1,len(valid_p2))]
     if len(actual_changes)!=len(result['p2_relative_changes']) or any(not math.isclose(a,b,rel_tol=1e-12,abs_tol=1e-14) for a,b in zip(actual_changes,result['p2_relative_changes'])):raise ValueError('P2 change calculation mismatch')
+    complete=all(x.get('p2',{}).get('state')=='COMPLETED' for x in result['rows'])
+    expected_trend='STABLE_TREND_ONLY' if complete and len(valid_p2)>=3 and all(x<=protocol['trigger_p2_relative_change'] for x in actual_changes) else 'INDETERMINATE'
+    if result['state']!=('COMPLETED' if complete else 'PARTIAL') or result['decision'].get('trend')!=expected_trend:raise ValueError('adaptive status or trend mismatch')
     if len(valid_p2)>=2 and all(x['p1']['state']=='COMPLETED' and x['p2']['state']=='COMPLETED' for x in result['rows'][:2]):
         first=result['rows'][:2];gap=abs(first[1]['p1']['value_mm']-first[1]['p2']['value_mm'])/max(abs(first[1]['p2']['value_mm']),1e-15);change=abs(first[1]['p2']['value_mm']-first[0]['p2']['value_mm'])/max(abs(first[1]['p2']['value_mm']),1e-15);trigger=gap>protocol['trigger_p1_p2_relative_gap'] or change>protocol['trigger_p2_relative_change']
         if trigger!=result['escalated']:raise ValueError('adaptive escalation mismatch')

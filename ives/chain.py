@@ -46,8 +46,7 @@ def verify(folder, expected_case=None, expected_manifest=None):
         return verify_patch(folder,expected_manifest)
     if manifest.get('schema')=='ives-adaptive-evidence-v1':
         from .adaptive import verify as verify_adaptive
-        if expected_case: raise ValueError('expected case not applicable to generic adaptive verify')
-        return verify_adaptive(folder,expected_manifest)
+        return verify_adaptive(folder,expected_manifest,expected_case)
     if manifest.get('schema')=='ives-axial-reference-evidence-v1':
         from .axial_reference import verify as verify_axial
         if expected_case: raise ValueError('expected case not applicable to generic verify; use axial decision')
